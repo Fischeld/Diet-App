@@ -1,6 +1,6 @@
 # Diät
 
-Web-App: https://fischeld.github.io/Di-t-App/
+Web-App: https://fischeld.github.io/Diet-App/
 
 Kalorien tracken mit Lebensmittel-Datenbank, Barcode-Scanner und Sport-Gegenrechnung. Statische PWA ohne Build-Schritt, Daten nur lokal (localStorage `diaet.v1`).
 
