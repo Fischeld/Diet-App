@@ -117,7 +117,7 @@
   .chip.on { background: var(--eat); color: var(--on-eat); }
   .sportsheet .chip.on { background: var(--sport); color: var(--on-sport); }
   .stepper { display: flex; align-items: center; gap: 10px; }
-  .stepper button { width: 56px; height: 56px; border-radius: 16px; background: var(--card); font-size: 26px; font-weight: 700; flex: none; }
+  .stepper button { text-align: center; width: 56px; height: 56px; border-radius: 16px; background: var(--card); font-size: 26px; font-weight: 700; flex: none; }
   .stepper input { flex: 1; min-width: 0; text-align: center; font-size: 30px; font-weight: 800; background: var(--card); border: 0; border-radius: 16px; height: 56px; outline: none; }
   .kbig { font-size: 52px; font-weight: 800; text-align: center; letter-spacing: -1.5px; line-height: 1.1; margin: 8px 0 2px; }
   .field { display: block; margin: 10px 0; }
@@ -802,9 +802,9 @@ function renderProfile() {
   <label class="field">${sel('pace', PACE.map((x, i) => [i, x.t + ' (' + x.s + ')']), p.pace)}</label>
   <h3>Körper</h3>
   <div class="grid2"><label class="field"><span>Geschlecht</span>${sel('sex', [['m', 'Männlich'], ['w', 'Weiblich']], p.sex)}</label>
-  <label class="field"><span>Alter</span><input data-p="age" type="number" inputmode="numeric" value="${p.age}"></label>
-  <label class="field"><span>Größe cm</span><input data-p="cm" type="number" inputmode="numeric" value="${p.cm}"></label>
-  <label class="field"><span>Gewicht kg</span><input data-p="kg" type="number" inputmode="decimal" value="${r1(curWeight()).replace(',', '.')}"></label></div>
+  <label class="field"><span>Alter</span><input data-p="age" type="text" inputmode="numeric" value="${p.age}"></label>
+  <label class="field"><span>Größe cm</span><input data-p="cm" type="text" inputmode="numeric" value="${p.cm}"></label>
+  <label class="field"><span>Gewicht kg</span><input data-p="kg" type="text" inputmode="decimal" value="${r1(curWeight()).replace(',', '.')}"></label></div>
   <label class="field"><span>Alltag (ohne Sport, der wird extra gezählt)</span>${sel('act', ACT.map((x, i) => [i, x.t + ' – ' + x.d]), p.act)}</label>
   <h3>Feinheiten</h3>
   <label class="field"><span>Sport-Kalorien zum Essen dazurechnen</span>${sel('sportPct', [[100, '100 % (alles)'], [75, '75 % (empfohlen, Uhren-Werte sind oft zu hoch)'], [50, '50 %'], [0, 'Gar nicht']], p.sportPct)}</label>
@@ -839,12 +839,15 @@ function renderOnboarding() {
   const opt = (k, v, t, s, em) => `<button class="opt ${o[k] === v ? 'on' : ''}" data-o="${k}" data-v="${v}"><span style="font-size:28px">${em}</span><span>${t}${s ? `<small>${s}</small>` : ''}</span></button>`;
   let body = '';
   if (o.step === 0) body = `<div style="font-size:70px;margin-top:20px">🥗</div><h1>Hi! Lass uns dein Tagesziel ausrechnen.</h1><p class="muted">Dauert 30 Sekunden. Alles bleibt auf deinem Handy.</p><div class="opts">${opt('sex', 'm', 'Männlich', '', '👨')}${opt('sex', 'w', 'Weiblich', '', '👩')}</div>`;
-  if (o.step === 1) body = `<h1>Dein Körper</h1><div class="opts"><label class="field"><span>Alter</span><input id="o-age" type="number" inputmode="numeric" value="${o.age}"></label><label class="field"><span>Größe in cm</span><input id="o-cm" type="number" inputmode="numeric" value="${o.cm}"></label><label class="field"><span>Gewicht in kg</span><input id="o-kg" type="number" inputmode="decimal" value="${o.kg}"></label></div>`;
+  const stp = (id, label, unit, step) => `<div class="field"><span>${label}</span><div class="stepper"><button type="button" data-stp="${id}" data-d="-${step}">−</button><input id="o-${id}" type="text" inputmode="${step < 1 ? 'decimal' : 'numeric'}" autocomplete="off" value="${String(o[id]).replace('.', ',')}"><button type="button" data-stp="${id}" data-d="${step}">＋</button></div><span style="text-align:center;margin-top:4px">${unit}</span></div>`;
+  if (o.step === 1) body = `<h1>Dein Körper</h1><p class="muted">Mit − und ＋ einstellen oder ins Feld tippen.</p><div class="opts">${stp('age', 'Alter', 'Jahre', 1)}${stp('cm', 'Größe', 'cm', 1)}${stp('kg', 'Gewicht', 'kg', 0.5)}</div>`;
   if (o.step === 2) body = `<h1>Dein Alltag</h1><p class="muted">Ohne Sport, den rechnest du extra dazu.</p><div class="opts">${ACT.map((a, i) => opt('act', i, a.t, a.d, ['🪑', '🚶', '🔨'][i])).join('')}</div>`;
   if (o.step === 3) body = `<h1>Dein Ziel</h1><div class="opts">${PACE.map((p, i) => opt('pace', i, p.t, p.s, ['🐢', '🎯', '🚀', '⚖️', '💪'][i])).join('')}</div>`;
   app.innerHTML = `<div class="wrap"><div class="onb"><div class="pbar"><i style="width:${(o.step + 1) / steps * 100}%;background:var(--eat)"></i></div>${body}<div style="margin-top:auto"><button class="btn eat" id="next">${o.step === steps - 1 ? 'Los geht\'s' : 'Weiter'}</button>${o.step ? '<button class="link" id="back">Zurück</button>' : ''}</div></div></div>`;
   app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const v = b.dataset.v; o[b.dataset.o] = isNaN(+v) ? v : +v; renderOnboarding(); });
-  const rd = () => { for (const k of ['age', 'cm', 'kg']) { const e = $('#o-' + k); if (e) o[k] = +String(e.value).replace(',', '.') || o[k]; } };
+  const rd = () => { for (const k of ['age', 'cm', 'kg']) { const e = $('#o-' + k); if (e) { const v = parseFloat(String(e.value || e.placeholder).replace(',', '.')); const R = { age: [10, 100], cm: [120, 230], kg: [30, 300] }[k]; if (v >= R[0] && v <= R[1]) o[k] = v; } } };
+  app.querySelectorAll('[data-stp]').forEach(b => b.onclick = () => { const e = $('#o-' + b.dataset.stp); const v = (parseFloat(String(e.value || e.placeholder).replace(',', '.')) || 0) + +b.dataset.d; e.value = String(Math.round(Math.max(0, v) * 10) / 10).replace('.', ','); });
+  app.querySelectorAll('.onb input').forEach(e => { e.onfocus = () => { e.placeholder = e.value; e.value = ''; }; e.onblur = () => { if (!e.value.trim()) e.value = e.placeholder; }; });
   $('#next').onclick = () => { rd(); if (o.step < steps - 1) { o.step++; renderOnboarding(); } else { const { step, ...p } = o; data.profile = p; data.bw.push({ d: todayK(), kg: p.kg }); save(); render(); confetti(); } };
   const b = $('#back'); if (b) b.onclick = () => { rd(); o.step--; renderOnboarding(); };
 }
