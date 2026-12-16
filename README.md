@@ -8,13 +8,14 @@ Kalorien tracken mit Lebensmittel-Datenbank, Barcode-Scanner und Sport-Gegenrech
 Adresse in Safari öffnen → Teilen → „Zum Home-Bildschirm“ → Hinzufügen. Beim ersten Scan Kamera erlauben.
 
 ## Funktionen
-- **Heute:** Ring mit übrigen kcal (grün = gegessen, orange = Sport-Bonus), Makros, 4 Mahlzeiten, Wasser, Tages-Quests, Level.
-- **Eintragen (＋):** Suche (Basis-Liste + Open-Food-Facts-Produkte AT/DE, Tags HOFER/BILLA/AT), Zuletzt, Favoriten, eigene Lebensmittel, „Nur kcal“, online bei Open Food Facts suchen.
+- **Heute:** Ring mit übrigen kcal (grün = gegessen, orange = Sport-Bonus), Makros, großer Knopf „＋ Essen eintragen“, Schnellknöpfe kcal / Scannen / Sport, Wasser in Litern (±0,25 l), Mahlzeiten und Sport.
+- **Eintragen:** Suche (Basis-Liste + Open-Food-Facts-Produkte AT/DE, Tags HOFER/BILLA/AT), Zuletzt, Favoriten, online suchen, selbst anlegen. „kcal“ trägt nur eine Zahl ein (+50/+100/+200/+300/+500).
 - **Barcode:** Kamera im Browser (`BarcodeDetector`, sonst ZXing `zxing.min.js`). Reihenfolge: eigene Produkte → `db/b/<letzte 2 Ziffern>.txt` → Open-Food-Facts-API online → selbst anlegen.
-- **Sport (orange, getrennt vom Essen):** Tennis Einzel/Doppel, Volleyball, Beachvolleyball und alle Workouts der Fitness-App (live aus `fischeld.github.io/fitness/plan.json`, Rückfall `workouts.js`). kcal = (MET × Intensität − 1) × kg × Stunden, also nur der Mehrverbrauch. Standard: 75 % davon dürfen gegessen werden (Ziele → Feinheiten). Teilen beide Apps den Speicher (z. B. in Safari), schlägt „Heute“ die heutigen Fitness-Workouts zum Übernehmen vor.
-- **Woche:** Balken pro Tag, Ø kcal, Tage im Ziel, geschätztes Defizit.
-- **Stats:** XP aus Tages-Quests (3 Mahlzeiten 30, Kalorienziel 60, Eiweiß 30, Wasser 20, Sport 25), +3 pro Eintrag (max. 8/Tag), +2 pro Scan, +10 pro Wiegen. Level-Kurve 220 · (L−1)^1,45, 12 Titel, 16 Erfolge, Serie (Tage mit ≥ 2 Einträgen, 1 Joker pro 7 Tage), Gewichtsverlauf.
-- **Ziele:** Mifflin-St-Jeor × Alltag (ohne Sport) ± Tempo; Eiweiß g/kg, Fett 28 %, Rest Kohlenhydrate. Export/Import als JSON.
+- **Sport (orange, getrennt vom Essen):** Tennis Einzel/Doppel, Volleyball, Beachvolleyball und alle Workouts der Fitness-App (live aus `fischeld.github.io/fitness/plan.json`, Rückfall `workouts.js`). kcal = (MET × Intensität − 1) × kg × Stunden. Standard: 75 % davon dürfen gegessen werden.
+- **Woche:** Balken pro Tag (antippen öffnet den Tag), Ø kcal, Tage im Ziel, Gewicht mit Verlauf.
+- **Rang (Ranked):** Jeder Tag mit ≥ 2 Einträgen ist ein Match. Sieg = 80–105 % des Ziels: +20 RP, +5 je Bonus (3 Mahlzeiten, Eiweiß, Wasser, Sport), ab 3 Siegen in Folge +5. Niederlage −10 (über 115 %: −20), max. +5 Bonus. Ränge Eisen → Bronze → Silber → Gold → Platin → Diamant → Meister (je III/II/I, 100 RP), dann Champion. Erreichte Ränge bleiben (Rang-Schutz). Gewertet werden abgeschlossene Tage, heute läuft live. Aufstieg mit Animation (`data.seen.rank`).
+- **Profil:** Mifflin-St-Jeor × Alltag (ohne Sport) ± Tempo; Eiweiß g/kg, Fett 28 %, Rest Kohlenhydrate; Wasser-Ziel in Litern. Sichern/Laden als JSON.
+- **Bekannt:** In der Home-Bildschirm-Version kann iOS die Tastatur verweigern (WebKit-Bug 279904), in Safari geht es; Abhilfe: iPhone neu starten oder Web-App neu hinzufügen.
 
 ## Lebensmittel-Datenbank
 Quelle: Open Food Facts (ODbL), CSV-Export aus dem offiziellen S3-Bucket `openfoodfacts-ds`. Gefiltert auf Österreich, Deutschland, österreichische Barcodes (90/91) und Händler Billa/Hofer/Spar/Penny; nur mit kcal-Angabe.

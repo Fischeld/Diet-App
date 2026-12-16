@@ -76,10 +76,35 @@
   .meal .add { width: 48px; height: 48px; border-radius: 50%; background: color-mix(in srgb, var(--eat) 18%, var(--card2)); color: var(--eat); font-size: 28px; font-weight: 700; display: grid; place-items: center; flex: none; }
   .meal.sport .add { background: color-mix(in srgb, var(--sport) 18%, var(--card2)); color: var(--sport); }
   .meal.sport { border: 2px dashed color-mix(in srgb, var(--sport) 55%, transparent); }
-  .items { padding: 0 16px 10px 68px; }
+  .items { padding: 0 16px 8px 68px; }
   .item { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .item .k { font-weight: 700; }
   .sportk { color: var(--sport); font-weight: 800; }
+  .ringc { position: relative; width: 176px; height: 176px; margin: 0 auto; }
+  .ringc svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ringc .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ringc .big { font-size: 44px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
+  .sumrow { display: flex; justify-content: space-around; font-weight: 700; margin-top: 10px; }
+  .chipbtn { display: flex; gap: 8px; background: var(--card); border-radius: 22px; padding: 10px 14px; font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .bigadd { margin-top: 12px; font-size: 20px; padding: 20px; box-shadow: 0 6px 22px color-mix(in srgb, var(--eat) 30%, transparent); }
+  .chipbtn svg { flex: none; }
+  .chipbtn { align-items: center; }
+  .promo { display: grid; place-items: center; animation: pop .6s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes pop { from { transform: scale(.3) rotate(-15deg); opacity: 0; } }
+  .bonus { flex: 1; text-align: center; padding: 8px 0; border-radius: 10px; background: var(--card2); font-weight: 700; font-size: 14px; opacity: .45; }
+  .bonus.ok { opacity: 1; background: color-mix(in srgb, var(--xp) 22%, var(--card)); color: var(--xp); }
+  .hist { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hist span { flex: 1; min-width: 38px; text-align: center; padding: 8px 0; border-radius: 10px; font-weight: 800; font-size: 13px; }
+  .hist .w { background: color-mix(in srgb, var(--eat) 22%, var(--card)); color: var(--eat); }
+  .hist .l { background: color-mix(in srgb, var(--bad) 20%, var(--card)); color: var(--bad); }
+  .ladder .row { padding: 6px 0; opacity: .45; } .ladder .row.on { opacity: 1; font-weight: 800; }
+  .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .quick button { background: var(--card); border-radius: 18px; padding: 14px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 700; font-size: 15px; color: var(--eat); }
+  .quick button span { font-size: 26px; }
+  .quick .sp { color: var(--sport); } .quick .sc { color: var(--text); }
+  .mini { width: 40px; height: 40px; border-radius: 12px; background: var(--card2); font-size: 20px; font-weight: 700; text-align: center; margin-left: 8px; }
+  .list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .list .card + .card { margin-top: 0; }
   .water { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .water button { width: 36px; height: 46px; border-radius: 10px; background: var(--card2); font-size: 20px; display: grid; place-items: center; opacity: .45; }
   .water button.on { background: color-mix(in srgb, var(--water) 25%, var(--card2)); opacity: 1; }
@@ -125,6 +150,7 @@
   .numfield input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 26px; font-weight: 800; padding: 8px 10px; }
   .numfield .u { color: var(--muted); font-weight: 600; }
   .numfield button { width: 40px; height: 40px; border-radius: 12px; background: var(--card2); font-size: 20px; font-weight: 700; text-align: center; flex: none; }
+  .qkin { display: block; width: 100%; text-align: center; font-size: 64px; font-weight: 800; background: none; border: 0; outline: none; margin-top: 30px; letter-spacing: -2px; }
   .kbig { font-size: 52px; font-weight: 800; text-align: center; letter-spacing: -1.5px; line-height: 1.1; margin: 8px 0 2px; }
   .field { display: block; margin: 10px 0; }
   .field span { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
@@ -156,10 +182,10 @@
   .kpi { background: var(--card); border-radius: 16px; padding: 12px; text-align: center; }
   .kpi b { display: block; font-size: 22px; }
   .bars { display: flex; align-items: flex-end; gap: 8px; height: 160px; position: relative; margin-top: 10px; }
-  .bars .b { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; font-size: 12px; color: var(--muted); }
+  .bars .b { flex: 1; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; font-size: 12px; color: var(--muted); }
   .bars .b i { display: block; width: 100%; border-radius: 8px 8px 4px 4px; background: var(--eat); min-height: 3px; }
   .bars .b i.over { background: var(--bad); }
-  .bars .b i.sp { background: var(--sport); border-radius: 4px; }
+  .bars .b i.sp { background: var(--sport); border-radius: 4px; min-height: 0; }
   .bars .goal { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--muted); opacity: .6; }
   .spark { width: 100%; height: 90px; }
 
@@ -190,6 +216,7 @@ const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => Math.round(n).toLocaleString('de-AT');
 const r1 = n => (Math.round(n * 10) / 10).toLocaleString('de-AT');
+const l2 = n => (Math.round(n * 100) / 100).toLocaleString('de-AT');
 const pad = n => String(n).padStart(2, '0');
 const dkey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const parseD = k => new Date(k + 'T12:00:00');
@@ -201,8 +228,9 @@ function blank() { return { v: 1, profile: null, days: {}, custom: [], recent: [
 let data;
 try { data = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { data = blank(); }
 function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
-function day(k) { return data.days[k] || (data.days[k] = { e: [], s: [], w: 0 }); }
-function peekDay(k) { return data.days[k] || { e: [], s: [], w: 0 }; }
+function day(k) { return data.days[k] || (data.days[k] = { e: [], s: [], ml: 0 }); }
+function peekDay(k) { return data.days[k] || { e: [], s: [], ml: 0 }; }
+const waterMl = d => d.ml ?? (d.w || 0) * 250;
 
 // ===== Mahlzeiten =====
 const MEALS = [
@@ -226,7 +254,7 @@ const PACE = [
 ];
 function curWeight() { const b = data.bw.slice().sort((a, b) => a.d < b.d ? -1 : 1); return b.length ? b[b.length - 1].kg : (data.profile?.kg || 75); }
 function goals() {
-  const p = data.profile || { sex: 'm', age: 25, cm: 180, kg: 75, act: 0, pace: 1, prot: 1.8, sportPct: 75, water: 8 };
+  const p = data.profile || { sex: 'm', age: 25, cm: 180, kg: 75, act: 0, pace: 1, prot: 1.8, sportPct: 75, waterL: 2.5 };
   const kg = curWeight();
   const bmr = 10 * kg + 6.25 * p.cm - 5 * p.age + (p.sex === 'w' ? -161 : 5);
   const tdee = bmr * ACT[p.act].f;
@@ -235,7 +263,7 @@ function goals() {
   const prot = Math.round(kg * p.prot);
   const fat = Math.round(kcal * 0.28 / 9);
   const carb = Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4));
-  return { kcal, prot, fat, carb, water: p.water || 8, sportPct: p.sportPct ?? 75, kg, tdee: Math.round(tdee) };
+  return { kcal, prot, fat, carb, waterL: p.waterL || (p.water ? p.water / 4 : 2.5), sportPct: p.sportPct ?? 75, kg, tdee: Math.round(tdee) };
 }
 function totals(k) {
   const d = peekDay(k), t = { k: 0, p: 0, c: 0, f: 0, sport: 0, n: d.e.length, meals: new Set() };
@@ -344,72 +372,64 @@ async function lookupCode(code) {
   return null;
 }
 
-// ===== XP, Level, Serie, Erfolge =====
-const TITLES = [[1, 'Neustart', '🌱'], [3, 'Dranbleiber', '🌿'], [6, 'Planer', '🗓️'], [10, 'Durchzieher', '💪'], [15, 'Fokus', '🎯'], [21, 'Disziplin', '🛡️'],
-  [28, 'Stahlwille', '⚔️'], [36, 'Teller-Profi', '🍽️'], [45, 'Meister', '🏅'], [55, 'Legende', '👑'], [66, 'Unaufhaltsam', '🔥'], [80, 'Gipfel', '🏔️']];
-const lvlXP = L => Math.round(220 * Math.pow(L - 1, 1.45)); // Gesamt-XP für Level L
-function levelOf(xp) { let L = 1; while (lvlXP(L + 1) <= xp) L++; return { L, cur: xp - lvlXP(L), need: lvlXP(L + 1) - lvlXP(L) }; }
-function titleOf(L) { let t = TITLES[0]; for (const x of TITLES) if (L >= x[0]) t = x; return t; }
-function inGoal(k, g) { const t = totals(k); const budget = g.kcal + t.sport * g.sportPct / 100; return t.n >= 2 && t.k >= budget * 0.8 && t.k <= budget * 1.05; }
-function quests(k, g) {
-  const t = totals(k), d = peekDay(k), past = k < todayK();
+// ===== Ranked =====
+// Jeder Tag ist ein "Match": im Kalorienziel = Sieg, drüber = Niederlage. Boni für Eiweiß, Wasser, Sport, Mahlzeiten.
+// 7 Ränge × 3 Divisionen × 100 RP, danach Champion (offene RP). Einen erreichten Rang verliert man nicht mehr (Rang-Schutz).
+const TIERS = [['Eisen', '#a3acb8', '#4b525c'], ['Bronze', '#e0995a', '#7a3f15'], ['Silber', '#e6ebf2', '#7d8796'], ['Gold', '#ffd75e', '#b07a08'],
+  ['Platin', '#6ff0da', '#14786c'], ['Diamant', '#8fd3ff', '#2559c4'], ['Meister', '#d6a2ff', '#6a23bd'], ['Champion', '#ff8a8a', '#b3122f']];
+const DIV = ['III', 'II', 'I'], CHAMP = 21 * 100;
+function rankOf(rp) {
+  if (rp >= CHAMP) return { t: 7, d: '', name: 'Champion', cur: rp - CHAMP, need: 0, idx: 21 };
+  const idx = Math.floor(rp / 100), t = Math.floor(idx / 3);
+  return { t, d: DIV[idx % 3], name: TIERS[t][0] + ' ' + DIV[idx % 3], cur: rp % 100, need: 100, idx };
+}
+function match(k, g) {
+  const t = totals(k), d = peekDay(k);
   const budget = g.kcal + t.sport * g.sportPct / 100;
-  return [
-    { id: 'meals', t: '3 Mahlzeiten eintragen', xp: 30, done: t.meals.size >= 3, prog: Math.min(3, t.meals.size) + '/3' },
-    { id: 'goal', t: past ? 'Im Kalorienziel geblieben' : 'Im Kalorienziel bleiben', xp: 60, done: inGoal(k, g), live: !past && t.k <= budget * 1.05 && t.n > 0 },
-    { id: 'prot', t: 'Eiweiß-Ziel (' + g.prot + ' g)', xp: 30, done: t.p >= g.prot * 0.95, prog: fmt(t.p) + ' g' },
-    { id: 'water', t: 'Wasser (' + g.water + ' Gläser)', xp: 20, done: d.w >= g.water, prog: d.w + '/' + g.water },
-    { id: 'sport', t: 'Sport eintragen', xp: 25, done: d.s.length > 0 },
+  if (t.n < 2) return null; // nicht gespielt
+  const win = t.k >= budget * 0.8 && t.k <= budget * 1.05;
+  const bon = [
+    ['🍽️', t.meals.size >= 3], ['🥩', t.p >= g.prot * 0.95], ['💧', waterMl(d) >= g.waterL * 1000], ['⚡', d.s.length > 0],
   ];
+  const b = bon.filter(x => x[1]).length * 5;
+  const rp = win ? 20 + b : (t.k > budget * 1.15 ? -20 : -10) + Math.min(b, 5);
+  return { win, rp, bon, over: t.k > budget * 1.05 };
 }
-function loggedDay(k) { const d = data.days[k]; return d && d.e.length >= 2; }
-function streak() {
-  // Serie: Tage mit mind. 2 Einträgen. 1 Joker pro 7 Tage überbrückt einen vergessenen Tag (ADHS-freundlich).
-  let k = todayK(); if (!loggedDay(k)) k = addDays(k, -1);
-  let n = 0, lastJoker = -99, i = 0, jokers = 0;
-  while (true) {
-    if (loggedDay(k)) n++;
-    else if (i - lastJoker >= 7 && n > 0 && loggedDay(addDays(k, -1))) { lastJoker = i; jokers++; }
-    else break;
-    k = addDays(k, -1); i++; if (i > 3000) break;
+function ranked() {
+  const g = goals(), today = todayK();
+  const keys = Object.keys(data.days).sort(); let rp = 0, floor = 0, streak = 0, best = 0, wins = 0, peak = 0;
+  const hist = [];
+  if (keys.length) for (let k = keys[0]; k < today; k = addDays(k, 1)) {
+    const m = match(k, g); if (!m) continue;
+    let gain = m.rp;
+    if (m.win) { streak++; wins++; if (streak >= 3) gain += 5; } else streak = 0;
+    rp = Math.max(floor, rp + gain);
+    const r = rankOf(rp); if (r.t < 7) floor = Math.max(floor, r.t * 300); else floor = CHAMP;
+    peak = Math.max(peak, rp); best = Math.max(best, streak);
+    hist.push({ k, win: m.win, gain });
   }
-  return { n, jokers };
+  const live = match(today, g);
+  return { rp, r: rankOf(rp), streak, best, wins, peak: rankOf(peak), hist, live };
 }
-function bestStreak() {
-  const keys = Object.keys(data.days).filter(loggedDay).sort(); let best = 0, cur = 0, prev = null;
-  for (const k of keys) { cur = prev && addDays(prev, 1) === k ? cur + 1 : 1; best = Math.max(best, cur); prev = k; }
-  return best;
-}
-function calcXP() {
-  const g = goals(); let xp = 0, goalDays = 0, protDays = 0, waterDays = 0, sportN = 0, entries = 0;
-  for (const k in data.days) {
-    for (const q of quests(k, g)) if (q.done) xp += q.xp;
-    const d = data.days[k]; entries += d.e.length; sportN += d.s.length;
-    xp += Math.min(d.e.length, 8) * 3; // jeder Eintrag zählt ein bisschen
-    if (inGoal(k, g) && k < todayK()) goalDays++;
-    if (totals(k).p >= g.prot * 0.95) protDays++;
-    if (d.w >= g.water) waterDays++;
-  }
-  xp += data.bw.length * 10 + Math.min(data.scans, 300) * 2;
-  return { xp, goalDays, protDays, waterDays, sportN, entries };
+function emblem(t, size = 64, div = '') {
+  const [, c1, c2] = TIERS[t];
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g${t}${size}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+  <path d="M50 4 L90 20 L86 60 Q80 84 50 96 Q20 84 14 60 L10 20 Z" fill="url(#g${t}${size})" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+  ${t >= 5 ? '<path d="M50 14 L60 34 L50 30 L40 34 Z" fill="rgba(255,255,255,.7)"/>' : ''}${t === 7 ? '<path d="M30 30 L40 40 L50 24 L60 40 L70 30 L66 48 H34 Z" fill="#fff7c2"/>' : ''}
+  <text x="50" y="${t === 7 ? 74 : 66}" text-anchor="middle" font-family="-apple-system,system-ui" font-weight="900" font-size="${div ? 26 : 20}" fill="rgba(0,0,0,.55)">${div}</text></svg>`;
 }
 function kgLost() { const b = data.bw.slice().sort((a, b) => a.d < b.d ? -1 : 1); return b.length > 1 ? b[0].kg - b[b.length - 1].kg : 0; }
-const ACH = [
-  ['first', '🍽️', 'Erster Eintrag', s => s.entries >= 1], ['scan1', '📷', 'Erster Scan', () => data.scans >= 1],
-  ['scan50', '🔎', '50 Scans', () => data.scans >= 50], ['e100', '📒', '100 Einträge', s => s.entries >= 100],
-  ['s3', '🔥', '3 Tage Serie', s => s.best >= 3], ['s7', '🔥', '7 Tage Serie', s => s.best >= 7],
-  ['s30', '🌋', '30 Tage Serie', s => s.best >= 30], ['g5', '🎯', '5 Tage im Ziel', s => s.goalDays >= 5],
-  ['g30', '🏹', '30 Tage im Ziel', s => s.goalDays >= 30], ['p7', '🥩', '7× Eiweiß-Ziel', s => s.protDays >= 7],
-  ['w7', '💧', '7× Wasser-Ziel', s => s.waterDays >= 7], ['sp10', '🏐', '10× Sport', s => s.sportN >= 10],
-  ['kg1', '⚖️', '1 kg weniger', () => kgLost() >= 1], ['kg5', '🏆', '5 kg weniger', () => kgLost() >= 5],
-  ['bw7', '📉', '7× gewogen', () => data.bw.length >= 7], ['l10', '⭐', 'Level 10', s => s.L >= 10],
-];
-function stats() { const s = calcXP(); const lv = levelOf(s.xp); return Object.assign(s, lv, { best: bestStreak(), st: streak() }); }
 function checkRewards() {
-  const s = stats(); const got = ACH.filter(a => a[3](s)).map(a => a[0]);
-  const newA = got.filter(a => !data.seen.ach.includes(a));
-  if (s.L > (data.seen.lvl || 1)) { data.seen.lvl = s.L; data.seen.ach = got; save(); levelUp(s.L); return; }
-  if (newA.length) { data.seen.ach = got; save(); const a = ACH.find(x => x[0] === newA[0]); confetti(); toast(a[1] + ' Erfolg: ' + a[2]); }
+  const R = ranked(), idx = R.r.idx;
+  if (data.seen.rank == null) { data.seen.rank = idx; save(); return; }
+  if (idx > data.seen.rank) { data.seen.rank = idx; save(); promo(R.r); }
+  else if (idx < data.seen.rank) { data.seen.rank = idx; save(); }
+}
+function promo(r) {
+  confetti();
+  const el = document.createElement('div'); el.className = 'lvlup';
+  el.innerHTML = `<div class="box"><div class="promo">${emblem(r.t, 140, r.d)}</div><h3 style="margin:10px 0 4px">Aufstieg</h3><h1>${esc(r.name)}</h1><button class="btn eat" style="margin-top:22px">Weiter</button></div>`;
+  el.querySelector('button').onclick = () => el.remove(); document.body.appendChild(el);
 }
 
 // ===== UI-Helfer =====
@@ -419,12 +439,6 @@ function confetti() {
   const x = c.getContext('2d'), cols = ['#34d399', '#fb923c', '#a78bfa', '#60a5fa', '#ffd75e', '#f472b6'];
   const P = Array.from({ length: 120 }, () => ({ x: c.width / 2, y: c.height * 0.35, vx: (Math.random() - 0.5) * 30, vy: -Math.random() * 30 - 8, r: Math.random() * 8 + 6, c: cols[Math.random() * 6 | 0], a: Math.random() * 6 }));
   let f = 0; (function step() { x.clearRect(0, 0, c.width, c.height); for (const p of P) { p.vy += 0.9; p.x += p.vx; p.y += p.vy; p.a += 0.2; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); } if (++f < 110) requestAnimationFrame(step); else c.remove(); })();
-}
-function levelUp(L) {
-  const t = titleOf(L); confetti();
-  const el = document.createElement('div'); el.className = 'lvlup';
-  el.innerHTML = `<div class="box"><div style="font-size:64px">${t[2]}</div><h3 style="margin:6px 0">Level-Aufstieg</h3><h1>Level ${L}</h1><p class="muted" style="margin:6px 0 20px">Titel: <b style="color:var(--text)">${esc(t[1])}</b></p><button class="btn eat">Weiter</button></div>`;
-  el.querySelector('button').onclick = () => el.remove(); document.body.appendChild(el);
 }
 function ringSVG(size, stroke, segs, bg = 'var(--card2)') {
   const r = (size - stroke) / 2, C = 2 * Math.PI * r; let off = 0, s = '';
@@ -442,7 +456,7 @@ function render() {
 }
 function tabsHTML() {
   const b = (id, ic, t) => `<button data-tab="${id}" class="${tab === id ? 'on' : ''}"><span class="ic">${ic}</span>${t}</button>`;
-  return `<nav class="tabs"><div class="in">${b('heute', '🍽️', 'Heute')}${b('woche', '📅', 'Woche')}<button class="plus" data-add="${mealNow()}" aria-label="Essen eintragen">+</button>${b('stats', '🏆', 'Stats')}${b('profil', '⚙️', 'Ziele')}</div></nav>`;
+  return `<nav class="tabs"><div class="in">${b('heute', '🍽️', 'Heute')}${b('woche', '📅', 'Woche')}${b('stats', '🏆', 'Rang')}${b('profil', '⚙️', 'Profil')}</div></nav>`;
 }
 function bind() {
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; if (tab === 'heute') viewDay = todayK(); render(); scrollTo(0, 0); });
@@ -454,41 +468,41 @@ function bind() {
 function renderToday() {
   const g = goals(), k = viewDay, t = totals(k), d = peekDay(k);
   const sportBonus = Math.round(t.sport * g.sportPct / 100);
-  const budget = g.kcal + sportBonus, left = budget - t.k;
-  const over = left < 0;
+  const budget = g.kcal + sportBonus, left = budget - t.k, over = left < 0;
   const segEat = Math.min(t.k, g.kcal) / budget, segSportUsed = Math.max(0, Math.min(t.k - g.kcal, sportBonus)) / budget;
-  const ring = ringSVG(168, 16, [[segEat, over ? 'var(--bad)' : 'var(--eat)'], [segSportUsed, 'var(--sport)']]);
+  const ring = ringSVG(176, 16, [[segEat, over ? 'var(--bad)' : 'var(--eat)'], [segSportUsed, 'var(--sport)']]);
   const isToday = k === todayK();
   const dlabel = isToday ? 'Heute' : k === addDays(todayK(), -1) ? 'Gestern' : WD[parseD(k).getDay()] + ', ' + parseD(k).toLocaleDateString('de-AT', { day: 'numeric', month: 'numeric' });
-  const s = stats(), st = s.st, tt = titleOf(s.L);
-  const mac = (n, v, goal, col) => `<div class="macro"><div class="small muted">${n}</div><div class="num"><b>${fmt(v)}</b><span class="muted small"> / ${goal} g</span></div><div class="bar"><i style="width:${Math.min(100, v / goal * 100)}%;background:${col}"></i></div></div>`;
+  const R = ranked();
+  const mac = (n, v, goal, col) => `<div class="macro"><div class="tiny muted">${n}</div><div class="bar"><i style="width:${Math.min(100, v / goal * 100)}%;background:${col}"></i></div><div class="tiny num" style="margin-top:3px">${fmt(v)}<span class="muted">/${goal} g</span></div></div>`;
   const meals = MEALS.map(m => {
     const es = d.e.map((e, i) => [e, i]).filter(([e]) => e.m === m.id); const kc = es.reduce((a, [e]) => a + e.k, 0);
-    return `<div class="card" style="padding:0"><div class="meal"><div class="em">${m.em}</div><div class="grow"><b>${m.name}</b><div class="small muted num">${es.length ? fmt(kc) + ' kcal' : 'Noch nichts'}</div></div><button class="add" data-add="${m.id}" aria-label="${m.name} eintragen">+</button></div>
-    ${es.length ? `<div class="items">${es.map(([e, i]) => `<div class="item" data-act="editEntry" data-i="${i}"><span>${esc(e.em || '•')}</span><span class="grow ell">${esc(e.n)} <span class="muted small">${fmt(e.g)} g</span></span><span class="k num">${fmt(e.k)}</span></div>`).join('')}</div>` : ''}</div>`;
+    return `<div class="card" style="padding:0"><div class="meal"><div class="em">${m.em}</div><b class="grow">${m.name}</b>${es.length ? `<span class="num muted">${fmt(kc)}</span>` : ''}<button class="add" data-add="${m.id}" aria-label="${m.name} eintragen">+</button></div>
+    ${es.length ? `<div class="items">${es.map(([e, i]) => `<div class="item" data-act="editEntry" data-i="${i}"><span class="grow ell">${esc(e.n)}</span><span class="k num">${fmt(e.k)}</span></div>`).join('')}</div>` : ''}</div>`;
   }).join('');
   const fitSugg = isToday ? fitnessToday(k).filter(f => !d.s.some(s => s.ref === f.key)) : [];
-  const sport = `<div class="card meal sport" style="padding:0;margin-top:12px;display:block"><div class="meal"><div class="em">⚡</div><div class="grow"><b style="color:var(--sport)">Sport</b><div class="small muted num">${d.s.length ? '+' + fmt(sportBonus) + ' kcal Bonus' + (g.sportPct < 100 ? ` (${g.sportPct} % von ${fmt(t.sport)})` : '') : 'Gibt dir extra Kalorien'}</div></div><button class="add" data-act="openSport" aria-label="Sport eintragen">+</button></div>
-    ${d.s.length || fitSugg.length ? `<div class="items">${d.s.map((x, i) => `<div class="item" data-act="delSport" data-i="${i}"><span>${x.em}</span><span class="grow ell">${esc(x.n)} <span class="muted small">${x.min} Min</span></span><span class="sportk num">+${fmt(x.k)}</span></div>`).join('')}
-    ${fitSugg.map(f => `<div class="item" data-act="takeFit" data-key="${f.key}"><span>${f.em}</span><span class="grow ell">${esc(f.n)} <span class="muted small">aus Fitness-App</span></span><span class="sportk">＋ übernehmen</span></div>`).join('')}</div>` : ''}</div>`;
-  const qs = quests(k, g);
-  return `<div class="top"><div class="daynav"><button data-act="prevDay">‹</button><h1>${dlabel}</h1>${isToday ? '' : '<button data-act="nextDay">›</button>'}</div><button class="icon-btn" data-act="goStats" style="width:auto;padding:0 14px;border-radius:22px;font-weight:800;font-size:15px;white-space:nowrap;display:flex;gap:8px"><span class="streak">🔥 ${st.n}</span><span style="color:var(--xp)">Lv ${s.L}</span></button></div>
-  <div class="card"><div class="hero"><div class="ring">${ring}<div class="mid"><div class="big num" style="color:${over ? 'var(--bad)' : 'var(--text)'}">${fmt(Math.abs(left))}</div><div class="small muted">${over ? 'zu viel' : 'kcal übrig'}</div></div></div>
-  <div class="legend"><div><div class="l"><span class="dot" style="background:var(--eat)"></span><span class="small muted">Gegessen</span></div><b class="num">${fmt(t.k)}</b></div>
-  <div><div class="l"><span class="dot" style="background:var(--sport)"></span><span class="small muted">Sport-Bonus</span></div><b class="num" style="color:var(--sport)">+${fmt(sportBonus)}</b></div>
-  <div><div class="l"><span class="dot" style="background:var(--muted)"></span><span class="small muted">Tagesziel</span></div><b class="num">${fmt(g.kcal)}</b></div></div></div>
+  const sport = `<div class="card meal sport" style="padding:0;display:block"><div class="meal"><div class="em">⚡</div><b class="grow" style="color:var(--sport)">Sport</b>${d.s.length ? `<span class="sportk num">+${fmt(sportBonus)}</span>` : ''}<button class="add" data-act="openSport" aria-label="Sport eintragen">+</button></div>
+    ${d.s.length || fitSugg.length ? `<div class="items">${d.s.map((x, i) => `<div class="item" data-act="delSport" data-i="${i}"><span class="grow ell">${esc(x.n)} <span class="muted small">${x.min}′</span></span><span class="sportk num">+${fmt(x.k)}</span></div>`).join('')}
+    ${fitSugg.map(f => `<div class="item" data-act="takeFit" data-key="${f.key}"><span class="grow ell">${esc(f.n)}</span><span class="sportk">＋</span></div>`).join('')}</div>` : ''}</div>`;
+  const ml = waterMl(d), wl = g.waterL;
+  return `<div class="top"><div class="daynav"><button data-act="prevDay">‹</button><h1>${dlabel}</h1>${isToday ? '' : '<button data-act="nextDay">›</button>'}</div><button class="chipbtn" data-act="goStats">${emblem(R.r.t, 26, '')}<span>${esc(R.r.name)}</span></button></div>
+  <div class="card"><div class="ringc">${ring}<div class="mid"><div class="big num" style="color:${over ? 'var(--bad)' : 'var(--text)'}">${fmt(Math.abs(left))}</div><div class="small muted">${over ? 'zu viel' : 'übrig'}</div></div></div>
+  <div class="sumrow num"><span>🍽️ ${fmt(t.k)}</span><span style="color:var(--sport)">⚡ +${fmt(sportBonus)}</span><span class="muted">🎯 ${fmt(g.kcal)}</span></div>
   <div class="macros">${mac('Eiweiß', t.p, g.prot, 'var(--p)')}${mac('Kohlenh.', t.c, g.carb, 'var(--c)')}${mac('Fett', t.f, g.fat, 'var(--f)')}</div></div>
-  <h3>Essen</h3>${meals}${sport}
-  <h3>Wasser</h3><div class="card"><div class="row"><div class="grow"><b class="num">${d.w} / ${g.water} Gläser</b> <span class="muted small">(à 250 ml)</span></div></div><div class="water">${Array.from({ length: Math.max(g.water, d.w + 1) }, (_, i) => `<button data-act="water" data-n="${i + 1}" class="${i < d.w ? 'on' : ''}">💧</button>`).join('')}</div></div>
-  <h3>Tages-Quests</h3><div class="card">${qs.map(q => `<div class="quest ${q.done ? 'done' : ''}"><div class="ck">${q.done ? '✓' : ''}</div><div class="grow t">${esc(q.t)}${q.prog && !q.done ? ` <span class="muted small">${q.prog}</span>` : ''}</div><span class="xpchip">+${q.xp} XP</span></div>`).join('')}</div>
-  <div class="card" style="margin-top:12px"><div class="lvlbar"><div class="lvlbadge">${s.L}</div><div class="grow"><div class="row" style="justify-content:space-between"><b>${tt[2]} ${esc(tt[1])}</b><span class="small muted num">${fmt(s.cur)} / ${fmt(s.need)} XP</span></div><div class="pbar" style="margin-top:6px"><i style="width:${s.cur / s.need * 100}%"></i></div></div></div></div>`;
+  <button class="btn eat bigadd" data-add="${isToday ? mealNow() : 'mi'}">＋ Essen eintragen</button>
+  <div class="quick"><button data-act="quick"><span>⚡</span>kcal</button><button data-act="scan" class="sc"><span>📷</span>Scannen</button><button data-act="openSport" class="sp"><span>🏃</span>Sport</button></div>
+  <div class="card wcard"><div class="row"><b class="grow num">💧 ${l2(ml / 1000)} / ${l2(wl)} l</b>${ml ? '<button class="mini" data-act="waterUndo" aria-label="Wasser zurück">−</button>' : ''}<button class="mini" data-act="water" aria-label="Wasser plus">＋</button></div><div class="pbar" style="margin-top:8px"><i style="width:${Math.min(100, ml / 10 / wl)}%;background:var(--water)"></i></div></div>
+  <div class="list">${meals}${sport}</div>`;
 }
 
 const ACTIONS = {
   prevDay() { viewDay = addDays(viewDay, -1); render(); },
   nextDay() { viewDay = addDays(viewDay, 1); if (viewDay > todayK()) viewDay = todayK(); render(); },
   goStats() { tab = 'stats'; render(); scrollTo(0, 0); },
-  water(b) { const d = day(viewDay), n = +b.dataset.n; d.w = d.w === n ? n - 1 : n; save(); const g = goals(); if (d.w === g.water) { confetti(); toast('💧 Wasser-Ziel geschafft! +20 XP'); } render(); checkRewards(); },
+  water() { const d = day(viewDay), g = goals(), before = waterMl(d); d.ml = before + 250; delete d.w; save(); if (before < g.waterL * 1000 && d.ml >= g.waterL * 1000) { confetti(); toast('💧 Wasser-Ziel geschafft'); } render(); checkRewards(); },
+  waterUndo() { const d = day(viewDay); d.ml = Math.max(0, waterMl(d) - 250); delete d.w; save(); render(); },
+  quick() { openQuick(true); },
+  scan() { addMeal = mealNow(); openScanner(); },
   editEntry(b) { openEntry(viewDay, +b.dataset.i); },
   delSport(b) { const d = day(viewDay), x = d.s[+b.dataset.i]; confirmSheet('„' + x.n + '“ löschen?', () => { d.s.splice(+b.dataset.i, 1); save(); render(); }); },
   openSport() { openSport(); },
@@ -529,23 +543,23 @@ function drawAddBody(qv) {
   const body = sheetEl && sheetEl.querySelector('#addbody'); if (!body) return; lastQ = qv;
   let html = '';
   if (!qv.trim()) {
-    const list = addTab === 'recent' ? data.recent : addTab === 'fav' ? data.fav : customItems();
-    html = `<div class="bigrow"><button class="bigbtn" data-scan><span class="e">📷</span>Barcode scannen</button><button class="bigbtn" data-quick><span class="e">⚡</span>Nur kcal eintragen</button></div>
-    <div class="seg"><button data-t="recent" class="${addTab === 'recent' ? 'on' : ''}">Zuletzt</button><button data-t="fav" class="${addTab === 'fav' ? 'on' : ''}">⭐ Favoriten</button><button data-t="own" class="${addTab === 'own' ? 'on' : ''}">Eigene</button></div>
-    ${list.length ? list.slice(0, 40).map(resRow).join('') : `<div class="empty">${addTab === 'recent' ? 'Noch nichts eingetragen.<br>Such oben oder scanne einen Barcode.' : addTab === 'fav' ? 'Tippe bei einem Lebensmittel auf ☆, dann landet es hier.' : 'Eigene Lebensmittel und Rezepte.'}</div>`}
-    ${addTab === 'own' ? '<button class="btn" data-newown style="margin-top:12px">＋ Eigenes Lebensmittel</button>' : ''}`;
+    const list = addTab === 'fav' ? data.fav : data.recent;
+    html = `<div class="bigrow"><button class="bigbtn" data-scan><span class="e">📷</span>Barcode scannen</button><button class="bigbtn" data-quick><span class="e">⚡</span>Nur kcal</button></div>
+    <div class="seg"><button data-t="recent" class="${addTab === 'recent' ? 'on' : ''}">Zuletzt</button><button data-t="fav" class="${addTab === 'fav' ? 'on' : ''}">⭐ Favoriten</button></div>
+    ${list.length ? list.slice(0, 40).map(resRow).join('') : `<div class="empty">${addTab === 'fav' ? '☆ antippen zum Merken' : 'Noch leer'}</div>`}
+`;
     resultCache = {}; for (const it of list) resultCache[it.key] = it;
   } else {
     const res = search(qv); resultCache = {}; for (const it of res) resultCache[it.key] = it;
     html = (res.length ? res.map(resRow).join('') : `<div class="empty">${SEARCH ? 'Nichts gefunden.' : 'Datenbank lädt …'}</div>`) +
-      `<button class="btn" data-online style="margin-top:12px">🌐 Online bei Open Food Facts suchen</button><button class="link" data-newown>＋ Selbst anlegen</button>`;
+      `<div class="bigrow"><button class="bigbtn" data-online><span class="e">🌐</span>Online suchen</button><button class="bigbtn" data-newown><span class="e">✏️</span>Selbst anlegen</button></div>`;
     if (!SEARCH) loadSearch().then(() => { if (lastQ === qv) drawAddBody(qv); });
   }
   body.innerHTML = html;
   body.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { addTab = b.dataset.t; drawAddBody(''); });
   body.querySelectorAll('[data-item]').forEach(b => b.onclick = () => openAmount(resultCache[b.dataset.item] || findItem(b.dataset.item)));
   const on = (s, f) => { const e = body.querySelector(s); if (e) e.onclick = f; };
-  on('[data-scan]', () => openScanner()); on('[data-quick]', openQuick); on('[data-newown]', () => openOwn({ n: qv }));
+  on('[data-scan]', () => openScanner()); on('[data-quick]', () => openQuick(false)); on('[data-newown]', () => openOwn({ n: qv }));
   on('[data-online]', () => onlineSearch(qv));
 }
 async function onlineSearch(qv) {
@@ -579,7 +593,7 @@ function openAmount(it, opts = {}) {
   <button class="btn eat" data-ok style="margin-top:14px">${opts.edit ? 'Speichern' : 'Eintragen'}</button>
   ${opts.edit ? '<button class="link" data-del style="color:var(--bad)">Eintrag löschen</button>' : ''}
   ${it.src === 'own' ? '<button class="link" data-editown>Nährwerte bearbeiten</button>' : ''}
-  ${it.src === 'off' ? '<p class="tiny muted" style="text-align:center">Daten: Open Food Facts (ODbL). Werte können abweichen.</p>' : ''}`);
+`);
   const inp = el.querySelector('#g');
   const upd = () => {
     g = Math.max(0, +String(inp.value).replace(',', '.') || 0); const f = g / 100;
@@ -612,17 +626,21 @@ function openEntry(k, i) {
   openAmount(base, { g: e.g, edit: { k, i, e } });
 }
 // Nur kcal
-function openQuick() {
-  const el = openSheet(`<div class="top"><button class="icon-btn" data-x>‹</button><h2 style="margin:0">Schnell eintragen</h2><span style="width:44px"></span></div>
-  <label class="field"><span>Was war's? (optional)</span><input id="qn" placeholder="z. B. Kantine"></label>
-  <label class="field"><span>Kalorien</span><input id="qk" type="number" inputmode="numeric" placeholder="kcal" style="font-size:28px;font-weight:800"></label>
-  <label class="field"><span>Eiweiß in g (optional)</span><input id="qp" type="number" inputmode="decimal"></label>
+function openQuick(fromHome) {
+  if (fromHome) addMeal = mealNow();
+  const el = openSheet(`<div class="top"><button class="icon-btn" data-x>✕</button><span></span><span style="width:44px"></span></div>
+  <input id="qk" type="text" inputmode="numeric" placeholder="0" class="qkin" autocomplete="off"><p class="muted" style="text-align:center;margin:0">kcal</p>
+  <div class="chips" style="justify-content:center">${[50, 100, 200, 300, 500].map(v => `<button class="chip" data-plus="${v}">+${v}</button>`).join('')}</div>
+  <div class="seg">${MEALS.map(m => `<button data-meal="${m.id}" class="${m.id === addMeal ? 'on' : ''}">${m.em}</button>`).join('')}</div>
   <button class="btn eat" data-ok style="margin-top:14px">Eintragen</button>`);
-  el.querySelector('[data-x]').onclick = () => openAdd(addMeal);
-  setTimeout(() => el.querySelector('#qk').focus(), 50);
+  const inp = el.querySelector('#qk'), val = () => parseInt(String(inp.value).replace(/\D/g, '')) || 0;
+  el.querySelector('[data-x]').onclick = () => fromHome ? closeSheet() : openAdd(addMeal);
+  el.querySelectorAll('[data-plus]').forEach(b => b.onclick = () => { inp.value = val() + +b.dataset.plus; });
+  el.querySelectorAll('[data-meal]').forEach(b => b.onclick = () => { addMeal = b.dataset.meal; el.querySelectorAll('[data-meal]').forEach(x => x.classList.toggle('on', x === b)); });
+  setTimeout(() => inp.focus(), 50);
   el.querySelector('[data-ok]').onclick = () => {
-    const k = +el.querySelector('#qk').value; if (!k) return;
-    day(viewDay).e.push({ n: el.querySelector('#qn').value || 'Schnelleintrag', em: '⚡', g: 0, k, p: +el.querySelector('#qp').value || 0, c: 0, f: 0, m: addMeal });
+    const k = val(); if (!k) return;
+    day(viewDay).e.push({ n: 'Schnell ' + fmt(k) + ' kcal', em: '⚡', g: 0, k, p: 0, c: 0, f: 0, m: addMeal });
     save(); closeSheet(); toast('✓ ' + fmt(k) + ' kcal'); render(); checkRewards();
   };
 }
@@ -630,7 +648,7 @@ function openQuick() {
 function openOwn(pre = {}) {
   const ed = pre.src === 'own';
   const el = openSheet(`<div class="top"><button class="icon-btn" data-x>‹</button><h2 style="margin:0">${ed ? 'Bearbeiten' : 'Eigenes Lebensmittel'}</h2><span style="width:44px"></span></div>
-  <p class="muted small">Werte stehen auf der Packung unter „Nährwerte pro 100 g“.</p>
+  <p class="muted small">Pro 100 g, steht auf der Packung.</p>
   <label class="field"><span>Name</span><input id="on" value="${esc(pre.n || '')}"></label>
   <label class="field"><span>Marke (optional)</span><input id="ob" value="${esc(pre.b || '')}"></label>
   <div class="grid2"><label class="field"><span>kcal / 100 g</span><input id="ok" type="number" inputmode="decimal" value="${pre.k ?? ''}"></label>
@@ -721,10 +739,10 @@ function openSport() {
     const kc = sel ? sportKcal(sel.met, min, INT[intI].f) : 0, g = goals();
     el.querySelector('#sb').innerHTML = `<div class="chips"><button class="chip ${grp === 'sport' ? 'on' : ''}" data-grp="sport">🏐 Ballsport</button>${Object.entries(FITSIZES).map(([k, v]) => `<button class="chip ${grp === k ? 'on' : ''}" data-grp="${k}">${esc(v)}</button>`).join('')}</div>
     ${list.map(s => `<button class="res" style="width:100%" data-s="${s.key}"><span class="em">${s.em}</span><span class="grow"><b class="ell" style="display:block">${esc(s.n)}</b><span class="small muted">${s.min} Min · ≈ ${fmt(sportKcal(s.met, s.min))} kcal</span></span><span class="kc" style="color:var(--sport);font-size:24px">${sel && sel.key === s.key ? '●' : '○'}</span></button>`).join('')}
-    ${sel ? `<div class="card" style="margin-top:16px;border:2px solid var(--sport)"><div style="text-align:center"><div class="small muted">${esc(sel.n)}</div><div class="kbig num" style="color:var(--sport)">+${fmt(kc)}</div><div class="muted small">kcal verbrannt${g.sportPct < 100 ? ` · davon ${g.sportPct} % = +${fmt(kc * g.sportPct / 100)} zum Essen` : ''}</div></div>
+    ${sel ? `<div class="card" style="margin-top:16px;border:2px solid var(--sport)"><div style="text-align:center"><div class="small muted">${esc(sel.n)}</div><div class="kbig num" style="color:var(--sport)">+${fmt(kc)}</div><div class="muted small">kcal</div></div>
       <div class="stepper" style="margin-top:12px"><button data-m="-10">−</button><input id="mn" type="number" inputmode="numeric" value="${min}"><button data-m="10">＋</button></div><p class="muted small" style="text-align:center;margin:4px 0">Minuten</p>
       <div class="seg">${INT.map((x, i) => `<button data-int="${i}" class="${i === intI ? 'on' : ''}">${x.t}</button>`).join('')}</div>
-      <button class="btn sport" data-ok>Sport eintragen</button></div>` : ''}`;
+      <button class="btn sport" data-ok>Eintragen</button></div>` : ''}`;
     el.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => { grp = b.dataset.grp; sel = null; draw(); });
     el.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sel = list.find(s => s.key === b.dataset.s); min = sel.min; draw(); setTimeout(() => el.querySelector('[data-ok]').scrollIntoView({ behavior: 'smooth', block: 'end' }), 30); });
     el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { min = Math.max(5, min + +b.dataset.m); draw(); });
@@ -735,7 +753,7 @@ function openSport() {
       toast('⚡ +' + fmt(kc) + ' kcal Sport'); render(); checkRewards();
     };
   };
-  const el = openSheet(`<div class="top"><button class="icon-btn" data-x>✕</button><h2 style="margin:0;color:var(--sport)">⚡ Sport gegenrechnen</h2><span style="width:44px"></span></div><div id="sb"></div>`, 'sportsheet');
+  const el = openSheet(`<div class="top"><button class="icon-btn" data-x>✕</button><h2 style="margin:0;color:var(--sport)">⚡ Sport</h2><span style="width:44px"></span></div><div id="sb"></div>`, 'sportsheet');
   el.querySelector('[data-x]').onclick = closeSheet; draw();
 }
 
@@ -746,15 +764,23 @@ function renderWeek() {
   const vals = ks.map(k => { const t = totals(k); return { k, eat: t.k, sp: Math.round(t.sport * g.sportPct / 100), n: t.n }; });
   const max = Math.max(g.kcal * 1.3, ...vals.map(v => Math.max(v.eat, g.kcal + v.sp)));
   const logged = vals.filter(v => v.n > 0), avg = logged.length ? logged.reduce((a, v) => a + v.eat, 0) / logged.length : 0;
-  const hit = ks.filter(k => inGoal(k, g)).length, spSum = vals.reduce((a, v) => a + v.sp, 0);
-  const deficit = logged.reduce((a, v) => a + (g.tdee + v.sp * 100 / Math.max(1, g.sportPct) - v.eat), 0);
+  const hit = ks.filter(k => { const m = match(k, g); return m && m.win; }).length, spSum = vals.reduce((a, v) => a + v.sp, 0);
+  const H = 180;
   return `<div class="top"><h1>Woche</h1><div class="daynav"><button data-act="wPrev">‹</button>${weekOff ? '<button data-act="wNext">›</button>' : ''}</div></div>
-  <div class="kpis"><div class="kpi"><b class="num">${fmt(avg)}</b><span class="small muted">Ø kcal</span></div><div class="kpi"><b class="num">${hit}/7</b><span class="small muted">im Ziel</span></div><div class="kpi"><b class="num" style="color:var(--sport)">+${fmt(spSum)}</b><span class="small muted">Sport</span></div></div>
-  <div class="card" style="margin-top:12px"><div class="row"><span class="small muted grow">Gegessen pro Tag</span><span class="small"><span style="color:var(--eat)">■</span> Essen <span style="color:var(--sport)">■</span> Sport-Bonus</span></div>
-  <div class="bars"><div class="goal" style="bottom:calc(${g.kcal / max * 100}% * (160 - 22) / 160 + 22px)"></div>${vals.map(v => `<div class="b"><i class="sp" style="height:${v.sp / max * 138}px;opacity:.55"></i><i class="${v.eat > g.kcal + v.sp ? 'over' : ''}" style="height:${v.eat / max * 138}px"></i><span>${WD[parseD(v.k).getDay()]}</span></div>`).join('')}</div>
-  <p class="small muted" style="margin:10px 0 0">Gestrichelt: Tagesziel ${fmt(g.kcal)} kcal</p></div>
-  <div class="card"><div class="row"><div class="grow"><b>Geschätztes Defizit</b><div class="small muted">${logged.length} Tage eingetragen</div></div><b class="num" style="font-size:22px;color:${deficit >= 0 ? 'var(--eat)' : 'var(--bad)'}">${deficit >= 0 ? '−' : '+'}${fmt(Math.abs(deficit))} kcal</b></div><p class="small muted" style="margin:8px 0 0">≈ ${r1(Math.abs(deficit) / 7700)} kg Fett ${deficit >= 0 ? 'weniger' : 'mehr'}</p></div>
-  <h3>Tage</h3>${ks.slice().reverse().map(k => { const t = totals(k); return `<button class="card row" style="width:100%;margin-top:8px" data-act="openDay" data-k="${k}"><span class="grow"><b>${WD[parseD(k).getDay()]}, ${parseD(k).toLocaleDateString('de-AT', { day: 'numeric', month: 'numeric' })}</b><div class="small muted">${t.n ? t.n + ' Einträge' : 'Nichts eingetragen'}${t.sport ? ' · <span style="color:var(--sport)">⚡ ' + fmt(t.sport) + '</span>' : ''}</div></span><b class="num">${t.n ? fmt(t.k) : '–'}</b>${inGoal(k, g) ? ' 🎯' : ''}</button>`; }).join('')}`;
+  <div class="kpis"><div class="kpi"><b class="num">${fmt(avg)}</b><span class="small muted">Ø kcal</span></div><div class="kpi"><b class="num">${hit}/7</b><span class="small muted">🎯 im Ziel</span></div><div class="kpi"><b class="num" style="color:var(--sport)">+${fmt(spSum)}</b><span class="small muted">⚡ Sport</span></div></div>
+  <div class="card" style="margin-top:12px"><div class="bars" style="height:${H + 22}px"><div class="goal" style="bottom:${22 + g.kcal / max * H}px"></div>${vals.map(v => `<button class="b" data-act="openDay" data-k="${v.k}"><i class="sp" style="height:${v.sp / max * H}px;opacity:.55"></i><i class="${v.eat > (g.kcal + v.sp) * 1.05 ? 'over' : ''}" style="height:${v.eat / max * H}px"></i><span${v.k === todayK() ? ' style="color:var(--text);font-weight:800"' : ''}>${WD[parseD(v.k).getDay()]}</span></button>`).join('')}</div></div>
+  <p class="tiny muted" style="text-align:center">Tag antippen zum Öffnen</p>
+  <h3>Gewicht</h3>${weightCard()}`;
+}
+function weightCard() {
+  const bw = data.bw.slice().sort((a, b) => a.d < b.d ? -1 : 1), last = bw[bw.length - 1];
+  let spark = '';
+  if (bw.length > 1) {
+    const pts = bw.slice(-60), mn = Math.min(...pts.map(p => p.kg)) - 0.3, mx = Math.max(...pts.map(p => p.kg)) + 0.3;
+    const xy = pts.map((p, i) => [i / (pts.length - 1) * 300, 80 - (p.kg - mn) / (mx - mn) * 70]);
+    spark = `<svg class="spark" viewBox="0 0 300 90" preserveAspectRatio="none"><polyline fill="none" stroke="var(--eat)" stroke-width="3" stroke-linejoin="round" points="${xy.map(p => p.join(',')).join(' ')}"/></svg>`;
+  }
+  return `<div class="card"><div class="row"><div class="grow"><b style="font-size:26px" class="num">${last ? r1(last.kg) + ' kg' : '–'}</b>${bw.length > 1 ? `<div class="small muted">${(kgLost() >= 0 ? '−' : '+') + r1(Math.abs(kgLost()))} kg seit Start</div>` : ''}</div><button class="btn eat" style="width:auto;padding:14px 18px;font-size:16px" data-act="weigh">⚖️</button></div>${spark}</div>`;
 }
 Object.assign(ACTIONS, {
   wPrev() { weekOff++; render(); }, wNext() { weekOff = Math.max(0, weekOff - 1); render(); },
@@ -763,24 +789,19 @@ Object.assign(ACTIONS, {
 
 // ===== Stats =====
 function renderStats() {
-  const s = stats(), t = titleOf(s.L), nextT = TITLES.find(x => x[0] > s.L);
-  const ring = ringSVG(200, 14, [[s.cur / s.need, 'var(--xp)']]);
-  const got = ACH.filter(a => a[3](s)).length;
-  const bw = data.bw.slice().sort((a, b) => a.d < b.d ? -1 : 1), last = bw[bw.length - 1];
-  let spark = '';
-  if (bw.length > 1) {
-    const pts = bw.slice(-60), mn = Math.min(...pts.map(p => p.kg)) - 0.3, mx = Math.max(...pts.map(p => p.kg)) + 0.3;
-    const xy = pts.map((p, i) => [i / (pts.length - 1) * 300, 80 - (p.kg - mn) / (mx - mn) * 70]);
-    spark = `<svg class="spark" viewBox="0 0 300 90" preserveAspectRatio="none"><polyline fill="none" stroke="var(--eat)" stroke-width="3" stroke-linejoin="round" points="${xy.map(p => p.join(',')).join(' ')}"/></svg>`;
-  }
-  return `<div class="top"><h1>Stats</h1></div>
-  <div class="card" style="text-align:center"><div class="bigring">${ring}<div class="mid"><div style="font-size:50px;line-height:1">${t[2]}</div><b style="font-size:20px;margin-top:4px">${esc(t[1])}</b><span class="small muted">Level ${s.L}</span></div></div>
-  <div class="small muted num">${fmt(s.cur)} / ${fmt(s.need)} XP bis Level ${s.L + 1}${nextT ? ' · nächster Titel ab Level ' + nextT[0] + ': ' + nextT[1] : ''}</div></div>
-  <div class="kpis" style="margin-top:12px"><div class="kpi"><b class="streak num">🔥 ${s.st.n}</b><span class="small muted">Serie</span></div><div class="kpi"><b class="num">${s.best}</b><span class="small muted">Rekord</span></div><div class="kpi"><b class="num">${s.goalDays}</b><span class="small muted">Tage im Ziel</span></div></div>
-  <p class="small muted" style="margin:8px 4px 0">Serie = Tage mit mindestens 2 Einträgen. Ein vergessener Tag pro Woche wird automatisch überbrückt.</p>
-  <h3>Körpergewicht</h3><div class="card"><div class="row"><div class="grow"><b style="font-size:26px" class="num">${last ? r1(last.kg) + ' kg' : '–'}</b><div class="small muted">${bw.length > 1 ? (kgLost() >= 0 ? '−' : '+') + r1(Math.abs(kgLost())) + ' kg seit Start' : 'Trag dein Gewicht ein'}</div></div><button class="btn eat" style="width:auto;padding:14px 18px;font-size:16px" data-act="weigh">⚖️ Wiegen</button></div>${spark}</div>
-  <h3>Erfolge · ${got}/${ACH.length}</h3><div class="ach">${ACH.map(a => `<div class="${a[3](s) ? 'got' : ''}"><b>${a[1]}</b>${esc(a[2])}</div>`).join('')}</div>
-  <h3>So bekommst du XP</h3><div class="card small"><div class="quest"><span class="grow">Jeder Eintrag (bis 8 pro Tag)</span><span class="xpchip">+3</span></div><div class="quest"><span class="grow">Tages-Quests (Mahlzeiten, Ziel, Eiweiß, Wasser, Sport)</span><span class="xpchip">bis +165</span></div><div class="quest"><span class="grow">Barcode scannen</span><span class="xpchip">+2</span></div><div class="quest"><span class="grow">Wiegen</span><span class="xpchip">+10</span></div></div>`;
+  const R = ranked(), r = R.r, L = R.live;
+  const liveTxt = !L ? 'Noch offen' : L.win ? 'Auf Kurs' : L.over ? 'Drüber' : 'Noch zu wenig';
+  const liveCol = !L ? 'var(--muted)' : L.win ? 'var(--eat)' : L.over ? 'var(--bad)' : 'var(--muted)';
+  const bon = L ? L.bon : [['🍽️', 0], ['🥩', 0], ['💧', 0], ['⚡', 0]];
+  return `<div class="top"><h1>Rang</h1></div>
+  <div class="card" style="text-align:center"><div class="promo">${emblem(r.t, 150, r.d)}</div><h2 style="margin:6px 0 2px">${esc(r.name)}</h2>
+  ${r.need ? `<div class="pbar" style="margin:10px 20px 4px"><i style="width:${r.cur}%;background:${TIERS[r.t][1]}"></i></div><div class="small muted num">${r.cur} / 100 RP</div>` : `<div class="small muted num">${r.cur} RP</div>`}</div>
+  <h3>Heutiges Match</h3><div class="card"><div class="row"><b class="grow" style="color:${liveCol};font-size:20px">${liveTxt}</b>${L ? `<b class="num" style="color:${liveCol};font-size:20px">${L.rp > 0 ? '+' : ''}${L.rp} RP</b>` : ''}</div>
+  <div class="row" style="margin-top:10px;gap:8px">${bon.map(([e, ok]) => `<span class="bonus ${ok ? 'ok' : ''}">${e} +5</span>`).join('')}</div></div>
+  <h3>Letzte Matches</h3><div class="card">${R.hist.length ? `<div class="hist">${R.hist.slice(-7).map(h => `<span class="${h.win ? 'w' : 'l'}">${h.gain > 0 ? '+' : ''}${h.gain}</span>`).join('')}</div>` : '<div class="muted small">Ab morgen zählt jeder Tag.</div>'}</div>
+  <div class="kpis" style="margin-top:12px"><div class="kpi"><b class="num streak">🔥 ${R.streak}</b><span class="small muted">Siegesserie</span></div><div class="kpi"><b class="num">${R.wins}</b><span class="small muted">Siege</span></div><div class="kpi"><b class="num" style="font-size:16px">${esc(R.peak.name)}</b><span class="small muted">Bester</span></div></div>
+  <h3>Ränge</h3><div class="card ladder">${TIERS.slice().reverse().map(([n], i) => { const t = 7 - i; return `<div class="row ${t === r.t ? 'on' : ''}">${emblem(t, 32)}<span class="grow">${n}</span>${t === r.t ? '◀' : ''}</div>`; }).join('')}</div>
+  <p class="tiny muted" style="text-align:center">Sieg = Tag im Ziel · 3 Siege in Folge +5 · erreichte Ränge bleiben</p>`;
 }
 Object.assign(ACTIONS, {
   weigh() {
@@ -792,7 +813,7 @@ Object.assign(ACTIONS, {
     const inp = el.querySelector('#kg');
     el.querySelector('[data-x]').onclick = () => { closeSheet(); render(); };
     el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { inp.value = (Math.round((+inp.value + +b.dataset.d) * 10) / 10).toFixed(1); });
-    el.querySelector('[data-ok]').onclick = () => { const kg = +String(inp.value).replace(',', '.'); if (!(kg > 30 && kg < 300)) return; data.bw = data.bw.filter(b => b.d !== k); data.bw.push({ d: k, kg }); save(); closeSheet(); toast('⚖️ ' + r1(kg) + ' kg gespeichert · +10 XP'); render(); checkRewards(); };
+    el.querySelector('[data-ok]').onclick = () => { const kg = +String(inp.value).replace(',', '.'); if (!(kg > 30 && kg < 300)) return; data.bw = data.bw.filter(b => b.d !== k); data.bw.push({ d: k, kg }); save(); closeSheet(); toast('⚖️ ' + r1(kg) + ' kg'); render(); checkRewards(); };
     el.querySelectorAll('[data-delbw]').forEach(b => b.onclick = () => { data.bw = data.bw.filter(x => x.d !== b.dataset.delbw); save(); ACTIONS.weigh(); });
   },
 });
@@ -801,8 +822,8 @@ Object.assign(ACTIONS, {
 function renderProfile() {
   const p = data.profile, g = goals();
   const sel = (id, opts, v) => `<select data-p="${id}">${opts.map(([val, t]) => `<option value="${val}" ${String(val) === String(v) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
-  return `<div class="top"><h1>Ziele</h1></div>
-  <div class="card" style="text-align:center"><div class="small muted">Dein Tagesziel</div><div class="kbig num">${fmt(g.kcal)}</div><div class="small muted">kcal · Verbrauch ohne Sport ≈ ${fmt(g.tdee)}</div>
+  return `<div class="top"><h1>Profil</h1></div>
+  <div class="card" style="text-align:center"><div class="small muted">Dein Tagesziel</div><div class="kbig num">${fmt(g.kcal)}</div><div class="small muted">kcal pro Tag</div>
   <div class="macros"><div><b class="num" style="color:var(--p)">${g.prot} g</b><div class="small muted">Eiweiß</div></div><div><b class="num" style="color:var(--c)">${g.carb} g</b><div class="small muted">Kohlenh.</div></div><div><b class="num" style="color:var(--f)">${g.fat} g</b><div class="small muted">Fett</div></div></div></div>
   <h3>Ziel</h3>
   <label class="field">${sel('pace', PACE.map((x, i) => [i, x.t + ' (' + x.s + ')']), p.pace)}</label>
@@ -811,16 +832,14 @@ function renderProfile() {
   <label class="field"><span>Alter</span><input data-p="age" type="text" inputmode="numeric" value="${p.age}"></label>
   <label class="field"><span>Größe cm</span><input data-p="cm" type="text" inputmode="numeric" value="${p.cm}"></label>
   <label class="field"><span>Gewicht kg</span><input data-p="kg" type="text" inputmode="decimal" value="${r1(curWeight()).replace(',', '.')}"></label></div>
-  <label class="field"><span>Alltag (ohne Sport, der wird extra gezählt)</span>${sel('act', ACT.map((x, i) => [i, x.t + ' – ' + x.d]), p.act)}</label>
-  <h3>Feinheiten</h3>
-  <label class="field"><span>Sport-Kalorien zum Essen dazurechnen</span>${sel('sportPct', [[100, '100 % (alles)'], [75, '75 % (empfohlen, Uhren-Werte sind oft zu hoch)'], [50, '50 %'], [0, 'Gar nicht']], p.sportPct)}</label>
-  <label class="field"><span>Eiweiß pro kg Körpergewicht</span>${sel('prot', [[1.2, '1,2 g'], [1.6, '1,6 g'], [1.8, '1,8 g (Krafttraining)'], [2.0, '2,0 g'], [2.2, '2,2 g']], p.prot)}</label>
-  <label class="field"><span>Wasser-Ziel (Gläser à 250 ml)</span>${sel('water', [6, 8, 10, 12].map(n => [n, n + ' Gläser = ' + r1(n / 4) + ' l']), p.water)}</label>
+  <label class="field"><span>Alltag (ohne Sport)</span>${sel('act', ACT.map((x, i) => [i, x.t + ' – ' + x.d]), p.act)}</label>
+  <h3>Mehr</h3>
+  <label class="field"><span>Sport-kcal dazurechnen</span>${sel('sportPct', [[100, '100 %'], [75, '75 % (empfohlen)'], [50, '50 %'], [0, 'Gar nicht']], p.sportPct)}</label>
+  <label class="field"><span>Eiweiß pro kg</span>${sel('prot', [[1.2, '1,2 g'], [1.6, '1,6 g'], [1.8, '1,8 g'], [2.0, '2,0 g'], [2.2, '2,2 g']], p.prot)}</label>
+  <label class="field"><span>Wasser pro Tag</span>${sel('waterL', [1.5, 2, 2.5, 3, 3.5, 4].map(n => [n, r1(n) + ' l']), g.waterL)}</label>
   <h3>Daten</h3>
-  <div class="card small muted">Alles bleibt nur auf diesem Gerät. Sichere ab und zu eine Kopie.</div>
-  <button class="btn" data-act="export" style="margin-top:10px">⬇️ Sicherung exportieren</button>
-  <label class="btn" style="margin-top:10px">⬆️ Sicherung importieren<input type="file" accept=".json,application/json" data-act-import hidden></label>
-  <p class="tiny muted" style="text-align:center;margin-top:20px">Lebensmitteldaten: Open Food Facts (Open Database License) und eigene Basis-Liste. Kalorien für Sport: MET-Werte, Näherung.</p>`;
+  <div class="grid2"><button class="btn" data-act="export">⬇️ Sichern</button><label class="btn">⬆️ Laden<input type="file" accept=".json,application/json" data-act-import hidden></label></div>
+  <p class="tiny muted" style="text-align:center;margin-top:20px">Daten nur auf diesem Gerät · Lebensmittel: Open Food Facts (ODbL)</p>`;
 }
 Object.assign(ACTIONS, {
   export() { const b = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'diaet-' + todayK() + '.json'; a.click(); },
@@ -839,7 +858,7 @@ document.addEventListener('change', e => {
 });
 
 // ===== Einstieg =====
-let onb = { step: 0, sex: 'm', age: 25, cm: 180, kg: 80, act: 0, pace: 1, prot: 1.8, sportPct: 75, water: 8 };
+let onb = { step: 0, sex: 'm', age: 25, cm: 180, kg: 80, act: 0, pace: 1, prot: 1.8, sportPct: 75, waterL: 2.5 };
 function renderOnboarding() {
   const o = onb, steps = 4;
   const opt = (k, v, t, s, em) => `<button class="opt ${o[k] === v ? 'on' : ''}" data-o="${k}" data-v="${v}"><span style="font-size:28px">${em}</span><span>${t}${s ? `<small>${s}</small>` : ''}</span></button>`;
