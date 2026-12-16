@@ -473,19 +473,19 @@ function renderToday() {
   const ring = ringSVG(176, 16, [[segEat, over ? 'var(--bad)' : 'var(--eat)'], [segSportUsed, 'var(--sport)']]);
   const isToday = k === todayK();
   const dlabel = isToday ? 'Heute' : k === addDays(todayK(), -1) ? 'Gestern' : WD[parseD(k).getDay()] + ', ' + parseD(k).toLocaleDateString('de-AT', { day: 'numeric', month: 'numeric' });
-  const R = ranked();
   const mac = (n, v, goal, col) => `<div class="macro"><div class="tiny muted">${n}</div><div class="bar"><i style="width:${Math.min(100, v / goal * 100)}%;background:${col}"></i></div><div class="tiny num" style="margin-top:3px">${fmt(v)}<span class="muted">/${goal} g</span></div></div>`;
   const meals = MEALS.map(m => {
     const es = d.e.map((e, i) => [e, i]).filter(([e]) => e.m === m.id); const kc = es.reduce((a, [e]) => a + e.k, 0);
-    return `<div class="card" style="padding:0"><div class="meal"><div class="em">${m.em}</div><b class="grow">${m.name}</b>${es.length ? `<span class="num muted">${fmt(kc)}</span>` : ''}<button class="add" data-add="${m.id}" aria-label="${m.name} eintragen">+</button></div>
+    if (!es.length) return '';
+    return `<div class="card" style="padding:0"><div class="meal"><div class="em">${m.em}</div><b class="grow">${m.name}</b>${es.length ? `<span class="num muted">${fmt(kc)}</span>` : ''}</div>
     ${es.length ? `<div class="items">${es.map(([e, i]) => `<div class="item" data-act="editEntry" data-i="${i}"><span class="grow ell">${esc(e.n)}</span><span class="k num">${fmt(e.k)}</span></div>`).join('')}</div>` : ''}</div>`;
   }).join('');
   const fitSugg = isToday ? fitnessToday(k).filter(f => !d.s.some(s => s.ref === f.key)) : [];
-  const sport = `<div class="card meal sport" style="padding:0;display:block"><div class="meal"><div class="em">⚡</div><b class="grow" style="color:var(--sport)">Sport</b>${d.s.length ? `<span class="sportk num">+${fmt(sportBonus)}</span>` : ''}<button class="add" data-act="openSport" aria-label="Sport eintragen">+</button></div>
+  const sport = !d.s.length && !fitSugg.length ? '' : `<div class="card meal sport" style="padding:0;display:block"><div class="meal"><div class="em">⚡</div><b class="grow" style="color:var(--sport)">Sport</b>${d.s.length ? `<span class="sportk num">+${fmt(sportBonus)}</span>` : ''}</div>
     ${d.s.length || fitSugg.length ? `<div class="items">${d.s.map((x, i) => `<div class="item" data-act="delSport" data-i="${i}"><span class="grow ell">${esc(x.n)} <span class="muted small">${x.min}′</span></span><span class="sportk num">+${fmt(x.k)}</span></div>`).join('')}
     ${fitSugg.map(f => `<div class="item" data-act="takeFit" data-key="${f.key}"><span class="grow ell">${esc(f.n)}</span><span class="sportk">＋</span></div>`).join('')}</div>` : ''}</div>`;
   const ml = waterMl(d), wl = g.waterL;
-  return `<div class="top"><div class="daynav"><button data-act="prevDay">‹</button><h1>${dlabel}</h1>${isToday ? '' : '<button data-act="nextDay">›</button>'}</div><button class="chipbtn" data-act="goStats">${emblem(R.r.t, 26, '')}<span>${esc(R.r.name)}</span></button></div>
+  return `<div class="top"><h1>${dlabel}</h1></div>
   <div class="card"><div class="ringc">${ring}<div class="mid"><div class="big num" style="color:${over ? 'var(--bad)' : 'var(--text)'}">${fmt(Math.abs(left))}</div><div class="small muted">${over ? 'zu viel' : 'übrig'}</div></div></div>
   <div class="sumrow num"><span>🍽️ ${fmt(t.k)}</span><span style="color:var(--sport)">⚡ +${fmt(sportBonus)}</span><span class="muted">🎯 ${fmt(g.kcal)}</span></div>
   <div class="macros">${mac('Eiweiß', t.p, g.prot, 'var(--p)')}${mac('Kohlenh.', t.c, g.carb, 'var(--c)')}${mac('Fett', t.f, g.fat, 'var(--f)')}</div></div>
@@ -544,8 +544,7 @@ function drawAddBody(qv) {
   let html = '';
   if (!qv.trim()) {
     const list = addTab === 'fav' ? data.fav : data.recent;
-    html = `<div class="bigrow"><button class="bigbtn" data-scan><span class="e">📷</span>Barcode scannen</button><button class="bigbtn" data-quick><span class="e">⚡</span>Nur kcal</button></div>
-    <div class="seg"><button data-t="recent" class="${addTab === 'recent' ? 'on' : ''}">Zuletzt</button><button data-t="fav" class="${addTab === 'fav' ? 'on' : ''}">⭐ Favoriten</button></div>
+    html = `<div class="seg"><button data-t="recent" class="${addTab === 'recent' ? 'on' : ''}">Zuletzt</button><button data-t="fav" class="${addTab === 'fav' ? 'on' : ''}">⭐ Favoriten</button></div>
     ${list.length ? list.slice(0, 40).map(resRow).join('') : `<div class="empty">${addTab === 'fav' ? '☆ antippen zum Merken' : 'Noch leer'}</div>`}
 `;
     resultCache = {}; for (const it of list) resultCache[it.key] = it;
@@ -589,7 +588,6 @@ function openAmount(it, opts = {}) {
   <div class="macros" id="mc" style="text-align:center"></div>
   <div class="chips">${chips.map(([v, t]) => `<button class="chip" data-g="${v}">${esc(t)}</button>`).join('')}</div>
   <div class="stepper"><button data-d="-10">−</button><input id="g" type="number" inputmode="decimal" value="${g}"><button data-d="10">＋</button></div><p class="muted small" style="text-align:center">Gramm / ml</p>
-  ${opts.edit ? '' : `<div class="seg">${MEALS.map(m => `<button data-meal="${m.id}" class="${m.id === addMeal ? 'on' : ''}">${m.em} ${m.name.slice(0, 6)}</button>`).join('')}</div>`}
   <button class="btn eat" data-ok style="margin-top:14px">${opts.edit ? 'Speichern' : 'Eintragen'}</button>
   ${opts.edit ? '<button class="link" data-del style="color:var(--bad)">Eintrag löschen</button>' : ''}
   ${it.src === 'own' ? '<button class="link" data-editown>Nährwerte bearbeiten</button>' : ''}
@@ -831,7 +829,7 @@ function renderProfile() {
   <div class="grid2"><label class="field"><span>Geschlecht</span>${sel('sex', [['m', 'Männlich'], ['w', 'Weiblich']], p.sex)}</label>
   <label class="field"><span>Alter</span><input data-p="age" type="text" inputmode="numeric" value="${p.age}"></label>
   <label class="field"><span>Größe cm</span><input data-p="cm" type="text" inputmode="numeric" value="${p.cm}"></label>
-  <label class="field"><span>Gewicht kg</span><input data-p="kg" type="text" inputmode="decimal" value="${r1(curWeight()).replace(',', '.')}"></label></div>
+</div>
   <label class="field"><span>Alltag (ohne Sport)</span>${sel('act', ACT.map((x, i) => [i, x.t + ' – ' + x.d]), p.act)}</label>
   <h3>Mehr</h3>
   <label class="field"><span>Sport-kcal dazurechnen</span>${sel('sportPct', [[100, '100 %'], [75, '75 % (empfohlen)'], [50, '50 %'], [0, 'Gar nicht']], p.sportPct)}</label>
