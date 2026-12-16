@@ -1,0 +1,2429 @@
+0000627601182|Hackbraten|Dreistern|187|7.3|4.5|15||
+0008889000082|Bananen-Brötchen|Turnüzer|384|5.7|54|16||A
+0011110093882|Mac and cheese|Kroger|379|12.1|69|6||
+0015869017182|Rosenkohl Röschen|Bofrost|46|4.9|3.4|0.3||
+0025040002382|Frisches Rinderhüftsteak|Lidl|115|22|0|3||
+0034000441082|Reeses's Peanut Butter Cups 4 Pack|Reese‘s|533|11|58|29|42.5|
+00459082|simplyfree|Pizza-Fix|260|17|42|1.9||
+0046705652182|Mettwurst|Lutz|405|13|0.4|39||
+0046900001082|Ranch Style Beans|Ranch Style|115|5.3|16.8|2.7|131|
+00502082|Salami Pizza|Frostland|261|10|25|13|300|
+0053000067382|Gouda|K-Classic|345|23|2.4|27|100|
+0054467050382|Hot cocoa mix marshmallow, hot cocoa|Conifer Specialties Inc.|393|7.1|78.6|5.4|28|
+0055848500182|Coffee Syrups Thin Toasted Marshmallow|Matteo's|0|0|0|0||
+0058496459482|Jasmine Rice|Ben's Original Bistro Express|175|3.8|35.4|1.7|240|
+0084909001382|Sesamsaat|Cocktail Brand|632|24|5.3|55||
+0087703023482|Wang korea, korean beef b.b.q. sauce|Wang Korea|125|1.9|31.7|0|36|
+0098931297682|Arabisches Fladenbrot|Linaba Foods|316|10.4|65|0.9|60|
+0204268737982|Mozzarella|Mondo Italiano|198|14.4|0.8|15.2|125|
+02248882|Vegan Protein Vanilla|Alpha Poser Food|355|79|4.5|1.5|40|
+0262390031082|Couscous aus Roten Linsen|lazzaretti|351|28|52|1.7|100|
+0262448050382|Vegane Kabanossi|Planeo|298|29.1|12|14.3|32|
+0311778859982|Limonate||38|0.5|9.5|0.1||
+0321542437582|Kapern|Edeka|31|2.4|1.2|0.3||
+03702482|Ultimate Protein|Strive|382|85|1.6|4.8|35|
+0400000021782|Sticky bun|Braums|200|3.4|28.4|10|88|
+0407030817182|BEEF BALLS|Willms Fleisch|244|16|0|20|22|
+0410905072482|Préparation de bar entier au poivron piquillo|Grand frais|170|19|0.7|10|100|
+0420640856382|Zero Sauce Indian Curry|Bodylab|25|0.5|5|0.5|10|
+0421521112582|Poêlée paysanne|Bonduelle|67|1.7|7.4|2.7|250|
+0424703366582|Barrita proteica|Ynsadiet|449|20.9|42.9|20|35|
+04313882|Echte Griller Bratwurst|Echt Gut|270|13.9|1.6|23.1||
+0435503799982|Maquée de chèvre|Bio ferme|156|9.3|2.3|12.2|125|
+0440009037582|Twice Infuso a Freddo Orange Bitter||2||0.6||3|
+0440304015582|Protein flakes|Foodspring|346|53|8.8|4.3|10|
+0440979002382|Burger Chicken|Green Way|193|11|9.3|11|170|
+04624882|Nudelsalat mit Schinkenwurst|Golßener|211|4.4|16|14||
+05115082|Grissini Al Sesamo|Edeka|426|14.9|68|9.5|100|
+05797882|Hähnchen Mini Schnitzel|Rewe|227|12.9|19.5|10.7||
+0608171020782|Navratan Korma|Vimal|154|1.8|12.4|10.8|150|A
+06086282|Suppengrün XXL||31|1|4|0|100|
+0640151714482|Coffee County Protein Drink Macchiato Caramel|Chiefs|52|7.6|2.9|1.1|330|
+0670400215382|ono bar wild coco loco|go fitness|510|34|18|33|40|
+0676424709982|Power Carb Heat Coconut Water|MNSTRY|380|0.1|93.7|0.1||
+0705632811382|Feige zum Käse||124|1|28|0.4||
+0722252130082|Crunchy Peanut Butter|CLIF BAR|403|16|59|10.5|68|
+0726684689682|Triple Magnesium|Pillar|0|0|0|0|5|A
+0736211605382|Fish Sauce|Red Boat|108|28|0.5|0.5||
+0745314411882|California Veggie Möhre|Gürün Kitchen|149|3.4|20.2|5.8|220|
+0747599404382|Intense dark salted carmel dark choclate|Ghirardelli|455|0.3|6.4|3.2|10.6|
+07555882|Pectoral Brust Kamellen Klassisch|WEPA Apothekenbedarf GmbH|377|0.5|94|0|100|
+0757528046682|CRISPS FUEGO|Takis|571|7.1|50|39.3|28|
+0767301140582|Whole mandarin orange segments|Northeast|43|0.7|10|0||
+0799142592282|Tomaten Chili Reis||353|9.9|70.6|1.7||
+0814109021282|Candy pop popcorn|Candy Pop|500|3.3|63.3|26.6|28|
+0815085016682|Frozen Lemonade Slushie — Strawberry|Scoot|90|0|23.6|0|89|
+0818928000282|Di Martino Paccheri||358|14|72.5|1.5||
+0853694003082|Greek yogurt|Ehrmann|127|7.3|21.3|1.3|150|
+0858764000282|Organic Miso Red Miso|Hikari Miso|208|8.3|33.3|4.2|18|
+0888849011582|Crispy Cookies and Cream|Quest|288|34.6|44.2|11.5|52|
+0898539043182|Feiner Weichkäse mit Blauschimmel||404|15|0.1|38||
+12077182|Old Amsterdam Cheddar|Westland (große Scheibe)|332|29.4||23.5|25|
+15003782|Forcaccia Morbida|Drago|292|6.9|42|10||
+15250582|Flohsamen||267|15|0.5|6.5||
+17652582|Aceto balsamico|Metro|266|2.1|60|0||
+2000000020882|Thai Duft Reis|Bettys Reisküche|350|7|78.8|0.7||
+2000000149082|WPC-80 Erdbeere|Bodybuilding Depot|386|76.3|5.5|7.3|50|
+2000000151882|Salzstangerl|Backbox|348|12.5|66.2|2.6|80|HA
+2000003427482|Almonds|Nuts|621|24.5|4.8|53.3||A
+20003982|Lemon Pepper Seasoning|Fresh & Easy|0|0|0|0||
+20005382|Botersprits|Sondey|548|4.9|62|31|40|
+20007782|Spätzle-Rindfleisch-Pfanne|Culinea|89|5|10.6|2.7|300|
+20012182|cornflour|Belbake|349|0.4|86|0.1||
+20032982|Californian Pistachios - Roasted & Salted|Alesto|605|26.5|10.3|49.2|30|
+20039882|Paprika-Schoten geröstet|Freshona|39|0.6|6.8|0.5||
+20068882|Erdbeer-Vanille Konfitüre Extra|Maribel|227|0.3|54.7|0.2||
+20082482|Frischkäsezubereitung mit frischem Schnittlauch|Cremisée|285|7.4|2.5|27|30|
+2009010016382|Aceite de coco con sabor a limoncillo|Gutbio|819|0|0|91||
+2009010018782|Veganer Burger classic||287|11|28|14||
+2009010183282|Ostertüte Weizenbrötchen zum Fertigbacken|Brotland GmbH|249|8.4|52|0.3|80|
+2009010337982|Duo Creme Haselnuss|Milch Mäuse|574|4.2|55.1|37.5||
+20093082|Steamed Sticky Rice With Banana|Vitasia Thai|200|2.7|40|3.3|75|
+20102982|15 Fischstäbchen|Penny|190|13|14|8.9||
+20104382|Hořčice kremžská|Kania|140|4.9|17.2|5.6|10|
+20126582|Herb Chicken Breat|Dulano|103|20|1|2|75|
+20134082|Stremel Lachs Dill|nautica|237|21|0|17|100|
+20141882|Saft - Tomatensaft mit Meersalz|solevita bio|18|0.8|2.9|0.1||
+20147082|Wildpreiselbeeren||173|0.1|41.2|0.2||
+2015020001782|Baumkuchen Trüffel Chili|Groch & Erben|563|6.1|48.5|37.6|100|
+20160982|Vogelnestli||429|6|70.2|13.4||
+20170882|Bio-Apfel-Bananenmark|Norma Bio Sonne|67|0.5|14.3|0.4|120|A
+20172282|Königsberger klopse|lidl|127|5.8|5|9.1||
+20186982|spaghetti|Villa Gusto|351|12|71|1.4||
+20197582|Zimtsterne|Conrad Schulte|481|10|52|25.2||
+20199982|Sahne pudding|Landfein|163|3.2|17.9|8.5||
+20201982|Premium Kirschpaprika|Finest|158|3.4|12.1|10.3||
+20207182|Bio-Fruchtschnitte Mandel-Banane|Bio Sonne|411|9|55|16|30|
+20233082|grüner tee|cornwall|3|0.2|0.1|0.1||
+20234782|Datteln ohne stein||281|2|64.1|0.3||
+20236182|Spaghetti au blé complet bio|Bio Sonne|348|12|67|2||
+20239282|Kirsch Sirup|Trimm|87|17|3.2|0.7||
+20241582|Doppelkeks|Penny|470|5.4|68.7|18.5||
+20243982|Vita D'or Schweizer Rapsöl|Vita d'Or|828|0|0|92||
+20244682|Bio Ingwer Shot||52|0|13|0||
+20252182|Hünerfrikassee mit Reis|Meine Mahlzeit|123|7.1|13.7|4.1||
+20263782|Gorgonzola|Villa Gusto|347|20.4|0.4|29.3||
+20264482|Nuss Variationen||646|19|6|58||
+20269982|Gebrannte Kürbiskerne|Vita|517|15.6|52.6|24.4||
+20271282|Sirup mit Orangengeschmack||310|0.5|75|0.5||
+20276782|Sauce foie gras cuisinée à la crème légère|norma|135|1.8|6.2|11.2||
+20293482|XXL Hamburher|Landmark|254|18|0.5|20||
+20313982|DELIKATESS MAYONNAISE|Cook!|705|0.8|2.3|77|5|
+20318482|Schweine Schnitzel|Gut Bartenhof|207|16|15|9|100|
+20323882|Švestkový kompot|Finest gourmet|72|0.6|15.5|0.5||
+20328382|Mojo Picos|SolMar|133|2|7.7|10.8|100|
+20332082|Salchichón extra|Realvalle|294|0|72|0||
+20336882|Blätterteig Herzen|Delicia|553|6.8|53.6|34||
+20347482|Marinierter Grillkäse|Leckerrom|374|16|0.9|34|100|
+20348182|Koch Hinterschinken|Gut Bartenhof|103|20|1|2||
+20354282|Oliven mit Knoblauch||130|1.3|1.6|12.5||
+20359782|Deliziosa Hawaii|Lidl Trattoria Alfredo|200|9.7|28.7|4.7|350|
+20438982|Pâte à tartiner caramel|Deluxe|569|0.8|63.2|34.8|15|
+20442682|Bio Schinkenwurst|Naturgut|282|13|1|25||
+20443382|Olijven / Olives|Baresa|172|1|0|18|100|
+20482282|Tonno Pesto|Deluxe|222|3.9|3|21.3|100|A
+20491482|Königsberger Klopse|culinea|139|6.4|5.5|10.1||
+20517182|Salsa Dip Sour Cream|Crusti croc|220|0.6|6|21.5||
+20518882|Olio extra vergine d'oliva italia|Italiamo|824|0|0|91.6||
+20542382|Land Baron (Geräuchert)|Alpengut|346|28|0|26||A
+20600082|Erdnüsse Ungesalzen|Bravo|626|24.7|11.1|51.8||
+20613082|Bio-Karottensaft|Naturgut|31|0.8|6|0||
+20677282|appel, mango en passievrucht|Solevita|47|0.2|11|0.1||
+20688882|TO GO Sushi|Select & Go|159|5.3|22.7|4.9|230|
+2070000237582|Caramel Donut Globus|Globus|441|4.8|47|26|69|
+20706982|Grandino Soft Baked Triple Choc|Sondey|476|5.4|61.3|23.2|26|
+20738082|Cheese Gorgonzola||400|24|0|32||
+20750282|Bio Haferdrink|Vemondo|39|0.7|7.8|1.2||
+20751982|Germknodel prunes|Alpenfest Style (Lidl)|266|6.6|53|2.5||
+20797782|Custard with biscuit|Milbona|133|2.5|23|3.3|125|
+20800482|Norwegian Smoked Salmon|Deluxe|162|24.2|1.5|6.5|50|
+20810382|Bourbon Vanilla|Bon Gelati|219|2.6|25.4|11.8||
+20815882|Chocolate negro. Cacao 95% mínimo|J.D: Gross|579|12.8|10.9|50|12.5|
+20816582|Speisequark 40 % Fett i. Tr.|Milbona|139|9|3.2|10|250|
+20831882|Schwäbische Schupfnudeln|chef select/LIDL|180|5.4|34.5|1.7|100|
+20856182|Maccaronelli|Landfreund|361|13|70|2.5||
+20896782|Hacksteak mit Reis und Gemüse|Theas Beste|122|5.9|15|3.6||
+20919382|Pizza Hawaii|Trattoria Alfredo (Lidl)|195|9.2|26.6|5.3||
+20977382|Black beans|Lidl|341|21.6|46.9|1.4||
+20986582|Bio Joghurt Vanille|ein gutes Stück Heimat|90|3.5|13|2.9|200|A
+2100100027582|Яблоко сушеное|Вкусвилл|203|2.2|48|0.2|75|
+2100100591182|Батончик-Мюсли С Бананом|Вкусвилл|407|4|76.7|7.5|55|
+2100100845582|Вафли Сахарные &quot;Парижские&quot;|ВкусВилл|471|7.8|59.2|22.6|30|A
+2100776002982|Rindwurst|Sutter|286|12|2|26||
+2104018010582|SPANFERKEL-SCHINKENKEULE GEBRATEN||160|21|1|8||
+2106022003482|Jagdwurst - Stange|Globus|173|18|0.5|11||
+2107784002782|Sächsische Käseplatte||326|23|0|26||
+21092282|Doppelkeks|Penny|468|6.3|66|19||
+21100482|Pandoro Classico||405|7.6|48|20||
+2115868000982|Weltmeister-Mehrkornbrot geschnitten||257|8.9|39|5.7||
+2132187003982|Lammroster halbgrob||189|16.1|0|13.8||
+2133381000982|Berliner||342|7.8|46.6|13.5||
+21370182|Penny emmentaler gerieben|Penny|369|29|2.6|27|30|
+2138903007982|Entrecôte|Aldi Bio|166|19|0|10||
+21436482|Mozarella-Tomaten-Bällchen||306|14.1|21.3|17.8||
+21440182|Kalifornische Pistatien Geröstet||606|23.4|12.5|49.2||
+21480782|Veganes Sandwich-Eis||205|2.9|27.5|8.3||
+21501982|Knusper bande||528|2.9|65.4|28.3||
+21538582|Tahini nach griechischer Art (Sesampaste)|Mitakos|674|25.3|3.6|60.3||
+21652882|Handgemachter Hinterschinken im Chilimantel, geräuchert|Unsere Hausmarke|126|19|0.9|5|150|
+2165493003582|Österreichischer Bergkäse||383|27|0|31||
+21702082|Fettarmer Joghurt - Zitrone|Penny|80|3.2|12.7|1.4||
+21764882|Vegane Schnitzel|Food for Future|286|11|22|16||
+21818882|Tortelloni Tomate-Mozzarella|Penny|196|8.4|33|3||
+2186219003082|Handgemachter Hinterschincken|Meine Metzgerei|133|21|1|5||
+2186879007482|Frisches Schweinefilet|Meine Metzgerei|119|23||3||
+21876882|Cupcake||369|||||
+21912382|Bio Rahm-Blumenkohl|Natur Gut|229|2.4|5.9|2.1|100|
+21940682|Hähnchenschnitte Cordon Bleu|Land Mark|205|14|12|11||
+2195829001982|Berliner Nuss-Nougat|Rewe|419|7.4|45.7|22.4||
+2199207002882|Mühlenbrot|Dennree|220|8|44|0.8||
+2200258651582|Schoko Reiswaffel zartbitter|BioPrimo|488|6.6|61|23|16.7|
+2200277991782|Tee Stube Cold Brew||1|0.1|0.1|0.1||
+2200279931182|Haferdrink schoko||49|1|8.2|1.3||
+2200312863982|Linseneintopf|Müller Bio Primo|64|3.2|8.6|1.1|400|
+2201530002382|Bonifaz Grüner Pfeffef|Bergader|442|13.7|0.1|43|100|
+2201909007482|Filetsteak|Gut bio (Aldi Süd)|112|22|0.5|2.5||
+2202820008282|Hähnchenbrust ohne Haut, ohne Knochen, frisch|Bruno Siebert|108|25|0|0.8||
+22031082|Frucht-Komposition|Best Moments|71|0.3|15.5|0.2||
+2205111004482|Aldi Irisches Beefsteak|ATC|125|23|0.5|3.5||
+22072382|Balsamico Essig|San Fabio|107||21.8|||
+22074782|Brat- & Grilltaler|Penny|299|20|3|23|70|
+2208239001982|Röstzwiebelweckerl|Spar|271|11.2|44.5|4.4|61.7|A
+2208270002382|Börek Mit Spinat Und Käse|Spar|264|8.8|31|11||A
+2208288001582|Pitabrot Lepinja|Spar|236|6.8|49|1.3|200|A
+2208591002382|Tomatenciabatta|Spar|209|7.7|41|0.8|132|A
+2209058003782|Kirsch-Marmor Schnitte|Spar|301|3.6|34|16||A
+2209091002582|Nuss Donut|Spar|498|5.4|48|31|70|A
+2209150004182|Veganer Apfelkuchen|Spar|186|1.6|33|4.8|100|
+22112682|Pflanzenöl aus Raps|Bellasan|828|0|0|92||
+22114082|Sahne Heringsfilets mit Sahne in der Sauce|Almare seafood|311|7.2|6.1|29||
+22118882|Blattsalat Rohkost-Mix|Aldi|23|1.5|2.7|0.2|100|
+22125682|Heringsfilet, Curry-Ananas-Creme|Armada|241|13|4|19||
+22129482|Cashew-Peanut-Mix Honig-Salz|Farmer|539|17.5|40|33.2|30|
+22137982|Meringues Dessert Crème CHOCOLAT|MIGROS|145|4|23|4|145|
+22152282|Cremiger Joghurt mild|bio|73|4.3|5.3|3.8|125|
+2216757003982|Goldlocke|Blue Bay|116|23.5|0|2.4|100|
+22168382|Popcorn salé||436|7.9|41|17|100|
+22173782|Kokos Makronen mit Zartbitterschokolade|Aachener Zucker und Backwaren |452|5.3|51|24||
+22216182|kokosmilch|Taste of asia|123|0.9|2.5|12|400|
+22222282|Recovery Protein|Beachbody|130|27.8|10|1|40|
+22277282|Frikadellen bällchen||278|13.3|6.5|22||
+2232597003982|Makrelenfilet|Deutsche See|274|19|0|22|100|
+2257275002682|Pasta mit Bolognese|REWE|221|11.9|30|5||
+2257865006182|Kalbs-Ossobuco|Lidl|126|19.9|0.5|4.9||
+2258100003782|Putenlachsfilet||118|27.1|0.1|1.1||
+2265370001882|Kellergeist-Schnittkäse||374|25.5|0|30.2||
+2280208005382|Lamm medaillons in Kräutermarinade||147|21|0|7||
+22868282|Portionen vom Lachsfilet|Berida|244|20|0.5|18|125|
+2287786006282|Black Aged Pepper|Fair&Gut|214|20|1.8|14|100|
+2288173005482|Karree Steak|Tann|146|21|0.8|6||A
+2288631006082|Rindschnitzel|S-Budget|121|20.6|0|4.2||A
+2293923002482|Leerdammer||356|18.5|1|27.5||
+2300336002982|Kärntner Bauernspeck|KARNERTA GmbH|366|23|1.2|30||A
+2300357003982|Obazda|Vinzenzmurr|325|10|1.5|31||
+23006782|Balletjes|Vega|182|19|9.2|6.6|100|
+23019782|Vegane Nacho Ecken|Food For Future|345|2.6|30|23||
+2308179711252305003582|Landkuchen Erdbeer-Rhabarber|Marktkauf|303|3.6|34|16||
+2308180111253618003582|Landkuchen Mohnstreisel|Marktkauf|309|6.2|43.7|12||
+2308260011252727003582|Stachelbeer-Streuselkuchen|Marktkauf|278|3.4|35|13.4||
+23171282|Mehrkorn Brötchen|Bäckerkrönung|295|9.1|48|6.4|70|
+2321763002482|Putenfilet im Speckmantel|Hütthaler|188|20|0|12||A
+2322161006782|Schweinehackfleisch|Metzgerei Weinbuch|143|19|1|7||
+23237582|Schmand|Penny|241|2.9|3.4|24|100|
+2326697004182|Salat Wok-Streifen|Asia Green Garden|138|21|0.5|6|100|A
+23283282|Mandeln gemahlen|Puda|619|24|5.7|53||
+2336230003282|Putenbratwursz Grob|Grevenkoper Pute|192|17|1|14|100|
+23395282|Camembert mild und cremig|Lindenhof|280|20|0.6|22|125|
+2356268006482|Fleischspieße aus dem Schweinefleisch|Bauerngut|115|22|0|3|145|
+2365702003482|Alter Schwede|Rücker|347|21|0.5|29||
+2376867011182|Grana Padano DOP|Spesa Leggera|398|33|0|29|10|
+24338882|Salbeibonbon||236|0|97|0||
+24476782|Bio-Korniger Frischkase Halbfettstufe|Naturgut|91|32.7|1|2.6||
+2455142007482|Bergkäse 6 Monate||372|29||29|50|
+24610582|Classic|Haubis|163|32|0.1|0.1||
+24781282|Mozarella|San Fabio|245|18|1.5|18.5|62.5|
+25168082|Schinkennudeln in cremiger Sauce|Almtaler|134|9.1|10.1|6|350|
+25190182|Zero Sugar Cola|Aldi|1|0|0|0|250|
+25792782|Zitronenschnitten|Covo (Penny)|525|3.3|66.7|26.9|65|
+25843682|Butter-Mandel Spekulatius|Coppenrath|508|8.4|63|24||
+25884982|Linsen-Bulgur-Salat mit Curry|Penny Ready|216|7.3|22.4|10.3||
+25939682|Hühner Nudeltopf|gustoria|64|2.7|6.6|2.9||
+25976182|Tagliatelle Spinaci|Penny|110|4.3|15|3.4||
+26006482|Feiner Thunfischsalat|Penny Ready|353|8|72|2.8||
+26008882|Herzoginkartoffeln|Best Moments|216|2.5|23.5|12||
+26069982|Hirsch-Gulasch|Best Moments|100|10|8.9|2.1||
+26119182|Hot Dog|Mike Mitchell's|286|12|1|26||
+26141282|Nudelsalat mit Fleischsalat-Grundlage und Gemüse|Penny Ready|199|2.9|13|15||
+26142982|kokosmilch|Taste Of Asia|133|0.7|5.6|12|100|
+26153582|Weisse Schokolade mit Himbeeren und Keks|Chocola|550|6.1|55|34||
+26169682|Kokos-Makronen Eis|Best Moments|323|4.5|24|23||
+26189482|Rosinenstuten|Bäckerkrönung|286|6.1|54|4.4|66.7|
+26191782|Körniger Frischkäse Leicht|Lindenhof|71|15|1.6|0.5|200|
+26223582|Sonnenblumen Vollkornbrot|Bäckerkönig|234|7.2|29|7.4|500|
+26225982|Würzige Remoulade|Würz&Co|601|0.6|5|64||
+26227382|Landbrot Mild|Bäckerkrönung|236|8.3|46|1.2||
+26266282|Mini Chinois Creme|Bäckerkrönung|277|7.1|47|6.4||
+26268682|Schoko Brötchen|penny|416|7.3|48.9|21.1|45|
+26294582|Vegane Chunks Klassik|Food for Future|132|18.4|3.7|3.5||
+26363882|Hähnchenbrust||115|25||2||
+26458182|minirolle Paprika Chili|lindenhof|321|8.9|4.5|29||
+26576282|Paprika Tomaten Zucchini Aubergine|Good For Future|358|4.8|7.1|34|100|
+26670782|Röstzwiebelm|Mike Mitchells|606|6|40|46||
+27082782|Apfelrotkohl Erntefrisch Tiefgefroren||58|1.5|9|1.8||
+27159682|Joghurt Crisp|Penny|120|4.7|13.1|4.9||
+27180082|Chilli Flocken Mühle|Aromico|1|0|0|0||
+27265482|Bio Tomatensaft||18|0.8|2.9|0||
+2790474005882|Puten-Minutenschnitzel aus der Brust, Barbecue|Butcher's Barbecue|110|19|2.2|2.9||
+2793817013582|Bio Hähnchenbrustfilet Teilstück in Magermilch-Joghurt-Paprikamarinade|REWE Bio|110|22|0.5|2.2||
+27970782|Jobsty - Banane + Erdbeere|Penny ready|65|2.1|11.5|1|100|
+2800009006182|Tvrdi Sir Kravlji|Obiteljsko Gospodarstvo Fraciš|434|26|3.3|35.8||
+28021582|Maultaschenauflauf|Buss|141|7.2|13.3|6.1||
+2803796001682|Salamisticks||505|33|1|41||
+2804747001782|Scheidegger Blütenkäse||378|23|0.1|32||
+28058182|Waffel Hörnchen Haselnuss-Vanille||268|3.3|36.5|11.9||
+2811229005282|Rindergulasch aus der Oberschale|real|125|20.1||4.5||
+2812990006782|Frisches Schweinefilet|Westfalenland|116|21|0|3.5||
+28137382|Kichererbsen in Wasser|Penny|122|6.5|16|2|120|
+2814365006182|Hähnchenkeule|Lidl|171|18|0.1|11||
+2814525006182|Rinderstesk Pfeffer|Grillmeister|170|19|1|10||
+2818668001882|Lammkoteletts In Gewürzmarinade|Lidl|222|18.9|0.6|16|100|
+2820367003982|Hähnchen SchwenkerNr1||239|16|1.6|19||
+2820435001582|Schweizer Kümmelkäse|Globus|380|26||||
+2822521002282|Rinder Hüftsteak|Lidl|111|21|0|3||
+2823670002482|Schloss Sonnenberg|Meine Käserei|444|25|0.6|37.9||
+2824697002882|Rinder Rumpsteak|Metzgerfrisch|138|21|0|6||
+2826640002482|Sennköse mit Bergkräutern|meine Käserei|427|28|0.1|35||
+28267782|Mandelblättchen|Penny|616|25.9|4.1|55.1||
+28304982|Bratkartoffeln|Penny Ready|92|2.4|14.2|2.4||
+28397182|Super smoothie||46|0.7|9.1|0.5||
+28398882|Auberginen nach griechischer Art|Mitakos|155|1.3|4.4|13.9||
+2840537004182|Fixe Steaks &quot;Hot Onion&quot;|Wiesenhof|199|16.5|1.4|14.1|100|
+2846250002382|Rehschinken||131|31|0.6|0.5|35|
+2858975005982|6 Schweinerückensteaks in pikanter Paprika-/Pfeffermarinade|Fleischwerk Hessengut GmbH|152|22.1|0.5|7.1||
+2864427021882|Schweine Schulterbraten|Düringer Fleischkontor|170|20|0|10||
+28738282|Very Fair Schokolade - Vollmilch & Salted Caramel|Very Fair|534|6.7|55|31.5||
+2883783020582|Schweine Nacken ohne Knochen|Tönnies|198|18|0|14||
+2892046002982|Edelschinken||125|21|0.5|4.4||
+29003082|Cookies Soft Baked|FAIR|468|5.2|59|23|100|
+29015382|Antipasti Creme Bärlauch|Casa Moreno|382|5|9|36|100|
+29021482|Gemüsebrühe 29021482|Lemar|4|0|0.6|0.2||
+29024582|Pickled Gherkins|Grill Time!|45|0.8|9.7|0.3|100|
+29035182|Doppelkeks Kurpfalzrolle|Biscotto|470|5.4|69|19|26.3|
+29065882|Holsteiner Bauern-Mettwurst|Hareico|379|20|0.5|33||
+29073382|Skimmed Long Life Milk|Goldähren|33|3.5|4.5|0.1|200|
+2928411002582|Pfannkuchen|Feinkost Käfer|241|0.8|27.4|11.2|258|
+29516582|Pesto And Parmesan Genovese Style Focaccia|M&S Food The Bakery|350|9.7|38.2|16.8|110|
+30005082|Babybel|Bel|328|20|0.1|27.5||
+3046920024082|Caramel|Lindt Excellent|520|5.4|56|29|100|
+3047200004282|Piselli finissimi|Ca' dell'Orto|78|1.7|3|0.3||
+3073781109382|Sahne|Kiri|306|9|2|29|18|
+3083681094282|Petits Pois 1/2|Cassegrain|75|5|9.1|0.9|140|
+3092718586782|Raspberry Le sirop|Teisseire|342|0|85.5|0||
+3104713319682|Dijon Senf Original|Pikarome|161|7.8|3.5|12||
+31150682|Vital & fit mehrkornbrötchen|Gut und gübstig|226|9.9|33|4.2|90|
+3152280010082|Lady Fingers|Cantreau|389|7.4|82.1|3.1||
+3161712911682|Géramont mini|Géramont|343|16|0.5|31||
+3165440007082|couscous|Tipiak|361|13|72|1.8||A
+3184340004182|Bärlauch Spätzle|Pural|358|12|72|1.7||
+3222471397282|Haricots verts très fins|Casino|35|1.7|4.7|0.1||
+3256222074382|Poires demi-fruits au sirop léger 460g|U|65|0.5|15|0.5|113|
+3265776652182|Fromage frais onctueux|Campagne de France|74|7.5|3.9|3.1||
+3270190180982|Pulpe de tomates Au jus|CARREFOUR FRANCE|28|1.1|4.9|0||
+3329770065482|Perle de lait au citron|Perle de lait non blanc|122|2.6|12.4|6.5||
+3379140201682|Tomoshiraga Somen|Tomoshiraga Somen|357|12|73|1|80|
+3546626707482|Maanzaad knäckebröd low carb|TastyBasics|458|23|33|23|19|
+3577060000082|Microwave Sweet Popcorn|K-Classic|436|8.1|68|13|100|
+3660088188082|Crème de Moules|la Belle-illoise|183|9.1|6.4|13||
+3663458005682|MARILYN MALLOW|Not Guilty|326|0.5|81|0|80|
+3664346325882|Suchard express|Suchard|380|4|81|3||
+3700443673782|Coeur figue 3700443673782 Französische Frischkäsezubereitung aus Ziege|Chene vert|201|9.4|15|12|50|
+3715161375382|Direktsaft Orange|Frucht Stern|45|0.8|9.4|0.2|100|
+3800203051482|microwave popcorn|Top of the Pop|433|9|52|19||
+3800221032982|qokollad|Bg Line|372|2.5|63|12.2|24|
+3830000629782|radenska||0|0|0|0||
+3838700399882|SNACK BUREK SIR|ZLATO POLJE|266|7.7|25|15||A
+3838977013382|ekstra|Perutina Ptuj|239|12|0.5|21||
+3838977041682|Piscancje prsi|Poli kids|106|20|2|2||A
+3850104221682|mais|Podravka|71|2.5|11|1.2|140|
+3856020289782|Lino Lada White chocolate|Podravka|595|9|45|42||
+3856021211782|voćni jogurt jagoda|s-budget|86|2.8|14|2.3||
+3858890206982|Mesni Dorucak Pikant|Gavrilovic|220|13|6|16|150|
+3859893165382|Krastavci delikates|K Favorites|13|0.8|2.5|0||A
+3859893364082|EXTRA VIRGIN OLIVE OIL ISTRIAN BJELICA|B10|825|0|0|91.7||
+3859893692482|Aprikose Konfitüre|k Classic|243|0.7|60|0.5||
+4000140710582|Tonic - Zero Indian Tonic Water|Schweppes|1|0|0|0||
+4000161100782|Cheesecake|Niederegger|498|9.8|42.1|31.3||
+4000251003382|Erdbeeren|obst|39|0.6|8.5|0.3||
+4000286004682|Langkornreis|Müller's Mühle|353|7.3|77|1.3||
+4000286217082|Red Kidney Bohnen|Müller's Mühle|292|21|38|1.5||
+4000345037682|Landjäger Chili|Eden|334|38|4.5|17||
+4000345096382|Bio huhner bruhr||6|0.3|0.3|0.4||A
+4000400123282|Sauce Hollandaise fettarm|Knorr|50|1.6|8.2|1.1||
+4000405004982|Veganer Schinken Spicker Bunte Paprika|Rügenwalder Mühle|114|2.2|3.5|8.6||
+4000405005682|No Thuna Mühlen Mix|Rügenwalder Mühle|365|65|15|4|10|
+4000407002382|Frische Vollmilch|Bubi|64|3.3|4.8|3.5||
+4000430116582|Reissirup|Werz|323|0.9|78.5|0.5|5|
+4000512016182|Sqiggle Twist [Fruchtgummi]|Trolli|333|5.8|75|0.1||
+4000512364382|Trolli jelly shape|Trolli|334|5.4|77|0.1||A
+4000512365082|Energy Ballz|Trolli|320|3.6|75|0.2||
+4000521026882|Paradies Creme XXL Schokolade|Dr. Oetker|121|3.7|18|3.5|93|
+4000521029982|Zitrone|Dr. Oetker|376|5|52|16|100|
+4000522137082|Ofen-Minis - Sour Cream Style|Intersnack|412|6.8|74|8.2||
+4000539110382|Pralinés noirs|Lindt|550|5.8|50|35||
+4000539111082|Lindor Haselnuss|Lindt|620|5.3|45|46||
+4000539113482|Lindt Lindor Double Chocolate|Lindor|633|5.6|38|50||
+4000539141782|Fioretto Buttermilch Limetten|Lindt|583|5.1|51|40|12|
+4000539147982|Pralinés Nougat|Lindt|574|8.6|52|36||
+4000539150982|Lindor|Lindt|623|4.7|44|47|13.2|
+4000539200182|Roadted Almonds Schokolade|Lindt|577|6.2|48|39||A
+4000539281082|Salt liquorice dark chocolte|Lindt|520|5.4|56|29|10|
+4000539617782|Blätterkrokant Milch|Lindt&Sprüngli|513|6.8|64|25||
+4000539622182|Goldhase|Lindt|544|7.2|56|32|100|
+4000539624582|Hello I'm Vegan Hafer-Drink|Lindt & Sprüngli GmbH|559|3.9|58|34|80|
+4000539630682|Ostereier|Lindt|558|5.6|52|36|100|
+4000539632082|Lindor|Lindt|634|5|42|49|16.7|
+4000539783982|Wichtelzauber|Lindt|560|6.7|56|34|5.1|
+4000540023282|EDEKA Müsli Kölln Müsli Schoko Kirsch 500g 2.49€ 1kg 4.98€|Kölln|378|8.7|64|7.8|40|
+4000789475682|Hähnchen Oberkeulensteaks BBQ|BARBEQUE|147|19|2|6.9||
+4000815272582|Knossos Zaziki||112|3.4|7.9|7.3||
+4001217004382|Emsland Sonne Zitrone||35|6|8.5|0||
+4001513001382|Leichte Schorle Apfel|Gerolsteiner|14|0|3|0||
+4001518118382|leicht und cross|Leicht & Cross|365|9|69|3.2||
+4001686008782|Maoween|Haribo|409|1.5|84|7.8||
+4001686010082|Harry Potter|Haribo|338|5.7|77|0.5|25|
+4001686011782|UnicornWorld|Haribo|338|5.7|77|0.5|25|
+4001686031582|Fruity Penguins Sauer|Haribo|340|0.5|83|0.5|25|
+4001686386682|Saft-Goldbären|Haribo|343|5.7|77|0.5||
+4001686502082|Maoam Rote Früchte|Maoam|409|1.5|84|7.8||A
+4001716026182|Bio Rhabarbernektar||48|0.3|10.7|0.1||
+4001724038382|Flammkuchen|Dr. Oetker|262|7.8|25|14|265|
+4001762030782|Röhrli|Tress|363|13|71|3||
+4001954302482|Kerrygold Original Irischer Vintage Cheddar Kräftig und vollaromatisch|Kerrygold|392|26|0|32||
+4001956215582|Bio-Baguette-Salami|Wiltmann|370|23.6|1|30|40|
+4001956252082|Salamissimo|Wiltmann|496|34|1|39||
+4002015000682|Ajvar mild|Krini|75|1.4|8.3|3.5||
+4002015493682|Getrocknete Tomaten in Kräuteröl|Krini|237|3.3|14|17|150|
+4002103296782|ERDINGER Alkoholfrei Zitrone|Erdinger|25|0|5.6|0|330|
+4002156442082|Roquefort||365|19|1.5|31||
+4002221007482|Ostfriesentee|Meßmer|1|0|0.2|0||
+4002221036482|Himbeere lavendel Tee|Meßmer|2|0|0.6|0||
+4002221038882|Münzen Tee Marokko|Messmer Migros|1|0|0.2|0||
+4002221040182|Cold Tea - Himbeere-Zitrone|Meßmer|2|0|0.6|0|500|A
+4002292000382|Rindfleisch in Aspik|Bindseil|128|23.6|4|1.9||
+4002334110482|Der große Bauer XL Banane|Bauer|95|2.9|14.5|2.8||
+4002334116682|Zum Glück! Heidelbeere|Bauer|70|3.5|9.6|2||
+4002359015182|Sauce Kantonesisch soja-pikant|Ben's Original|77|0.9|17|0.5|50|
+4002359019982|SÜSS-SAUER EXTRA ANANAS|Ben's Original|71|0.5|17|0.5|112|
+4002442804082|Kokosnussmilch|Yang Tse|165|1.2|1.3|17||
+4002468193382|Sandwich Scheiben mit Bergkäse|Hochland|327|21|2.5|26|16|
+4002547176282|Tempranillo Rosado Alkoholfrei|Oleado|18|0.2|4.5||100|
+4002570398682|Salat-Dressing Honig-Senf|K-Classic|153|0.6|12|11||
+4002575311082|Konfitüre Waldbeere|Landliebe|235|0.8|55|0.5||
+4002575328882|Konfitüre, Himbeeren|Landliebe|234|0.7|55|0.2||
+4002590701882|Pulmoll Halsbonbons Zitrone|Pulmoll|234|0|95|0||
+4002609433582|Requeijão light||177|11|3.3|13.3|30|
+4002624004682|Gewürze - Insula - Senfsaat Gelb|INSULA (GLOBUS)|475|24.9|28.4|28.8||
+4002674042382|Fleisch & Gyros Gewürzsalz|Ostmann|117|4.1|17.7|1.8||
+4002674043082|Knoblauch|Ostmann|368|15.5|68.9|2.3||
+4002674286182|Tomate Knobi Würzpaste|Ostmann|140|4.5|23|3||
+4002683901182|Harzer Roller|Doppelrad|125|30|0.1|0.5||
+4002809018282|Porridge Cranberry Kokos|Ruf|116|4.8|19|2.1||
+4002809037382|Backmischung Cheesecake Ruby Chocolate|Ruf|340|6.5|22|25||
+4002809043482|Helle Plätzchen|Ruf|446|5.2|64|18||
+4002809099182|PanCake Teig-Mix||357|11|70|3.1||
+4002960413582|Bio Hähnchen Bratwurst|Howe|235|15|1|19||
+4002970000482|Bio Joghurt|Heimatglück|83|3.7|10.1|2.8||
+4003006013582|Edel-Vollmilchschokolad|Storz|541|8.7|49|34|50|
+4003082044982|Tomaten-Cremesuppe|Kaufland|50|1|5.7|2.3||
+4003082045682|Chili Sin Carne|K-Classic|76|4.9|7.5|2||
+4003134265082|Käsewürstchen|Höll|260|15|0.5|22|100|
+4003247201182|Cashew-Genießer-Creme|Vitaquell|607|9|43|44||
+4003351301082|Aqua Nordic|Aqua Nordic ACE|16||3.8|0||
+4003419000582|Prosciutto crudo|la campagna|222|28|0.5|12|13|
+4003419011182|Leichter Rohschinken|Wein|150|30|0.8|3.3|12|
+4003481000282|Moskauer Gurken|Barthmann|7|0.4|1|0.1||
+4003586101082|Chipsfrisch Chakalaka|funny-frisch|531|5.8|50|33|30|
+4003735001782|Concentrato di pomodoro|Adria|88|4.8|15|0.5||
+4004074011982|GIANT Burger|SALOMON FoodWorld|282|18|0.6|23||
+4004191504282|Freilandtomatensaft|Rabenhorst|18|0.8|3.1|0.5||
+4004315001482|Apfel saft||30|0.5|6.6|0.5|500|
+40045382|lemon grass|Alnatura|394|4.6|68.1|10.3|23|
+4004696002382|Red-Hot-Chillipeppers||338|6.2|77|0.1||
+4004790046282|Tofu Natur|Kaufland|137|15|0.7|8|100|
+4004817003182|Peanut Butter, Lucky Joe||629|25|15|51||
+4004951079982|Rouladen Gelegt|Gut Ponholz|125|20|0|5|500|
+4005009101082|Crunchy müsli|Biozentrale|443|9.4|64|15||
+4005009102782|Knusperbrot Erbse Linse|Bio-Zentrale|361|24|59|1.8||
+4005009104182|Müsli n go protein|bio Zentrale|423|32|17|22|100|
+4005049027182|Geflügel-Mini-Wiener|Kupfer|256|13|1|22||
+40052182|Sauce hollandaise|Nestlé|166|0.3|5.5|15.5||
+4005249006482|V+ Beer+Lemon|Veltins|41|0.5|6.2||500|
+4005249008882|Veltins Radler|Veltins|0|0|0|0||
+4005381020582|Bremmer Knipp||220|9.7|11.3|14.4||
+4005394200582|mein veganes Dressing - Asia Bowl|Biovegan|292|8.4|54|2.6||
+4005394287682|Mein Omelette Ersatz|Biovegan|338|18|45|5.6|43|
+4005514040982|Spinat Pinienkerne Abendbrotaufstrich|Allos|233|4.9|9.5|19||
+40055282|Topfinito Hühnersuppe mit Muschelnudeln|Maggi|57|3|7.1|1.7||
+4005538055382|Cheddartaler|Peters|470|14|27|33||
+4005561352182|Leinsaat|Bohlsener Mühle|491|20.2|6.6|36.6||
+4005794201882|frische Eier||153|13|0.6|11||
+4005855476082|Salami Milano|Edeka|347|21.9||28|70|
+4005891001682|Imnauer Fürstenquelle - Schwarze Johannisbeere||28|0|6.5|0||
+4005906002482|Adelholzener Bleib in Form|Adelholzener|7|0.5|1.4|0.5||
+4005906275282|Active O2 Bio Apfel|Active O2|25|0|6|0||
+4005967002582|Nuss-Nougat-Pralinen||584|6.4|49.1|39.6||
+4005975082682|Laugenstangen|Ditch|322|9.6|57.6|5.1|100|
+4006040002482|Nuss-Nougat-Creme|Rapunzel|594|9|26.9|52|40|
+4006040062882|Samba Stick|Rapunzel|586|8|46.8|40||
+4006040105282|Langkorn Spitzenreis weiß|Rapunzel|350|7.4|78|0.6||
+4006040266082|Kidneybohnen|Rapunzel|106|6.5|13|1.3||
+4006040333982|Krachnuss Müsli|Rapunzel|430|13|52|17||
+4006196086282|Tortellini Ricotta - Spinat|mamma lucia|285|10.7|49.4|4.3||
+4006237641982|Steamed Jasmin Reis|ORYZA- EURYZA GMBH HAMBURG|218|5|42|3||
+4006276023282|Geflügeltagout mit Champignons|Dreistern|79|8|5.4|2.8||
+4006309042082|Bio Sojamehl|Hensel|490|41|19|24|100|
+4006363103682|Zart Dinkel|Küchenmeister|358|13|67|2.4|100|
+4006363114282|Hartweizengries|K-Classic|339|12|69|0.8||
+4006375000382|Physalis marmelade|Grashoff|250|0.7|61.7|0.1|10|
+4006402069382|Almzeit Nussig|Bergader|362|25.3|0|29||
+4006574067582|Pure Edelvollmilch|Heilemann|556|8.4|50|35||
+4006581044682|Cold. T|Eilles|11|0.1|2.6|0.1|100|
+4006639124182|Salami Sweet Onion|Stockmeyer|314|21.2|1|25||
+4006814014482|Gefüllte Täfelchen Vollmilch Schokolade||511|5.3|58.2|28.1||
+4006824992282|Mittelscharfer Senf|Develey|94|5.9|3.5|6.3||
+4006922059382|Thunfisch Bowl|Havesta|136|9|13|4.7|220|
+4007354616082|Zimt|EDORA|0|0|0|0|35|
+4007695027882|Wacholderschinken|Schmitz|111|20|1|3|100|
+4007843101082|Eiswaffel Hörnchen|Stenger|405|7.3|83|3.9|12.5|
+4008071044882|Waldhimbeere|Goldmänncgen Tee|2|0.1|0.6|0.1||
+4008077741082|Monin Kokssirup|Monin|318|0|79.3|0||
+4008088220682|Pistazien|KLUTH|582|8.7|12|47|25|
+4008100154582|BBQ Kraut by Mildessa - Sweet Golden Curry Mango|Hengstenberg|61|1.1|13|0.5||
+4008122012082|Preiselbeeren|Favorit|170|0.5|40|0.5||
+4008122018282|Stachelbeeren|Odenwald|85|0.5|20.1|0.1||
+4008128044582|Hausmacher Leberwurst|Adler|375|14|1|35||
+4008128076682|Schinken||261|26|1|17||
+4008137002382|Kopf-Entspannungs Tee|Bad Heilbrunner|1|0|0.2|0||
+4008137004782|Mate+kurkuma|Bad Heilbrunner|2|0|0.4|0||
+4008155022782|Ecuador Edel Zartbitter 58%|Hachez|566|5.2|42|40||
+4008164731682|Brotaustrich Tomate Basilikum|La Vache Qui Regarde Passer Le|404|6|6.7|39||
+4008258065082|Amandes|Seeberger|619|24|5.7|53||
+4008287910582|Krombacher Radler naturtrüb|Krombacher|8|0|2|0||
+4008355034882|Knusperellis 3fach schokoladig mit dunkler, weißer & Vollmilch-Schokol|Wicklein|534|6.8|54.1|31.4||
+4008355038682|Feinste Nürnberger Elisen-Lebkuchen|Wicklein|455|10.8|43.6|25.2||
+4008366008582|HÜHNER FRIKASSEE|Frosta|150|6.4|12.7|7.9|500|
+4008366010882|Schlemmerfilet Bordelaise Kräuter-Crème fraîche|FRoSTA|190|9.9|8.9|12.7|360|
+4008366011582|Rahm Gemüse rustikale Karotten mit Rosenkohl & Brechbohnen|Frosta|77|2.2|4.4|5||
+4008391003682|Seitenbacher Carbs 19.0 Himbeere|Seitenbacher|474|30|19|28||
+4008391021082|Bio Leinsaat|Seitenbacher|473|29|0|31||
+4008391212282|Seitenbacher Hafer-Power|Seitenbacher|429|13|48|19||
+4008460296182|Schinkenspeck||243|20|0.9|18|100|
+4008468014382|Nougat-Halbeier|Berggold Chocolatiers|531|6|46|34||
+4008471494782|Bio Birne-Zimt Joghurt mild|Söbbeke|99|4.2|13.6|3||
+4008533206582|Bockwurst|BauergnGut|226|11|0.5|20||
+4008585103082|Kürbissuppe|Sonnen Bassermann|66|0.6|3.7|5.2||
+4008638263282|Kokosöl|K-Bio|896|0.5|0.5|99||
+4008713010282|Haferflocken Extrazart|Brüggen|372|13.5|58.7|7||
+4008713708882|Cornflakes|Bell's|384|7.1|85|1.1||
+4008713713282|Schoko Müsli Riegel|K Classic|436|8.3|60|17||
+4009097032082|Aufbacksemmeln|Coppenrath & Wiese|261|9.1|47|3.2|70|
+4009176340282|Mini Doppelkeks|K-Classic|462|4.3|69.5|19||
+4009233003082|Salami Paprika Pizza|Nestlé|232|9.9|24.9|9.8||
+4009239184082|Makrelenfilet|deutschesee|282|19|2|22||
+4009249002482|Vollkorntoast|Golden Toast|268|8.8|43|5.3|25|
+4009286121382|Senf Dill Sosse|Blockhouse|293|2.7|40|12||
+4009337855082|Tortelini|Casa Pietra|230|9|30.5|7.5||
+4009491015582|Sonnige Orange|Valensina|47|0.7|9.8|0.2||
+4009700070982|Dany der Große Schoko 1x460|Danone|91|2.4|18.6|0.8|115|A
+4009700074782|Actimel with vit. b6 & d for the immune system with l. casei|Danone|81|2.8|13.3|1.5||
+40098286121382|Mustard Dill Sauce|Block House|293|2.7|40.4|12.9||
+4009900540582|Orbit Refreshers Handypack Tropical|Wrigley|170|0|69|0|2.2|
+4009932138382|Augen Extra Tag+Nacht||0|0|0|0||
+4010281032382|Apfelschorle||21|0.5|5|0.5||
+4010355130082|Tortellini Gemüse|dmBio|297|8.3|54|4.6||
+4010355198082|DM Bio Mandeln|Dm|624|22|5.4|54||
+4010355269782|Gemüseaufstrich Paprika & Ratatouille|Bio DM|55|1.7|8.3|1.7||
+4010355300782|Chai Tee Klassik|DmBio|0|0|0|0||
+4010355301482|Gewürz Crunchy|DmBio|413|9.1|61|13||
+4010355344182|Apfelmark aus Deutschland|DmBio|55|0.3|11.6|0.4||
+4010355381682|Beeren Crunchy- Muesli Croustillant|DmBio|409|9.3|60|13||
+4010355446282|Cremesuppe rote Linse Aprikose & Kokos|dmBio|79|3.4|8.9|2.6||
+4010355473882|Müsliriegel Emmer-Einkorn|DmBio|416|7.5|62|14|35|
+4010355966582|Heiße Zitrone|Das gesunde Plus|337|0.1|61.8|0.1||
+4010871003082|Stremellachs Mexico Style by K-Classic|K-Classic|226|22.4|0.4|15.2|125|
+4011100012882|MilkyWay Crispy Rolls|Milkyway|510|7.3|65|25||A
+4011364719282|Puten-Schnitzel, Frische, roh, Mexico Style,Let's BBQ|Kaufland|107|21|0.6|2.2|100|
+4011470794982|Feine Limo Pink Grapefruit Cranberry||36|0|8.2|0||
+4011470992982|Sport Fit||18|0|4.3|0||
+40122182|Made For Meat Indian Curry|Kühne|126|0.6|26|1.5|15|
+4012625449382|Schwarze Oliven entsteint||235|1.7|24|14.8||
+4012665400282|Leberwurst mit Apfel & Zwiebel|Harzer Hausmacher Wurst|329|13|1.9|30||
+4012665402682|Sauerbraten||109|12.5|3.5|5||
+4012712042182|Kürbiswürfel||67|0.3|15.1|0.1||
+4012712091982|Saure Gurken|Spreewaldhof|23|1.1|3.5|0.1||
+4012712991282|Schwarzkirschen|Spreewaldhof|56|1|11|0.1||
+4012852001582|Bio Hell alkoholfrei|Neumarkter Lammsbräu|26|0.5|7.1|0.5||A
+4012860004582|Ketchup|Bautz'ner|143|1.4|32.6|0.1||
+4012880604182|Spreelese|Lausitzer|22|0.5|5.1|0.5||
+4012982073282|Fruchtsaft mit stillem Wasser||25|0|6|0||
+4013109012382|Papageien Muffins|Kathi|404|3.7|54|19|76|
+4013143010382|Wasser||0|0|0|0||
+4013143020282|Leichte Schorle Apfel|Bad Liebenwerda|15|0.5|3.5|0.5||
+4013149168582|Erdbeer Panna-Cotta Fruchtaufstrich|delicia|220|1.1|35.8|9.5||
+4013182028782|Erbseneintopf|Nabio|64|3.7|8.9|0.8|400|
+4013200334482|Borettane Zwielbeln|Leverno|59|1|14|0.1|100|
+4013200880682|Pfeffer Körner grün|Maitre Marcel|69|1.9|13|1.6|100|
+4013256011382|Natürliches mineralwasser||0|0|0|89.9||
+4013256012082|Lichtenauer Mandarine Mango|Lichtenauer|38|0|9.3|0|250|
+4013256642982|Fresh'n FruiTea||17|0|4.1|0||
+4013320185582|Weiße Vanille|Gepa|581|6.9|52.4|38.2||
+4013423800382|Riesa Nudelkrönung Tomatensoße mit Salami|Riesa|134|2.4|11.1|8.5||
+4013608002082|Buttermilch|Herzgut|34|3.3|4.1|0.5|100|
+4013832827482|Bayerischer Wurstsalat|Wolf|203|8.2|1.6|18||
+4014153117382|Geflügel Wiener|Friki|132|14|1|8||
+4014303110782|Halloren kugeln|Lidl|422|4|70|13||
+4014400925982|Campino Früchte|Storck|387|0.1|95.6|0.1||
+4014400929782|Soft toffees|Werther's Original|419|3.4|69.8|14.9|6.3|
+4014400931082|Riesen|Storck|448|4.1|66.6|18||
+4014400934182|Mamba Mix|Storck|396|1.6|84.5|6||
+4014400935882|Pumkin spice|Werthers original|420|3.4|69.6|15.1|100|
+40144382|Knoppers Einzelpack|Storck|546|9.2|51.6|32.8|25|
+4014472002482|Kräuter|Bionade|22|0.5|5|0.5|330|
+4014500518282|Lieblings Trio Milchsnack|Zott|479|5|39.8|33.2||
+4014500520582|Protein Pudding - Vanilla Taste|Zott|75|10|5.1|1.5|200|
+4014538085282|Hirsch Gulasch|Schröder|99|11.8|4.1|3.9||
+4015016000582|Apfelschorle|Haaner|27|0.5|6.3|0.5||
+4015042111382|Amper||50|0|12|0||
+4015051033682|Schweine Spareribs Gewürzt|Barbeque|313|15.5|1.9|27|100|
+4015051080082|gemischtes Hackfleisch|Gut & Günstig|234|18|0|18||
+4015051097882|Hackfleisch|Gut Ponholz|235|18|0|18|100|
+4015051325282|Rückensteaks Orlando|Steinenann|165|19.5|1|9.2|250|
+4015271001782|Hähnchenbrust Baguette|Pizza Lorenzo|284|13.8|34.5|10|245|
+4015481008182|Kochschinken Hauchfein|Ludwigsluster|98|19|1|2||
+4015481017382|Bio Lachsschinken|Natur Pur|124|27|0.5|1.5|70|
+4015533013782|Zitronensaft|Voelkel|31|0.5|3.8|0.5||A
+4015533015182|BioZisch Guarana Cola|Voelkel|34|0.5|8.3|0.5||
+4015533022982|Granatapfel pur|Voelkel|69|0.6|15.5|0.5||
+4015533044182|Ahornsirup|Voelkel|270|0.1|67|0.5||
+4015537000382|Hafer schoko cookies|Hammermühle|497|6|56.5|26.3||
+4015537001082|Molino|Hammer Mühle|466|4|68.6|18.7||
+4015637013282|Käse Sahne Torte|Bauckhof|107|10.2|64.8|4.2||
+4015637024882|Lemonies|Bauck Mühle|76|0.6|18.2|0.1|500|A
+4015637821382|Dinkel Burger|Bauck-hof|370|14|54|8.8||
+4015996989082|Olivenmix Bella Italia|Tapas|252|1.2|3.4|26|130|
+4016249198282|Das ungesüßte Nuss-Müsli|Allos|388|13|53|12||
+4016287007782|Nougat Plätzchen|LAWA|513|7.1|60|26.6|10|
+4016435001082|Apfelmark|Thüringer Landgarten|51|0.5|12|0.5||
+4016607100582|Eier|K-Classic|153|13|0.6|11|38|
+4016843003982|Alcohol Free|Flötzinger|16|0.6|3|0|500|
+4016895006382|Maracuja Nektar||59|0|13|0||
+4017434000182|Medium Mineralwasser|Bad Brambacher|0|0|0|0||
+4017943110082|Landpark Bio-Quelle|Landpark Bio-Limo|37|0.5|8.9|0.5||
+4017984045282|Grützwurst|Rothe|309|12|5|27|100|
+4018077010682|Nic Nac Nachos|Lorenz|533|14|35|36||
+4018077692482|Nic Nac's|Lorenz|543|17|37|35|100|
+4018077709982|Saltletts|Lorenz|448|8.9|68|15||
+4018087002882|Naschi|Nudossi|573|4.5|51|38|100|
+4018344156082|Sardellen Creme|Larsen|350|7|10|30||
+4018356007082|Pizzini|Fiore Mio|401|13|68|7.6||
+4018722302582|Organic Safari Kid's Pasta|Alb Gold|358|12|72|1.7||
+4018905611982|Spiralen Eierteigwaren|aro|361|13|70|2.5||
+4018905622582|Salatdressing american||219|0.4|7.8|20.9|65|
+4019071038382|Leberwurst|Sudenburger|382|11|1.1|37||
+40193182|Creation Erdbeere|Exquisa|287|4.5|15|23|20|
+4019339490082|Rote Linsen Reis|Davert|347|26|54|1.7||
+4019339636282|Baked Oats Tassenkuchen Schoko-Brownie|Davert|214|5.8|32.4|5.7|139|
+4019339643082|Mexico Burger auf Haferbasis|Davert|338|13|55|4.3||
+4019339646182|Davert|Couscous Cup Marokkanisch|121|5.8|20|0.8|195|
+4019474621082|Hackfleisch|Rasting|234|18|0|18||
+4019474662382|Hackfleisch gemischt|Gut Ponholz|234|18|0|18||
+4019474687682|Rückensteaks Orlando|Rasting|171|17|0.9|11||
+4019581604282|Bio kokosöl Organic coconut oil|GreatVita|900|0|0|100||
+4019736017882|Wie Teewurst|Zwergenwiese|264|4|7.3|24|20|
+4019839892782|Protein Shake Plus|Raab|399|78|8.3|5.4|20|
+40198682|Burger Gurken würzig-süss|Kühne|70|0.9|15|0.1|20|
+4020300960282|Peppasweet||247|6.8|6.8|21||
+4020500922882|Fisch Zarte Filets vom Hering - Sweet Onion|Appel|187|11|8.7|11.3||
+4020902558382|Grüne Peperoni|palatum|65|1.1|6.6|3.1||
+4020943131582|Shirataki spaghetti|Arche|14|0.5|1.4|0.5||
+4021155043182|Solito Heisse Zitrone||360|0.1|74|0.4||
+4021155131582|Mango Maracuja|King Georg|392|0|96|0||
+4021155177382|Thai Curry Paste|KAYLI|249|8|41.2|5.8||
+4021429200082|Cola Mix||42|0|10|0||
+4021496015282|Bio-Dinkel-Lebkuchen mit Kirschen||405|7.5|60|14||
+4021851025482|TK Erdbeeren|Dennree|32|0.8|5.5|0.5||
+4021851061282|Veganes Vanilleeis|Dennree|170|0.9|26|5.8||
+4021851149782|Erdbeer-Himbeer Lassi|Dennree|72|2.8|12|1.3||
+4021851411582|Erdnussbutter Creamy|dennree|591|23|13|48|100|A
+4021851436882|Dennree Dinkel Crunchy|Dennree|449|9.5|66|15|20|
+4021851438282|Schokomüsli|Dennree|386|10|57|11||
+4021851531082|Bio Weizenkeime|Dennree|359|29|31|9.2|20|
+4021851556382|Dennree Tomatenmark|Dennree|82|3.9|15|0.5||
+4021851562482|Geflügelwürstchen|dennre|251|11|1.3|22||
+4021851637982|Bio-Dinkel Frischei Waffeln|Dennree|469|8.8|46|27||
+4021851649282|Butterkekse Dinkel|Dennree|461|8.6|69|16||
+4022192000282|Delikatess Lyoner|Nothwang|306|10.6|0.7|29|14|
+4022272009082|Hefeklöße mit Pflaumenfüllung||239|6|50|1.5||
+4022381020282|Quinoaflocken|Spielberger Mühle|364|13|60|6.3|100|
+4022381100182|Weizen|Spielberger|327|11.4|59.6|1.8|100|
+4022763001182|Fruchtsaftgetränk schwarze Johannisbeere||27|0.2|6.2|0.1||
+4022993300482|Schoko balls|Schnitzer|386|7|79|3.4||
+4023600012682|Pfirsich-Himbeer Grütze|Dr. Oetker|95|1.2|20|1.1|160|
+4023600016482|High Protein Coffee Drink - Latte Macchiato Style|Dr. Oetker|61|8.1|5.2|0.8|250|
+4023900544982|Sweet Chili Sauce|Bamboo Garden|295|0.3|71.8|0.3||
+4023900545682|Klebereis|01.11.2024|355|6|80|1||
+4023900546382|Teriyaki Sauce|Bamboo Garden|59|8.3|6|0.5||
+4023900552482|Grüne Curry Paste|Bamboo|89|8|8.8|1.5||
+4024297011682|Kräuter Gemüsebrühe|Naturata|4|0|0.8|0||
+4024297013082|Grain coffee - instant grains 55%|Naturata|335|2.7|76|0.5|2.5|
+4024596001582|Sprühfett weiß|Weicon|0|0|0|0||
+4024807119082|Lungwurst|Original Pommernland|303|11.9|0.4|28.2|100|
+4025127089482|effect Shredded Cola Crush|effect|4|0|2.1|0||
+4025500163082|Reine Buttermilch|Müller|38|3.4|4.2|0.6|500|
+40255682|Milchreis Apfel|Müller|107|3|18.8|2.2|200|
+4025891226182|Letscho|Jütro|37|0.8|7|0.5||
+4026279971182|3 turkish pizza||205|7.6|37|2.7||
+4026500000582|Leberwurst|Quint|320|0.2|1|35||
+4026584135682|Burger quinoa|Lotus|246|7.3|19|15||
+4026584142482|Süsskartoffeln Chia Fritten||266|4.8|31|13|100|
+4026813330482|Pizzeria Pizza Margherita|Pizzeria|201|8.4|30|4.9||
+4026932626282|Enoki||45|2|7|1|100|
+4027016996482|Beeren-Cocktail, tiefgefroren|Jütro|59|1|5.2|0.7||
+4027016999582|Buttergemüse Tiefgefroren||109|2.7|8|6.6||
+4027468000782|Bärlauch Pesto|Erhardt Naturkost|486|1.1|8.4|49.8||
+40279282|Kapern|Fuchs|24||0.5|0.6||
+4028712300382|Imkerhonig Sortentracht aromatische Sonnenblume|Bienenwirtschaft Meissen|326|0.4|81|0||
+4028856014282|Pesto Rosso|Kaufland|395|6.1|5.1|38.2||
+4029679677982|Powerbar Protein Soft Layer|Powerbar|332|24|30|13.3|40|
+4029679679382|ENERGIZE original|PowerBar|369|10.6|70.9|4|55|A
+4030011180282|Творог деревенский|Milochka|163|15.3|3.6|9.7||
+4030011310382|Farmed Salmon canned|Beringer|163|16|0|11|160|
+4030011560282|Sonnenbkumenkerne BIG||695|21.8|3.7|63.7|500|
+4030011788082|Prjaniki mit Mandelgeschmack|Steinhauer|365|5.6|72.7|5.7||
+4030165004182|Zitronella|Hohenthanner|38|0|9.1|0||
+4030800017782|Backfisch|NORDSEE|292|9.4|16|21|170|
+4030800086382|Chipotle sauce|K-Classic|256|1.1|12|22||
+4030800524082|Homann Brathering Mit Meersalz, Fisch|Homan|147|15.6|0.2|9.3||
+4031386166482|Butterspritzgebäck|Arko|525|6.3|63|27||
+4032549002982|monoko|Dovgan|290|15|0.5|25|160|
+4032549018082|Körniger Frischkäse Tworog 2,5% Fett|Dovgan Family|97|19|4|0.5|100|
+4032549032682|Babyusya Chainoye Süße Weizenkekse|Dovgan|450|10|67|15||
+4032549035782|Mochi Schoko mit Kirschcreme|Boujee|209|3.2|33|6.9||
+4032549040182|Ajvar Home Style|Bazar|75|1.4|8.3|3.5||
+4033122006182|Veganes Proteinpulver Vanille|Anrufers Dorfer|358|46|22|7.9||
+4033500649482|Kau-Minis|Ahoj-Bräuse|358|0.3|86|0.1||
+4033634061082|Dinkel & Käse|Dr. Karg‘s|461|17|49|20|25|
+4034167708482|Schwarzwälder Schinken|Abraham|204|23|1|12||
+4034167716982|Sportler Schinken Pfeffer|Abraham|139|27|1|3||
+4034900032782|Laugen Baguette Kräuterbutter|Meggle|308|6.3|35|15|160|
+40352282|Rote Grütze Himbeer Geschmack||73|0.5|18|0.5|154|
+4035532412782|Schokoladen-Pralinés für Trinkschokolade|Hussel Confiserie|528|9.6|37|38||
+4036136001082|Eier|Allgemein|140|12.7|0.3|9.8||
+4036300104182|Moin Erdbeere|Milram|57|3.4|10.6|0.1||
+4036554703582|3KBAR Raspberry White|LAYENBERGER|368|31|30|16|45|
+4036577908582|Paprikasoße mild|Dilek|27|1|4|0.6||
+4036701201282|Salatmischung aus Karotten, Mais, Rettich und Kräuter-Vinaigrette|Meal Quick|59|0.7|7.8|2.8|280|
+4037064102582|Limette-Buttermilch Knusperkugeln||507|6.7|60.8|25.5||
+4037400344782|Wunderland Sauer|Katjes|339|0.1|82|0.1||
+4037400346182|Glücks Herzen|Katjes|351|0|86|0.2||
+4037421238282|Knacker mit Paprika|Drebacher|213|22.4|3|12.4||
+4038507000182|Kichererbsenmehl|govinda|305|18.6|44.3|5.9||
+4038700114082|Feinschmecker Sauce Hollandaise|Knorr|427|1.6|7|44|250|
+4039057412982|Bunter Hirse -Salat|BioGourmet|341|11|63|2.7||
+40397382|Brechbohnen|Seidel|315|0.3|69.9|3.8||
+4040328088782|Geflügelbratwurst|SUNTAT|153|7.1|1.4|13||
+4040600121282|Landliebe Milchreis|Landliebe|109|3.5|18|2.5||
+4040600801382|Rahmjoguhrt mild - Schokolade-Karamell mit Schokosplits|Landliebe|156|2.9|14|9.7||
+4042258921382|Schwein|Gutundgunstig|197|20.5|1.1|12.3||
+4042600342582|Apfelschorle|Christinen|27|0|6|0||
+4042600343282|Multivitamin|Christinen|39|0|9.1|0||
+4042600359382|Apfelschorle|Jeden Tag|27|0.5|6.5|0.5||
+4042600397582|Multi-vitamine|Christinen|49|0|12|0||
+4042600668682|Sport + Vitamine|Christinen|22|0|5.4|0||
+4043600616482|Quäse Körniger Frischkäse|Loose|97|11|3|4.5||
+4044564175282|Hexen Zauber Eis|Hexen Eis|131|1.7|15.1|6.9|65|
+4045198989382|Meat Substitute &quot;Chicken Ham&quot;|Three Coconut Tree|174|11.4|19|5.8|100|
+4045317056582|Cappuccino|Bärenmarke|60|3|8.5|1.5|200|
+4045800230482|Veganer Farmersalat|Walter Popp's Meistersulat|238|0.6|13.9|19.4||
+4045800699982|Veganer Fleischsalat|K Take IT Veggie|285|1.1|8.2|27||
+4045800771282|Walter Popps Eiersalat 4045800771282 Eiersalat|Feinkost Popp|227|8.7|4.9|19||
+4045851055782|Quinoa Nuts Vegan|Natsu|167|6.3|10|11||
+4046234854282|Tchibo Schoko Stick|Tchibo|577|7.4|44|41||
+4046408013682|Bio Geflügel Cevapcici|Biofino|242|20|1.7|17||
+4046408014382|Bio Geflügel Cevapcici|Biofine GmbH & Co. KG|224|23|1.5|14||
+4047247027182|Pulled Pork Suppe|Trader Joe's|61|3.9|5.7|2.2||
+4047247034982|Bulgur|Schätze des Orients|351|11|67|1.5||
+4047247080682|Delikatess Leberwurst mit Kalbfleisch fein|Gut drei Eichen|354|13|1|33|100|
+4047247134682|Nudelsauce Kirschtomate mit Käse||76|2.2|7|4.1||
+4047247193382|Walnüsse in der Schale|Trader Joe's|716|16|3.7|69||
+4047247256582|Pfefferminz Taler|Choceur|388|1.1|79|7.2||
+4047247263382|Ingwer Tee|Westminster|1||0.2|||
+4047247323482|Fruchtmark|Gut Bio|60|0.5|12|0.5||
+4047247450782|Iso Light - Grapefruit-Citrus|Aldi|19|0|4.4|0|500|
+4047247478182|Device Collection|Moser Roth|628|0.3|37|49||
+4047247528382|Tex-Mex für Wraps chicken|cocina Mexicana|90|4.5|7.3|4.4||
+4047247583282|Rinder-Hackfleisch zum Braten|Goldschmaus|241|19|0|18|280|
+4047247671682|Puten-Brustfilet Teilstück|Meine Metzgerei|110|23|0|2|100|
+4047247673082|Hähnchen ministeaks|meine Metzgerei (Aldi)|107|23|0|1.7|100|
+4047247718882|Lebkuchen-Klassiker|Aldi|387|5.5|65|11||
+4047247974882|Peanut Cluster Dark Chocolate|Choceau|571|15|31|41|100|
+4047247994682|Clear Whey|Aldi|350|84.1|2.4|0.4|30|
+4047329138782|Würstchen-Snack|Radeberger|294|12|0.7|27|40|
+4048517689482|Trinkgenuss Äpfel Naturtrüb|Granini|44|0.5|10|0.5||
+4048517715082|SuperShots Bauchgefuhl||48|0.4|11|0.4||
+4048517733482|Die Limo Ultra Leicht Zitone|granini|9|0.5|2.2|0.5|1000|
+4048517735882|Juicy Balance Mango|Hohes C|28|0|6.6|0||
+4048517742682|Die Limo Orange-lemongras Geschmack|granini|38|0|8.9|0||
+4048517746482|Plus Imun|Hohes C|44|0|10|0|100|
+4048517819582|Ingwer Shots|Hohes C|40|0|9.3|0|66|A
+4049162022082|Bruschetta Gewürz||301|11.9|49|4.2||
+4049346046682|Rind pur|Schecker|410|12.1||6.1||
+4049727006182|Eidam|Kaufland|263|27|11|17|100|
+4049768002082|Kaffeekränze|M'Cooky|489|5.5|71|20||
+4051682008682|Feldsalat|PVG Pfalz Verpackungs-GmbH|17|2|0.5|0.2||
+4052485481382|Grillspieße|Landgefugel|90|16|1.4|2|300|
+4052564449982|Pasta|Trofie|281|12.2|52|2.7|125|
+4052667902582|Olive Belle di Cerignola|primopasto|594|1.1|0|15||
+4052700009582|Suchard Express White Choc & Crème Brûlée Crunch|Suchard|407|3.2|85|5.6|15|
+4053738211282|Farmersalat||157|1|8.9|12.8|100|
+4056489013082|BIO SPEISE-QUARK Magerstufe|Bioland|66|12|4.1|0.2||
+4056489022282|Bio-Fruchtquark - Pflaume-Zimt|Milbona|103|6.6|12.2|3|150|
+4056489028482|Bio Frucht Joghurt Apfel-Birne|Milbona|95|3.6|12.1|2.8||
+4056489030782|Maasdamer|Milbona|346|25.4|0|27.1||
+4056489053682|Bio haltbare Vollmilch 3,5% Fett||64|3.3|4.8|3.5||A
+4056489055082|Bauernsalami|Lidl|492|26|2|43||
+4056489110682|Kräuter-Ingwertee|KaMa|1|0|0.2|0||
+4056489115182|Șuncă De Porc|Dulano|103|20|1|2||
+4056489123682|Würzmischung für gemüse|Kania|185|3.6|35.7|1.5||
+4056489126782|100% orange|Solevita|42|0.7|8.8|0.5||
+4056489128182|Speisequark 40%|Milbona|142|8.8|3.5|9.8|250|
+4056489129882|Delikatess Fleischsalat|Chef select|347|4.4|8|32.8||
+4056489135982|Super Feine Pommes|Harvest Basket|165|2.5|25|5.5||
+4056489179382|Krémová zeleninová polievka||39|0.8|2.7|2.4|450|
+4056489198482|Salted Caramel Flavoured Icing|Lidl Belbake|421|0.6|83.6|9.3|33|
+4056489207382|Bio Sonnenblumenöl Kaltgepresst|Lidl|828|0|0|92||
+4056489216582|Mini eier Typ vanille mandel|Favorina|555|8.3|52.7|34||
+4056489217282|Emince a la zurichoise|Kania|465|4.9|50.1|27.1||
+4056489235682|Lidl Ocean Sea Lachs-Spitzen ohne Haut|Ocean Sea|153|20|0|8.1|100|
+4056489253082|Vaniljan makuine nrahka|Millbona|139|8.7|16.5|4.2|100|
+4056489257882|Crispi Veggi Grüne Bohnen|Lidl|306|6.2|36.3|11.7||
+4056489291282|Gefüllte Premium Pasta|Lidl|218|7.2|32.3|6.3||
+4056489295082|Hanf Tee|Solevita|37|0.5|8.4|0.5||
+4056489312482|Milchreis||108|3.2|17.9|2.7|100|
+4056489341482|Garnelen Hörnchen|Deluxe|250|9|28|11||
+4056489347682|Kartoffelmehl glutenfrei|Belbake|326|0.5|80|0.5||
+4056489351382|Salami im Pfeffermantel|Dulano/LIDL|326|23.5|1.5|25|100|
+4056489415282|Baguettes Mushrooms|Lidl|192|7|29.3|4.7|250|
+4056489416982|High protein vanille mousse|Milbona|238|16.3|22.6|9.1||
+4056489431282|Grüner Tee Mischung mit Sencha|Lord Nelson|1|0|0.2|0||
+4056489441182|Gouda mittelalt|Milbona|361|24.5|0.1|29.2|32|
+4056489456582|Ayran||37|2|2.4|2.1||
+4056489457282|Frikadellen Aus Hähnchenfleisch|Alpenfest|214|15|6.5|14|60|
+4056489467182|Mandel & Quinoa|Deluxe|582|6.8|40.2|42||
+4056489470182|Magen wärmer|Lord Nelson|1|0.1|0.1|0.1||
+4056489471882|Couscous Salat mit Zucchini||119|3.5|17.7|3.2||
+4056489490982|Küstenkäse|Milbona|370|25|0.1|30||
+4056489515982|Quark-Traum|Milbona|81|7.4|12.2|0.2|100|
+4056489530282|Norwegische Lachsfiletportion mit Haut|Fischerstolz|213|18.4|0|15.5|100|
+4056489540182|Mandeln gehackt|Belbake|619|24|5.7|53|100|
+4056489554882|Pistachios|Belbake|624|26.9|3.4|54||
+4056489569282|Salade laitue|Lidl|10|1.4|0.6||100|
+4056489577782|Lyoner|Dulano|264|13|1|23|15|
+4056489578482|Antioxidantien Apfel Traube Heidelbeere Aronia|Solevita|44|0|10.5|0.5|100|
+4056489592082|Crunchy muesli 4 nuts|Crownfield|454|10.3|61.1|16.9|50|
+4056489618782|Budapester Salat|Chef Select|228|3.6|11.2|19||
+4056489627982|Bécsi virsli|Pikok|280|11.9|1.9|24.9||
+4056489637882|Bio Süßrahmbutter||743|0.7|0.6|82||
+4056489654582|Sangria|Félix Solis|74|0|8.5|0||A
+4056489670582|Matvete|Lidl|350|10|61|2.5||
+4056489679882|Shrimp curry|Lidl|128|15.6|0.6|7|100|
+4056489704782|Protein + Nuts Bar Salted Cashew Caramel|IronMaxx Nutrition|392|31|29|19|45|
+4056489710882|Chicken breast|Birchwood|106|24|0|1.1|100|
+4056489725282|Eiersalst||224|10.9|3.6|18.4|100|
+4056489739982|Saucisson au persil|Saint Alby (Lidl)|211|14|2.5|16|4.1|
+4056489754282|Frische Hähnchen-Brustfilet|Metzgerfrisch|110|23|0|2|100|
+4056489762782|Knusprige Haferpops|Crownfield|396|11.5|70.1|5.8|50|
+4056489778882|Pommes Frites Wave|Harvest Basket|158|2.7|22|6|100|
+4056489781882|Butterkäse, kl. Packung|Milbona|362|23|0.1|30||
+4056489790082|Gouda gerieben|Milbona|358|23.5|2|28.4|100|
+4056489794882|Chipolata|Lidl|241|18|1.8|18|100|
+4056489798682|Vegane cevapcici|Vemondo|211|14|7|13|100|
+4056489825982|Nackensteaks Hot|Grill Meister|198|18|2.2|13|200|
+4056489841982|Échine|Lidl|193|17|2|13|100|
+4056489849582|Salami Sticks Classic|Dulano|515|33|1|42||
+4056489857082|Johurt Mild 1,5|Milbona|48|5|3.7|1.5|100|
+4056489865582|Lasagne Verde|Chef Select|128|5.2|14.3|5.3|400|
+4056489871682|Florida|Solevia|22|0.1|4.9|0|200|
+4056489880882|Frühlingsrollen mit Hähnchen und Gemüse|Chef Select|231|5.7|26.2|11||
+4056489883982|Joghurt Drink|Milbona|75|3.3|11.8|1.3|750|
+4056489885382|Dessert sauce pêche passion|Deluxe Lidl|148|0.6|34.7|0.2|200|
+4056489891482|Gnocchi mit Gorgonzola|Deluxe|143|4.2|23|3.6|100|
+4056489892182|Polpa di pomodoro|Italiano|40|2.4|6|0.2|200|
+4056489893882|Latte Macchiato Balance|Milbona|33|3|4.1|0.5|330|
+4056489902782|Cooked chicken breast slices|Lidl|118|26.3|1|0.8|100|
+4056489919582|Schinken in Schweineaspik|Dulano|80|13|2|2||
+4056489924982|Hackfleisch Schwein|Metzgerfrisch|234|18|0|18|100|
+4056489974482|PommesFrites|Lidl|149|2.7|22|5||
+4056489984382|Rinderbrühe mit Nudeln|Kania|27|1|5.2|0.2||
+4056838211282|Farmersalat|Wild|157|1|8.9|12.8||
+4056839700082|Coleslaw Salat|Edeka Wild GmbH|111|1.2|9.6|7.3|100|
+4056924005382|Swiss Affinage-Bergkräuter|bedda|272|0.5|20|22||
+4058148285182|my BiO Aktiv-Brot Backmischung|Nicole Gärtner|260|8|34|8.6|50|
+4058172079382|Dinkel Flakes|DmBio|326|13|68|2.4||
+4058172241482|Cashew Bruch|DmBio|610|21|21|49|25|
+4058172457982|Vollrohr Zucker|DmBio|385|0.8|95|0.5||
+4058172622182|Paprika-Ricotta Aufstrich|DmBio|278|4.7|7.1|25||
+4058172627682|Apfel-Mango Saft|dmBio|50|0.5|12|0.5||
+4058172811982|Schokocreme Nuss-Nougat|DmBio|583|4.9|51|39||
+4058172814082|Schokoreiswaffeln|DmBio|485|6.3|61|23||
+4058172921582|Linseneintopf mit Kartoffeln|DmBio|64|3.3|8.6|1|100|
+4058898201982|Cigni||313|4.5|29|19.7||
+4059699023582|Erdbeer/Vanille Eis|Eismann|281|3.3|39.3|12.1|68|
+4059699028082|Mariniertes Hänchenminutensteak|Eismann|109|18.7|0.3|3.6|100|
+4059699060082|Alaska-Seelachsfilet &quot;Müllerin&quot;|eismann|93|14|7.7|0.7|125|
+4059699094582|Röstizwiebeln Natur|Eismann|590|6|40|44||
+4060800158482|Pepsi light lemon|Pepsi|1|0.1|0.1|0||
+4060800302182|Sparkling mit Kohlensäure ice tea|Lipton|20|0.5|4.6|0.5|100|
+4060800306982|Pepsi max lime500ml|Pepsi|1|0|0|0|250|
+4061289004482|Creamy Core Protein Bar Peanut Caramel|maxi NUTRITION|404|32|30|21|45|
+4061289007582|Maxi Clear|Maxi nutrition|350|80|4.3|0|30|
+4061445099482|Rooibos Tee Orange Karamel||1|0|0.2|0||
+4061458002882|Aldi All Seasons Zwiebelmix|Aldi|40|1.6|5.7|0.5||
+4061458004282|Peperoni mild|King's Crown|16|0.4|1.5|0.4||
+4061458010382|Edelmarzipantaler mit Kirsche|Choceur|435|5.3|58|19||
+4061458014182|Delikatess Salami|Börner Eisenacher|349|21|1|29||
+4061458015882|Mini-Käsekrainer 2Stk.|Schmälzle|284|15.6|1|24|50|
+4061458016582|Tapitas Jamon Serrano|Aldi|173|31|1|5|22.2|
+4061458017282|Frischei-Nudeln - Maccronelli|Aldi|370|14|71|2.6|100|
+4061458018982|Paprika edelsüß, gemahlen|Le Gusto|319|14.1|19.1|12.9||
+4061458020282|Tiroler Kaminwurzen|Gut Drei Eichen|433|29|0.5|35|19|
+4061458022682|Preiselbeeren mit Birne|Gourmet Finest Cuisine|128|0.5|30|0.5||
+4061458024082|Hummus - Kürbis|Menken Salades & Sauzen|149|4|10|9.1||
+4061458026482|Löffelbiskuits mit Zuckerkruste|Aldi|378|8.5|77|3.8||
+4061458027182|Sandwich Thunfisch|Snack Time|258|12|19|14||
+4061458032582|Minutensteaks||119|23|0.5|3||
+4061458033282|Mandeln, gehobelt|Back Family|619|24|5.7|53||
+4061458040082|Nugat-Creationen - Haselnuss-Nugat|Oster Phantasie|545|7.8|50.3|34.1|16.7|
+4061458041782|Kartoffel-Knuspertaschen - Spinat & Mozzarella|Aldi|177|3.1|23|7.5|180|
+4061458043182|Blauschimmel|Alpenmark|404|15|0.1|38||
+4061458046282|Belgischer Marktkäse|Roi de Trefle|353|23|0.5|29|100|H
+4061458049382|Bratkartoffeln mit Speck und Zwiebeln|GOOD Choice|88|2.4|14|2.4||
+4061458050982|Peperoni (Piri-Piri)|Cucina|47|2.3|2|1.1||
+4061458051682|Parmigiano Reggiano DOP||402|32|0|30||
+4061458056182|Olive|Alpenmark|241|5.5|2.5|23||
+4061458057882|Gnocchi - Pomodori|Aldi|158|3.8|33|0.5||
+4061458060882|Corned Beef|Tulip|222|23.5|0.5|14||
+4061458063982|Rheinisches Vollkornbrot|WEFA Brot|197|6.4|37|1|47|
+4061458086882|Alaska Seelachsfilet|Golden Seafood|178|11|12|9.5||
+4061458096782|Nackensteak Ranger|Aldi|185|18|1|12||
+4061458113182|Soja Spaghetti auf sojabasis||352|42|21|6.8||
+4061458114882|Bayerischer Leberkäse|Houdek|281|11|0.5|26||
+4061458120982|Blätterkrokant|Wintertraum|497|5|62|25||
+4061458128582|Breakfast-Topper|Aldi|34|0.8|9.3|0.3||
+4061458141482|Mandel Nuss|Moser Roth|592|9.1|45|41|25|
+4061458153782|The Wonder Burger Schmelzscheiben|Mein Veggie Tag|324|0.1|20|27||
+4061458154482|Weisse Schokolade||563|5.2|58|35||
+4061458163682|Zucker-Herzen|Back Family|413|0.6|93|4.2||
+4061458173582|Hummus Klassisch|Gutbio|292|7|21|19||H
+4061458182782|Frische Heumilch 3,8% Fett|Aldi|68|3.4|4.9|3.9|100|
+4061458213882|Joghurt minis Vanille|Milsani|88|2.5|13|3||
+4061458221382|Raclettekäse - Chili|Aldi|360|26|1|28||
+4061458222082|ALDI Speisezeit Classic Hühnerfrikassee|ALDI Speisezeit|86|9.4|6.1|2.6||
+4061458231282|Mini-Muffins - Kakao|Dan Cake|481|2.2|62.3|24.5||
+4061458265782|Bratwurst Herzhaft|Aldi|281|13|1|25|100|
+4061458282482|The Wonder - Vegane Flammenspieße hot|My Vay|213|17|5.8|12|160|
+4061459080582|River Cola Zitrone|River von Hofer|1|0|0|0|330|A
+4061459119282|Salatcup Sylter art|Daylicious|170|5.1|10|12|100|
+4061459146882|Fruchtaufstrich Sauerkirsche / 50% wen. Zucker||113|0.5|26|0.5||
+4061459209082|4x Porridge|Happy Harvest|88|1.6|14|2.1||A
+4061459319682|Penne|Cucina Nobile|354|14|70|1.3||
+4061459377682|Cornichons au miel|Gourmet Finest Cuisine|65|1.9|12.7|0.3||
+4061459412482|Kokosmilch bio||77|1.1|2.1|7||
+4061459421682|Gouda|Milfina|371|23|0|31||A
+4061459435382|Hummus Lemon|CABA Fine-Food|282|6|12|22||
+4061459513882|Tofu geräuchert|Nature Active Bio|122|13|0.7|6.7||
+4061459608182|Steinofenbaguette bbq||256|8.4|43|4.7||
+4061459610482|Guacamole|BBQ|193|1.8|4.2|18||HA
+4061459611182|Zartbitterschokolade - Himbeere-Mandel|Aldi|540|6.3|50|33||
+4061459650082|Polpette vegane||236|12|13|11|80|
+4061459715682|Geflügelsalami mit Palmfett, geräuchert|Güldenhof|95|20|1|17||
+4061459721782|Berbauern Weinkäse|Zurück zum Ursprung|342|28|0|26||A
+4061459742282|Paprika in Streifen|Aldi|38|0.7|6.5|||
+4061459754582|Bio Sesamöl kaltgepresst|Naturland|332|0|0|36.7||
+4061459778182|Streusel Konfetti|Back Family|414|0|95|4||
+4061459894882|Latte Cappuccino|Barissimo|59|3|8.8|1.3|250|
+4061459898682|Latte Macchiato|Barissimo|79|2.8|7.7|4.1|250|
+4061459951882|Bohne Karotte Streichcreme||172|4.2|8.9|13||
+4061461136482|Vegan Protein Bar Hazelnut Nougat Flavour|Multinorm|396|27|35|19|55|A
+4061461281182|Eis|Hofer|26|0.5|6.3|0.5||A
+4061461289782|Pizza Diavolo|Aldi|259|9.4|27|12.2|350|
+4061461318482|Mini-Snacksalami geräuchert, pikant|Böklunder|446|25|1|38||
+4061461437282|Jelly Beans süß|American|360|0|90|0.5|25|A
+4061461457082|Pandoro||405|7.6|48|20||
+4061461506582|Nordholland Maasdamer Original, min 48 % Fett i. Tr. [in Scheiben]|Meine Käsetheke/ALDI|377|24.9|0|30.8||
+4061461517182|Ice Tea Lemon Zero|Hofer|1|0|0|0|250|A
+4061461529482|Sushi Box|Snack Time|151|2.7|26|3.8||
+4061461573782|Peanut butter|Aldi|562|21.9|25|46.9|32|
+4061461582982|Cremiger Weichkäse - Würzig|Milsani|305|19.5|0.6|25|150|
+4061461631482|Izetea Pfirsichgeschmack|Flirtea|26|0|6.3|0||
+4061461632182|Leinsamen ganz|Bio+|525|27|4.8|43||
+4061461687182|Käsekuchen mit Mandarinen|Aldi|310|6|36.1|15.4||
+4061461708382|Hummus|Park Street Deli By Aldi|219|6.2|15.6|14.1|32|
+4061461720582|Plat-A-Pops Triple Swirl Rainbow|milfina|133|2.1|24.6|2.5|63|
+4061461726782|bio chili sin carne vegan|Aldi|88|4.2|10|2.7||
+4061461858582|Schwarze Bohnen|King's Crown|82|3.1|5.9|3.5||
+4061461863982|Gaufre chocolat aldi|Aldi|527|6.4|56|30|20.8|
+4061461899882|waldviertler|hofee|319|16|0.7|28|112|A
+4061461933982|Filet de truite|Gourmet Finest Cuisine|162|21|0.5|8.7||
+4061461963682|Sensation Mini - Mandel|Aldi|381|3.5|34.1|25.2|38|
+4061462009082|Käseleberkäse|Radatz|274|17||24||
+4061462191282|Salted caramel schoko cremejoghurt||135|3.4|15|6.8||HA
+4061462194382|Jungel Nuggets|Primana|186|13|16|7.6||
+4061462219382|Thunfisch Salat Linse|Almare|87|9.1|8|2.2||
+4061462232282|Mehl Roggenmischbrot|Goldähren|229|7.9|45|0.9||
+4061462287282|Blütenhonig|Grandessa|302|0.4|75.1|0|10|
+4061462318382|Cappuccino Classic (Hofer)|Barissimo|23|0.6|4.4|0.3||
+4061462343582|Eierbiskotten|Finest Bakery|391|7.8|80|3.8||A
+4061462352782|Gigante Pizza Mozzarella|Aldi|246|11.7|30.7|8.1|410|
+4061462451782|Bubble Tea - Passionsfrucht mit Mango-Bubbles|Rio d'Oro|37|0|8.9|0||H
+4061462452482|Zitronen-Kuchen|Finest Bakery|418|5.8|52|20||A
+4061462488382|Himbeer Bio Mini Reiswaffeln|Bio Mamia|383|6.4|85.9|0.8|50|
+4061462493782|Poulet Oberschenkel nature|Countrys Best|239|16|0.9|19||
+4061462526282|Mozarella Minikugeln High Protein|Milsani|204|24|0|12|160|
+4061462567582|Quinoa|Bio Natura|366|14|59|6.4|100|
+4061462591082|Honey Roast Peanuts|Snackrite|600|23.1|12.6|48.5|30|
+4061462608582|Kirschpaprika gefüllt - Tomate|Aldi|498|1.3|7.4|51||
+4061462621482|Yogourt au lait de brebis||105|5.4|4.6|7.2|120|
+4061462630682|Thunfisch Filets in eigenen Saft|Almare|114|27|0.4|0.6|150|
+4061462722882|GUT BIO Tk-GEMÜSE Bio-Apfelrotkohl 750g 2.39€ 1kg 3.19€|Aldi|59|0.9|10.8|0.8||
+4061462734182|Hänchenschenkel Mit Rückenstuck|Aldi Regional|197|16.3|0|14.6|300|
+4061462762482|Bio-Jamon Serrano Reserva|Aldi|232|30|1|12||
+4061462818882|Emmentaler Slices|Saveurs|302|21|0|23|20|
+4061462826382|Bio-Sorbet Erdbeere|Nur Nur Natur|95|0.4|22.3|0.2||
+4061462833182|Mini Tortilla Wraps Classic|Aldi|296|7.9|51|5.9|27|
+4061462841682|Chia Samen|BIO natura|457|22|1.8|33||A
+4061462948282|Apfelsaft gespritzt|Rio d‘oro|28|0|6.2|0||
+4061463015082|Salatfix XXL - Italienische Kräuter|Flora Gewürze|436|0.3|6.1|45||
+4061463143082|Nackensteaks|Fairfarm Aldi|185|18|1.2|12|100|
+4061463751782|Poke Bowl Garnele|Good Choice|145|9.8|15|4.7||A
+4061463829382|gemüsepanne ASIATISCHE ART|Bio|36|1.4|4|1|200|
+4061463873682|Veganes Schnitzel|Aldi My Vay|234|14|17|12|100|A
+4061463923882|Phō Chay|ASIA Green Garden|73|1.3|15|1||
+4061464137882|Cookeo - Black & Cream|American|484|5|65|22||A
+4061464192782|Schwarzwälder Schinken|Landbeck|234|26|1|14||
+4061464436282|Almonds: Wasabi Soy flavored|Southern Grove|607|21.4|21.4|53.6|28|
+4061464454682|Bio Maisstangen mit Hirse|Bio Mamia|386|7.3|84|2||
+4061464487482|Nussknacker / Nussbeisser XXL|Aldi|583|8.8|41|42|25|
+4061464525382|Putenschinken|AMA Gütesiegel|104|19|1.7|2.3|100|
+4061464814882|Cocoa cardona cheese||393|25||28.6|28|
+4061464912182|Porridge Hafermahlzeit - Schoko|Golden Bridge|128|3.1|22.2|2.7|225|
+4062139001682|Pepsi light Lemon|Pepsi|0|0.1|0.1|0|250|
+4062300166882|Kinder Bio Pasta Spaghetti Bolognese|Hipp|77|2.9|10.1|2.6||
+4062300185982|Hipp jus multifruits à l'eau de source|Hipp|16|0.1|3.6|0.1||
+4062300290082|Birne in Apfel|Hipp|53|0.4|11.1|0.2||
+4062300309982|Aprikose in Apfel ( Nach dem 4. Monat )|Hipp|50|0|11.1|0.1||
+4062300319882|Hippis|Hipp|50|0.1|11.2|0.1||
+4062800017882|Quark Vanille|Nicolait|127|6.2|13.1|5.5||
+4063367000782|Exotisches fruity ice|K-Classic|98|0.5|23|0.5||
+4063367097782|Mango Streifen|K-Bio|318|2|72|0.9||
+4063367132582|softe kaubonbons||408|1.4|83|7.1||
+4063367145582|Party gurken fein würzige|Kaufland|32|0.8|5.8|0.5||
+4063367179082|Sauerkirsche Konfitüre||220|0.5|53|0.5||
+4063367224782|Paprika schinkenwurst|K-Classic|233|11.1|1.9|19||
+4063367225482|Milchreis|K-Classic|127|3.3|22|2.8||
+4063367239182|Mandarinen Orangen|K-Classic|71|1.3|16|0.5||
+4063367242182|Fleischwurst|K-Classic|236||1|20||
+4063367330582|Schneetanz||1|0|0.2|0||
+4063367335082|Salsa Sauce|kaufland|81|1.6|17|0.5||
+4063367345982|Ketchup hot||95|1.4|21|0.5|100|
+4063367380082|High Protein Drink (Vanille)||61|10|4.9|0.5||
+4063367385582|Sardines with lemon|Kaufland|201|24.9||11.1|125|
+4063367396182|Rote Beete Bio|K-Bio Organic|64|2|13|0.5||
+4063367406782|Pastasauce|Kaufland|101|1.8|5.6|7.6||
+4063367673382|Nougatelli Cookies Haselnuss-Cremefüllung & Schokolade||506|5.7|60|27||
+4063587101382|Wagyu Meatballs|JUIT|133|6.4|8.6|7.5|500|A
+4063761540082|Schinken Zwiebelmettwurst|Zimbo|166|17|2|10||
+4065019038082|Bosvruchten soebetijs|Mucci|85|0.5|21||1|
+4065019146282|High protein pudding|Milsani|75|10|5.2|1.6|200|
+4065626113882|Haselnusskerne|bioladen|674|16|6|63||
+4065626115282|Geschälte Tomaten Pelati|Bioladen|23|1.2|3|0.5||
+4066447010282|Apfelmark mit Aprikose||56|0.5|12|0.5||
+4066447046182|Vegane Bratwurst||256|29|6.1|12||
+4066447093582|Viva il Gusto Tomatensauce Olive-Kapern||61|1.3|6.6|2.7||
+4066447175882|Sonnenblumen Kerne|dmBio|609|27|12|49||
+4066447208382|Carrot-Vegetable Menu with Potatoes and Beef, from the 12th month|dmBio|66|2.9|6.4|2.6||
+4066447328882|Apfel Johannisbeer Schorle|DmBio|22|0.5|4.9|0.5|500|
+4066447355482|Leinsamen geschrotet|DmBio|540|22|3|43||
+4066447423082|CLEAR WHEY PROTEIN|Sportness|351|85|0.5|0.5|25|
+4066447530582|Protein gums|Dm|231|15|69|0|90|
+4066447562682|Corn waffles, salted|dmBio|382|7|85|1.4|7.4|A
+4066447615982|Fruit bar, coconut|dmBio|470|3.9|46|28|60|A
+4066447750782|Schoko Weihnachtsman Vollmilch|dm|573|8.3|45|40|80|A
+4066447833782|Hot drink, hot elderberry (20 sticks)|Mivolis|377||86|||
+4066447867282|Sage throat sweets, sugar-free|Mivolis|234|0|97|0||
+4066447891782|veganes pasta topping|dmBio|540|19|18|41|100|
+4066447892482|Chili Sin Carne|dmBio|70|5.1|9.5|0.4|200|A
+4066447973082|Pistachio cream|dmBio|608|4|48|44|100|
+4066447990782|Ginger & beetroot shot, 7 days|dmBio|43|0.5|9.7|0.5|40|
+4067796000382|Red Peppers in Herb Oil|dmBio|99|0.6|0.5|9.5||
+4067796063882|Coconut Milk|dmBio|220|1.7|3.4|22|100|
+4068134024282|Vegan Protein Riegel Chocolate Brownie|Wellmix / Rossmann|366|32|31|16|45|
+4068134047182|Bio Reiswaffeln Rote Früchte|Babydream|390|7.2|88|1.1||
+4068134089182|Peanut Butter Cups|Rossmann|623|13.1|32.3|47.7|13|
+4068134169082|Soft Balls Erdbeer Kokos|enerBio Rossmann|433|5.3|36.7|25.3|15|
+4068134219282|Vanille-Kipferl Creme|enerBIO|596|4.7|47|43||
+4068261009282|Mayon(n)aise|Regalo|728|1.3|0.7|80|15|
+4068261060382|Steak De Cerf|Aldi|101|21|0|1.9|100|
+4068262079482|Porto Chips Sea Salt|Aldi bio|539|5|50|35||
+4068428064482|Koolhydraat verlaagd brood|Aldi|205|14.3|20.3|4.5|40|
+4068706021282|Haltbare Fettarme Biomilch|Aldi|47|3.1|5.1|1.5||
+4068706282782|Entenkeule|Gourmet|81|6|3|5||
+4068706452482|Toastbrötchen Dinkel|Goldähren|229|10.5|41.4|1.2|56|
+4068706530982|Span.Hähnchentopf|Tesoros del Sur|120|5.1|6.2|8.1||
+4068706593482|Butterkäse|Milsani|335|24|0.1|26||
+4068706637582|Veganer Aufschnitt Gutke|My Vay|94|6.3|3.7|5.3||
+4068706648182|Cacaodrink - Choceur|Aldi|388|6.1|80|3.2||
+4068706885082|Knusperkroketten XXL|Speisezeit|201|3|26|9|150|
+4069365186282|Wildpreiselbeeren Marzipangeschmack|Gourmet Finest Cuisine|172|0.1|41.4|0.2||
+4069365252482|Picco Belli - BBQ Chicken|Aldi|216|9.1|33.2|4.6||
+4069365268582|High Protein Reiswaffelb|Snack Fun|387|25|63|3.3|6.5|A
+4069365311882|Backofen Leberkäse Pikant|Fair Hof|229|12|2.5|19|100|A
+4069365315682|Fruity Sticks Pfirsich|Aldi|90|0.2|22|0||
+4069366593782|Gold Caramel Bites|Mucci Hofer|334|3.3|37.4|18.9|168|A
+4070308030982|Gefüllte Eier mit Karamellgebäck-Creme|Rewe|570|4.7|56|36|9|
+4070308032382|Mischobst|rewe Beste Wahl|235|2.1|51|0.8||
+4070308064482|vegane Creme|rewe|289|2.7|2|30|150|
+4070308068282|Portionen vom Lachsfilet|REWE Bio|242|20|0|18||
+4070308073682|Delikatess Hinterschinken|Wilhelm Brandenburg|105|19|0.5|3||
+4070308074382|Kokosmilch|Rewe Bio|217|1.6|4.6|21||
+4070308119182|Vegane Wurst Typ Fleischwurst|Rewe Beste Wahl Pflanzlich|138|1.5|3.5|13||
+4070308144382|Bayrischer Leberkäse|Ja!|284|12|0.5|26|100|
+4070308156682|Bio Maiswaffeln ohne Salzzugabe|REWE Bio|384|8.1|85|1|120|
+4070308177182|Falafel Salat|REWE to go|224|4.3|15|16|310|
+4070308187082|Hähnchen-Brust-Filetstücke Kräuter|ja!|143|19|5.6|5||
+4070757017282|Gourmet Ciabatta Plain|Gourmet / Aldi|231|8.4|47|0.8||
+4070757078382|Party mix|Trader Joe's|565|16.9|30.8|39.7||
+4070765053982|Cinnamon Popcorn, DIY Advent Calendar Filling 2026|dmBio|459|6.3|68|16|13|
+4070765071382|Bar, oat-apple-cinnamon|dmBio|414|7.9|63|13|50|
+4071800006482|Rosinenstuten|Brotland GmbH|283|5.8|54|4.1|67|
+40737782|Essig / Rotweinessig|Kühne|1|0|0|0||
+4081800118382|Caramel sensation|Baileys|360|3.2|34|23|73|A
+4083900013482|Grüner Pfeffer Aufstrich||242|9.9|7|18.2||
+4088600046082|Butternut squash stir fry|Aldi|54|3.5|4.7|1.9|120|
+4088600050782|SPECIAL SELECTER ITALIAN STYLE Classic Bolognese P|Aldi|55|1.3|9.1|1|88|
+4088600264882|Coloured pasta|Aldi|194|7.6|38|0.8|100|
+4088600316482|Blueberry Soya Pot|Aldi|79|3.7|10|2.4|125|
+4088600541082|Sweet n smokin bbq chicken|Specially selected|313|27.8|22.4|11.8|100|
+4088600555782|Strawberry Yogurt Drink|Aldi|76|8.7|7|1.5|230|
+4088700224182|Chicken temders|Souther style|234|11.9|12.2|15.1|100|
+4088700353882|Egg & mayo||379|11.2|32|22.2|129|
+4099100126082|Chili Mild Beans|Dakota's Pride|85|7|19|0.5|130|
+4099200000282|Reis Waffeln mit Meersalz|Bio Natura|378|8.8|80|1.9|7.5|A
+4099200009582|Mais-Reis Knusper Scheiben|Natur aktiv|366|8.9|75|2.2||
+4099200014982|Spaghetti normal|Carloni|350|12|71|1.2||A
+4099200017082|Jus orange % direkt gepresst|Pure fruits|44|0.7|9.6|0.1||
+4099200020082|Bayerischer Alpenweichkäse||444|12|0.1|44|30|HA
+4099200022482|Feinster schichtnugat||604|6.8|42|45|9|
+4099200025582|Flying Power|Aldi|3|0|0|0||
+4099200052182|Vinaigre balsamique|Aldi Bio|94|0.7|21|0||
+4099200056982|Pesto rosso Hofer|Carloni|352|4.9|11|32|100|A
+4099200096582|Family pack cheeseburger||299|11|27|16|540|
+4099200121482|Margarinestreichkäse - Liptauer Art|Lomee|191|8.9||15|100|HA
+4099200150482|Delikatess Bratwürstel|BBQ|289|15|1|25||A
+4099200172682|Karotten Bio|Zurück zum Ursprung|39|0.8|6.8|0.2||HA
+4099200176482|Vollkorn Fusilloni|Zurück zum Ursprung|329|9.9|61|2||
+4099200401782|Milch Drink 2.5%|Milsana|56|3.2|4.9|2.6||
+4099200404882|Plätzli aux épinards suisses||198|4.8|23|9.6||
+4099200423982|Grüne Curry Paste|Le Gusto|119|2|14|6.1||
+4099200432182|Quark Spätzle|Gourmet|150|6.6|27|1.4||
+4099200560182|Ravioli z jajcevcem, paradiznikom in mocarelo|Hofer|259|8.5|29|12|125|H
+4099200704982|Cukormentes zabrudi||352|5.2|64|14|30|
+4099936005582|frische laktosefreie Vollmilch|K free|64|3.3|4.8|3.5||
+4100060018482|Wesergold Orange Juice from concentrate|Wesergold|43|0.7|9|0|100|
+4100060028382|Durstlöscher|Weser Gold / riha|43|0|11|0|500|
+4100910018082|Mandel Drink Eiskaffee|Immergut|33|0.5|5.6|0.9|100|
+4101530001782|Butter|Berchtesgadener Land|747|0.6|0.8|82.3||
+4101530002482|Rahm 15%|Berchtesgadener Land|164|2.9|4.1|15||
+4101530003182|Milch 1,5%|Berchtesgadener Land|48|3.4|5.1|1.6|100|
+4101540701382|Choco and Milk|Mövenpick|409|4.7|51|21|100|
+4101540712982|Baumkuchen Spitzen|KuchenMeister|495|6|50|28||
+4101540783982|Marzipanstollen Scheiben|Kuchenmeister|374|4.8|52|16|42|
+4101730005382|Mozart Kugeln Dark Chocolate 60% Kakao|Reber|472|8|45.9|28.5|20|
+4101810300482|Kratz Drink zitrone||58|0|14|0|200|
+4102560080082|Wasser|ALASIA|0|0|0|0||
+4102640890082|Quarkcreme Stracciatella||574|6.3|15|5.7||
+41037782|Dijon senf||156|7.2|3.2|12||
+4103850000582|Maracuja Nektar|Rapp's|57|0.6|13|0||
+4103990020082|Gelber Smoothie||52|0.4|12|0.1||
+4104060028182|Bio-Kaffee|Andechser Natur|96|4.2|12.5|3.2||
+4104060029882|Bergkäse aus Heumilch 50 % (Bio), herzhaft-würzig|Andechser Molkerei Scheitz Gmb|403|26|0.1|33|180|
+4104420018082|Spargelcremesuppe, Spargel|Alnatura|26|1.3|5.2|0.5||
+4104420019782|Zartbitter Hafer Crunchy|Alnatura|463|9.9|61|18||
+4104420022782|Kakao - schwach entölt|Alnatura|387|22|12|21||
+4104420025882|Ganze Tomaten Geschält|Alnatura|22|1|4|0.5||
+4104420030282|Oregano|Alnatura|265|9|26.4|4.3||
+4104420034082|Rote Bete|Alnatura|51|0.8|11|0.5||
+4104420035782|Zwiebel-Schmalz|Alnatura|758|4.9|3.7|79.9||
+4104420081482|Hafer Getreidebrei|Alnatura|400|12.9|68.8|6.3|20|
+4104420134782|Lübecker Marzipan Rohmasse|Alnatura|465|12|38.7|27.8||
+4104420135482|Darjeeling lose|Alnatura|1|0|0.3|0||
+4104420137882|Bio Kinder Bircher Müsli 12. Monat|Alnatura|355|10.9|60.8|5.5|35|
+4104420139282|Quinoa soufflé|Alnatura|377|8.6|75|3.8|100|A
+4104420141582|Salami Snack|Alnatura|457|28|0.5|38|25|
+4104420142282|Kichererbsen Kokos-Topf|Alnatura|86|2.9|11|2.8|100|
+4104420145382|Malt coffee|Alnatura|363|4.4|83|0.5|100|
+4104420170582|Roggen Crisp|Alnatura|347|10|61|2.6||
+4104420205482|Rote Linsen Suppe|Alnatura|65|2.7|8|1.9||
+4104420219182|Kidneybohne Paprika Chili Aufstrich|Alnatura|162|6|7.1|11||
+4104420223882|Limone Mohn Schokolade|Alnatura|580|7.5|52|38||
+4104420232082|Dinkel Pizza Grillgemüse Hummus|24/7 BIO|143|4.7|25|2.4||
+4104420234482|Bio Haltbare Alpenmilch 3,8% 1,0 Liter|Alnatura|67|3.3|4.8|3.8||
+4104420238282|Dinkel Knabber Stangen|Alnatura|390|12|61|9.9||
+4104420251182|Sonnenblumenkerne|Alnatura|610|27|18.3|49||
+4104420253582|Kürbis Kerne|Alnatura|598|37|1.3|48|15|
+4104420255982|Pizza Ziegenkäse Spinat|Alnatura|178|7.6|25|4.9|345|
+4104420257382|Fruchtaufstrich Wildheidelbeere|Alnatura|185|0.5|45|0.5||
+4104420266582|Tomaten-Sahne Sauce|Alnatura|114|2.1|8|7.9||
+4104720020082|Sahne Meerrettich fein gerieben|Händlmaier|316|2.9|9.8|29||
+4104720021782|Liquid Smoke|Painmaker|63|1.3|15|0||
+4104760402282|Peterstaler classic||0|0|0|0||
+4105470001482|Milky Sticks Vanille|Eisbär|304|2.7|26|20.8|27|
+41211182|Sésame Beldi||587|17.6|9.8|49.7||
+4126811925182|Skyr framboise|Siggi’s|88|8.9|8.9|1.9|140|
+4170000056782|Harissa Scharfe Sauce|Roots Radicals|124|1.7|4.5|10.6||
+42015482|Cheeseburger Beef|Abbelen|247|12.3|23.1|11.3|150|
+42143482|Acqua Minerale Naturale - Frizzante|San Benedetto|0|0|0|0||
+4218772002382|Plateau Kobe Saumon|Osaka|140|9.5|15.9|4.7|270|
+42228882|Frühstücksmüsli - Schoko-Kirsch|REWE to go|120|3.8|17.4|3.6|285|
+42239482|Bratwürstchen vegan (ungekühlt)|Alnatura|254|28|2.4|14|35.7|
+42260882|Tortenguss|Backfee|299|0.5|72|0||
+42297482|Silberzwiebeln||87|0.1|8|6||
+42306382|Gourmet-Fruchtjoghurt Pfirsich-Maracuja|Gutes Land|91|2.7|13.1|2.7||
+42314882|Gourmet Fruchtjoghurt Ananas|Gutes Land|94|2.6|14|2.7||
+42336082|Surf Naturell|Birne-Wassermelone|3|2|6|3||
+42343882|Kratzeis Bubble Gum|Paul Braun|45|0.1|10.5|0.1|100|
+42370482|Klare Brühe|Maggi|3|0.2|0.3|0.1||
+42388982|50% weniger Zucker - Sauerkirsch|Zentis|114|0.5|26|0.3||
+42419082|Riso vegan waniliowe|Müller|110|1.1|16.7|4.1|160|
+42448082|Thomy BBQ Sauce|Thomy|130|2.2|28|0.6||
+42454182|Typ Kaffe - Cappuccino|Müller|70|3.6|10.5|1.3||
+42457282|Bio-Apfelmus Pur|BioBio|57|0.3|11.8|0.4||
+42488682|Snacks|Paula|419|7.5|39|25|28|
+4250073455382|Wildlachs Filets|followfish|183|23|1|9.9||
+4250073457782|Asia Nudeln|Followfood|105|2.9|16|3.2||
+4250073463882|Pazifische Kabeljau Filets|followfood|80|19|0|0.7|100|
+4250085770282|Reis Drink|Green organics|52|0.5|11|0.9||
+4250208800582|Vital Pfünder glutenfrei|Poensgen|240|3.4|48.7|3.3|30|
+4250208805082|Glutenfreie Lebkuchenherzen|Poensgen|452|3.5|68.5|17.6|175|
+4250241201582|8 Kräuter - streufähig und fein gehackt|iglo|46|3.3|3.3|1.1||
+4250241207782|Veggie Love Kürbis Quinoa|iglo|73|3.2|9.3|2|400|
+4250241208482|Green Cuisine vegetarische Lasagne|iglo|116|6.1|14|3.9|450|
+4250262708282|Letscho|Spreewald Feldmann|35|1.4|5.7|0.1||
+4250279600982|Naabecker alkoholfreie||16|0.5|3.2|0||
+4250316130182|Cranshew-Mix bio|Edeka|442|9.6|54|20|175|
+4250350528082|Flave Drops|Body Attack|0|0|0|0||
+4250350537282|Lipo 100|Body Attack|4|0|0|0||
+4250350543382|Flav Tastic|Body Attack|226|1.1|17.8|0.6|3|
+4250350547182|Clear ISO Whey|Body attack|347|80.7|4.3|0.7|30|
+4250350551882|Protein Cookie Salted Peanut|Body Attack|445|25|41|21.6|60|
+4250367540282|Peanut Butter Eis|Ice Cream United|129|2.9|15|6.4||
+4250370500082|Brühwurstspezialität &quot;Liubitelskaja&quot;||329|10|0.5|32||
+4250370591882|Pelmeni Schwein|Lackmann|266|14|25|12||
+4250396904482|Aronia Beeren in Zartbitterschokolade|Aronia Original|466|5.5|44|26||A
+4250402616682|Glühwein-Sterne|Schrader|338|6.2|77|0.1||
+4250426219982|Hotdog Würstchen|Küstengold|227|13|1|19||
+4250448332782|Dekor Marzipan Weiß|Decocino|429|5|74|12||
+4250505805082|Scharfe Tomatensauce|Von Heike|64|1.4|9.3|2.4|240|
+4250519601182|Tasty whey Erdbeergeschmack|Beyond limits|390|77|7|6|30|
+4250519603582|Protein Pulver (Chocolate Nut Dream Cream)|ESN - Designer Whey|373|73.3|6.7|4.3|30|
+4250519651682|FLAV’N TASTY Vanilla Caramel|esn|263|0.1|33.2|1.8|5|
+4250519662282|VEGAN Designer Protein|ESN|386|68.6|10.9|6.9|35|
+4250581610082|Bio Sonnenblumen Brot|Bioland|232|8.4|35.5|6.3||
+4250589702482|Brat- und Frittieröl|Gefro|822|0|0|91.3||
+4250780324582|Rapsöl, kaltgepresst|Naturwert|819|0|0|91||
+4250840804382|Protein and Oats Drink|Golds Gym Nutrition|83|10|10|0.2|500|
+4251032000582|Kichererbsen|Nrj|392|24.2|63|6.7|100|
+4251105511182|No way vegan protein|Rocka Nutrition|394|67|4.8|11|30|
+4251105520382|No Whey Vanilla Caramel Latte Flavor|Rocka|385|67|12|6.2|30|
+4251105522782|No Whey Pro Vanilla Cookie Flavor|Rocka Nutrition|421|80|11|5.4|30|
+4251187400282|weizenmehl typ 550|Bioland|340|9.6|68.6|1.5||
+4251228907282|Sesam Öl geröstet|Wajos|813|0|0|92|100|
+4251313830082|Vollmilchschokolade Mandel-Honig-Meersalz|my Choco|582|7.6|52|33||
+4251328500482|Bio-Laugenblüten|BackBord|267|9.5|51.4|2.6||
+4251349105482|Endori Veggie Pulled|Endori|180|26|2.4|6.6||
+4251354820882|Paprikamark scharf|Gülcan|107|2.9|19.6|0.6||
+4251362161182|Smooth Timeout|Shape Rrpublic|337|51.1|21|3|30|
+4251650812482|Whey protein cookies|Mammut|386|69|11|6.6|100|
+4251680200082|Peanut Revolution||620|25|15|50||
+4251680806482|Strawberry Caramel Toffee Porridge|My muesli|389|11.8|58.4|10|45|
+4251680809582|Mymuesli world muesli day|Mymuesli|355|10.9|55.1|8.5||
+4251700869282|Quarkbecher Erfbeeren|Conviva|127|7.3|9.9|6.1||
+4251725800482|Vegane sea style sticks|Veganz|245|13|26|9.3||
+4255582808582|Bio mango curry spread||394|5.5|7.8|37|30|
+4255582816082|Protein Powder|KoRo|340|70|5.3|3.3|30|
+4255582819182|Schoko Xylit|KoRo|626|9.5|33|41|30|
+4255719307582|Clear Protein|More|21|4.8|0.2||500|
+4255719310582|Protein Milk Shake Hazelnut Nougat Style|More|373|75|5|4.3|25|
+4255719323582|Iced Coffee Grappé Style|More Nutriution|374|69|11|5.1||
+4255719324282|Ballaststoff Limo Apfelstrudel|More Fizi|12|0|4.8|0|330|
+4255762947582|Lakritz zuckerfrei|Genuss Berlin|196||83.4|0.1|50|
+4255773600582|Whey Protein Isolat 90 Kirsche|Rühls Bestes|358|90|2.2|0.6|100|
+4255773603682|Rühls Bestes Instant Protein-Porridge Apfelstrudel|Rühls Bestes|415|31|48|10||
+4255900400382|100% Milk Protein Milky Choclate|IronMaxx|341|70|7.6|2.3||
+4256000570982|PB2||60|6|5|1.5|13|
+4260026432582|Jogurt mild 3,8% Fett|Kaufland Bio|75|4.9|4.4|3.8||
+4260030893782|Zarte Schmetterlinge|Argenta|604|7.2|47.1|42.8|8|
+4260039372882|Landschorle||30|0.5|7.8|0||
+4260042312882|Gemüseeintopf|Bio Company|36|1.3|4.2|1.1||
+4260044180182|Eistee Zitronen - Sticks|Instick|2|0|0|0||
+4260046743682|Stremellachs|Norfisk Delikatessen|215|23|0.8|13||
+4260055880682|Joghurt Erdbeere|Hemme Milch|87|2.8|11|3.2||
+4260065874282|Patlican salatasi|Selin|46|1.3|0.3||30|
+4260075591582|Breakfast oat strawberry crisp|Simply raw|374|8.6|52|14|40|
+4260089861282|Brat & Grill Gewürz|Gewürz GURU|240|8.4|27.1|7.1||
+4260096392182|Honey|Lidl|302|0.4|75|0.5|100|
+4260099060682|KARAMELLSENF||202|6.8|32.9|3.2||
+4260112628882|Bio Kokosraspeln||710|7.1|6|65.9||
+4260115850082|Sonnendorfer Bio-Eier||140|12.7|0.3|9.8||
+4260122393282|Saure Drachenzungen Shot|True Fruits|90|0.5|21|0.1|99|
+4260131817182|PAD KRA PAO|prepmymeal|120|12|14|1.5|100|
+4260133143982|Bio Wildkräuter mit Himbeeren|Beltane|166|5.8|22.9|3.5||
+4260133230682|Erdbeere Milch Reis|Fruchtbar|74|1.1|15|0.6||
+4260133233782|Fruchtbar Himbeere Apfel Vollkorn|Fruchtbar|64|0.8|13|0.4|100|
+4260133234482|Kleiner Schatz Erdbeere Birne Traube Banane Hafer|FruchtBar|77|1.1|16|0.5||
+4260133235182|FruchtBar Erdbeere Heidelbeere Apfel Vollkorn|Fruchtbar|63|0.9|12|0.5||
+4260158881982|Cappuccino Crisp|Mälzer & Fu|220|4.9|27|10|100|
+4260158882682|Tiramisu Eis|Florida Eis|263|4.6|32|12||
+4260159455182|Protein Bowl Creamy Cacao||338|34|21|9.1||
+4260159456882|acacia fiber|Lebe Pur|199|2.3|0.5|0.5||
+4260176790082|Maiswürmchen Beef||539|5.3|48.3|32.5||
+4260177783182|Reibekuchen Minis|Pahmeyer|176|3|22|7.9|100|
+4260183211082|Coco juice|Dr antonio martins|19|0.7|3.7|0||
+4260189684682|Süßkartoffel Suppe||69|1.6|11|1.6||
+4260189685382|Orientalische Kichererbsen Kokos Suppe|Tress Brüder|68|2.3|8.3|2.4|400|
+4260189688482|Bio grünes Thai Curry|Tress Brüder|120|1.8|14|6.6||
+4260195541382|Berglinsentopf|Wünsch Dir Mahl|107|6.5|8.3|4.7|400|
+4260213070382|Women Protein|Am Sport|367|78|4|2.3|30|
+4260213392682|Bio-Kokos-Würzöl Ingwer|Dr Goerg|898|0.5|0.5|99.6||
+4260220035282|Bio Hafer-Drink Pulver|Zinmermann|439|15|71.7|7||
+4260223591082|frische fettarme Bio Hofmilch|Biohof Fockenbrock|47|3.4|4.7|1.6||
+4260225051782|Norwegischer Räucherlachs|K-Classic|170|20|0|10||
+4260227125382|Kichererbsen Geröstet|Koro|119|8.9|16.8|1.6||
+4260229231982|Hazelnut Butter Bites||367|6.1|54|12||
+4260232632882|Bio Thai Curry mit Cashewnüssen und Basmatireis||132|2.3|14|7.3||
+4260237451082|vegane Bolognese|Lotao|62|4.5|7.2|1.4||
+4260258880182|Bio-Dattelkonfekt Himbeer & Zitrone||304|3.7|59.3|4.9||
+4260259452982|Fenchel gemahlen|mina Gewürze|22|1|2.6|0.2||
+4260266390482|Jasmin Reis|Reishunger|347|6.8|78|0.6|200|
+4260266395982|Kichererbsen|Reishunger|364|19|61|6||
+4260267162682|White Hot chocolate powder||384|17|72.8|3.2||
+4260282012382|Fantastic Protein Schoko|Bodybuilding Depot|182|41.8|2|0.8|50|A
+4260282175582|Della Mamma Caramel Crumble|Della Mamma|400|3.8|32|28|100|
+4260287183582|Vitamin water Well Hydrated|Vita Well|17|0|4.2|0|500|
+4260299129882|Haselnüsse||680|16.4|7|63||
+4260310550282|Spicy Ginger|Thomas Henry|59|0|14|0||
+4260310553382|Mate Mate|Thomas Henry|20|0|4.9|0|500|
+4260311985182|Müsli Kekse|Mogli|468|8.3|63|19|5|
+4260316130082|Sezuan Tofu|Treiber Tofu|287|20|0.7|23|100|
+4260335831182|Cashewkerne|KoRo|590|20|24|45||
+4260335838082|Vollkornreiswaffeln Mit Dunkler Schokolade|Koro|478|7.8|58|22||
+4260342990582|BRESAOLA BIO|marziale|159|29|0.5|4.6|80|
+4260347890382|Bombay Chicken|Ankerkraut|234|7.1|33|6.6||
+4260351439782|Vegan 3k Protein Cinnamon Cereal Flavour|Nutri Plus|368|76|8.7|2.5|30|
+4260355584082|Schwarzkümmelöl|Bio Planete|828|0|0|92||
+4260363482882|Energy bar|Foodspring|467|9.6|45|26||
+4260372066882|Focus Green Tea Mango||29|0.1|7.1|0.1||
+4260380782682|Bio Hit Haferdrink|Bio Hit|42|0.7|7|1.1|100|
+4260382920082|Curry Frikadelle|De Pälzer|169|8.7|14|8.6||
+4260388950182|Spicy noodles|Every|106|4|9|5.3|450|
+4260390240882|Weiße Maulbeeren getrocknet|Lidl|342|9.6|65|2.6||
+4260392222282|Spargelpulver||346|16.7|66.2|1.6||
+4260397821282|Lupinen-Tempeh Wildkräuter|tempehmanufaktur|123|16|2.6|3.4|100|
+4260398690382|Toni Cashew-Pastete Tomatig-Pikant||312|7.4|9.5|26.4||
+4260402480282|Sandwich Biscuits|Veganz|478|6.9|63|22||
+4260404850182|Bierschinken|Goldmarie|189|16.1|2|13||
+4260408912282|Afrikanisches Erdnusscury||60|0.4|6.2|2.6||
+4260414154782|Deine Margarita|Gustavo Gusto|206|9.6|25|7.1|255|
+4260416370982|Kürbissuppe mit Gemüse Ingwer|Bursch|56|1|7|3||
+4260418020182|Rote Beete Pulver|Greenic|307|11.6|53.2|0.4||
+4260421594182|Gefüllte Peperoni|Kalamatos|154|2.2|6.8|13||
+4260444960582|Frische Genuss|Simply V|118|6.6|2|8.8||
+4260444961282|Cremiger Gurke & Knoblauch Streichgenuss|Simply V|213|4.7|1.5|21||
+4260444962982|Würzig verfeinert mit Mandelöl|Simply V|258|0|21|19|18.5|
+4260446282682|Apfelstrudel Whey|Sinob|385|73.7|7|5.7||
+4260453762382|Fluffy Bar Cheesecake||338|32|11|4.2||
+4260456730982|Cola Cherry|Gönnergy|53|0.5|13|0|500|
+4260456731682|Miami Splash Mit Zucker|Gönnrgy|54|0.5|13|0|500|
+4260456870282|Basilikum|HIT|35|3.4|2.5|0.5||
+4260461012882|Miso Paste|Fairment|177|6.7|37|0.2|100|
+4260464511382|Lachs Tricolor Mix|Sushi Circle|189|6.2|26|6|200|
+4260473464082|Grapefruit Radler Alkoholfrei|wunderbräu|33|0|7.8|0||
+4260480783282|Mini Grillies|Grillido|217|18.8|1.7|14.3|100|
+4260485630482|Chocolat noir & nibs|Fairafric|594|8.8|28.3|46.6||
+4260499042882|Tasty Whey Erdbeere|Wehle Sports|388|74|5.2|6.8||
+4260499043582|Clear Whey Protein|Wehle|341|82.6|1.9|0.1|30|
+4260509931182|Maisbällchen|Wildcorn|429|8.1|58|16|100|
+4260527580782|Legume Risoni||337|23|49|3||
+4260535490882|Frucht und Freunde|Kiwi Pur|139|0.8|31|0.5||
+4260539392182|Verum Isolate Schokoladenmilch|Gannikus Original|337|79.9|2.4|0.8||
+4260544050282|Classic Exstase Energy|Exstase|48|0.5|10.9|0.5||
+4260556630182|This is food - Fresh Berry|yfood|100|6.8|7|4.6|500|A
+4260556636382|This Is Food Fudge Brownie|Yfood|100|7|7|4.4|500|
+4260556638782|This Is food Peanut Butter|Yfood|100|6.4|7.6|4.5|100|
+4260556678382|Bio Cranberry & Tamari-Mandel|share|487|13|37|30||
+4260562940282|Achieve Peanut Butter Jelly|Achieve|495|14|25|34|35|
+4260562943382|Freuit Spread Apricot|ahead|106|0.5|27|0|15|
+4260562946482|Clear Whey Protein Fresh Cherry|Ahead|340|83|1.3|0|30|
+4260563151182|Putencurryragout mit Reis|Feddeck|85|3.9|14.1|1.2||
+4260570062082|Daily Protein Mango-Maracuja|Vitamoment|391|77|1.9|7.3|10|
+4260581091682|Veganes Protein Chili Bio|Bleibwacker|110|6.6|18|0.7||
+4260582962882|Protein Loops Choc|Wholey|385|24|59|4.3||
+4260588240182|Weißweinessig mit Rosmarin|Klosterkellerei Jakobsberg|27|0.2|0.3|0.1||
+4260605060182|Schüttel-Limo Ingwer-Himbeere|Klosterkitchen|35|0|8.1|0||
+4260618526682|Bio-Apfel-Aprikosenpüree|Freche Freunde|52|0.8|11|0.4||
+4260620970282|Beef Jerky Original|Craftsman|248|49.2|1.3|8.8|10|
+4260629380082|Italien Bitter Non Alcoholic|Undone|62|0|15|0|100|A
+4260629753282|Omega-3 Pflanzenöl|Wöhrle|828|0|0|92||
+4260632450482|Sonnenblumenöl|Saarland|900|0|0|100||
+4260634270682|Aufbackbrötchen||273|10.1|40|7.2||
+4260634420582|Low Carb Tassenkuchen Schoko|Lizza|319|6.9|4|29|100|
+4260639152082|Cookie Bar|Ironmaxx|419|31|34|22|45|
+4260640022282|Kimchi Fermentierter Chinakohl mit Karotten|Heinrich Kuhlmann|36|2|5.1|0.5|180|
+4260640855682|Hydrolised collagen|Bodylad|348|95|||10|
+4260644042682|Chunky Flavour||319|1.2|36.6|0.5||
+4260644044082|Protein tortilla chips||423|30.6|39.6|13.9||
+4260644046482|Chunky Flavour - Vanilla Perfection|More Nutrition|222|0.8|17|0.4||
+4260644048882|Chunky Cooki, Coconut||535|4.5|61|30||
+4260644049582|Light Schokodrops White Chocolate Cinnamon|More Nutrition|496|4.5|58|36||
+4260645180482|Röstzwiebeln||610|6|40|46||
+4260648131382|Protein Müsli Himbeere|Ironmaxx|402|43|19|15||
+4260648133782|Proteino|IronMaxx|513|28|14|36.7|30|
+4260648138282|PROOKIE Cookies & Cream Flavour|IRONMAXX|379|30|37|15|45|
+4260650730382|Miso||189|10.3|18|6.2||
+4260651480682|Sweet Potato Linguine|Just Taste|352|0.5|84.5|0.4|100|
+4260654780482|Maïs grillés salés|Koro|429|6.6|64|15|100|
+4260654782882|Energy Ball Salted Peanut|KoRo|404|13|47|19|30|
+4260654785982|Protein Ball|Koro|356|20|47|12|100|
+4260661499582|Kräuterwunder 6||20|1|3.4|0.5||
+4260666650582|Stoffwechseltee||1|0.1|0.1|0.1||
+4260667060182|4 Bro Bubble gum||35|0|8.6|0.5||
+4260675451682|Protein Spread White||541|22|33|40||
+4260677582582|Bio Weizenkeim Pulver|Sunday Natural|358|13.6|77.1|2.2|100|
+4260677603782|Vegan Clear Protein Green Apple|Sunday Natural|369|78|10|0.5|20|
+4260688920182|Synergy Wassermelone||4|0|0|0||
+4260694940082|Cashewmus|Bio Company|616|17.4|23.5|49||
+4260696873982|Pure Protein Vanilla Sky|Brandl|386|74|6.4|6.6||
+4260697141882|SUNNY Hazelnut Creal|Braineffect|591|12|23|49|25|
+4260697374082|Organic coconut sugar||396|1.9|91.9|1.9||
+4260697376482|Pizza style salty bar|Naturally PAM|508|19.5|30|32.5|40|A
+4260700270882|Erdnusssauce||204|6.2|11|15|100|
+4260701926382|All in one|foodspring|344|39|39|2.9||
+4260703371982|‏ايورفيدا|ayurveda|194|0.4|40.4|2.5|10|
+4260705333582|Citrus Lemongras Ginger|Superpop|7|0|0|0|330|
+4260718291282|Bio Oliven Aufstrich|KoRo|253|1.7|3.4|25||
+4260719112982|Langkornreis Natur|Demeter|351|8|74|2.2||
+4260722650082|Braeckers Winter-Edition|Braeckers|439|9.3|59.7|15.7||
+4260735560682|Freiland Huhn Bio Knochenbrühe|Kinski|10|2|0.4|0.1||
+4260737540682|Apple Cinnamon Erdnussmus|Naughty Nuts|564|17.3|32.6|38.8||
+4260737542082|Bio Mandelmus Gebrannte Mandeln|Naughty Nuts|568|18|29|40.5||
+4260752812382|Evobar Triple Chocolate|Evo Sports Fuel|321|34|29|9.6|60|
+4260757760282|The Over Brownie Chocolate Whey Protein|Overshield|372|70|7.7|6.2|30|
+4260759280382|Schweineschnitzel|Gut.Kost.|209|20|11.9|9|100|
+4260762910382|SUMMSTOFF Sommerblüte aus Mitteldeutschland|SUMMSTOFF|316|0.5|79.2|0||
+4262351411782|Cremige Kokos-Passionsfrucht (mit fruchtigem Passionsfrucht-Swirl)|NOMOO|202|1.2|18.1|13.1|52|
+4262367681582|Banane, Erdbeere mit Hafer & Quinoa|Freche Freunde|74|1.3|15|0.6||
+4262367686082|Bio-Mehrfruchtpüree - Apfel, Blaubeere, Johannisbeere, Brombeere|Freche Freunde|54|0|11|0|100|
+4262397161382|Tasty Whey Vanille Eiscreme|Quantum Leap Fitness|383|73.3|5.3|6.7||
+4262397163782|Tasty Whey Protein Matrix|QLF|381|79|4.8|4.9|100|
+4262397165182|Tasty Grieß High Protein|QLF|353|58|23|2.5|60|
+4262398291682|Chipotle Chili|Löwenanteil|97|7.5|8.8|2.8|285|
+4262410530782|100% Dairy Whey|Gigas Nutrition|387|76.3|6|6.3|30|
+4262410831582|Deluxe Protein Bar (banana chocolate flavoring)|BodyLab|343|23|35|15|50|
+4262410833982|Zero Sirup Bomb - Rhubarb|Bodylab|1|0.5|0.5|0.5||
+4262414873182|Bio Crispies Caramelized Onion Style|share|523|7.4|52|31||
+4262424461782|Cookie Dream Milky Ice Cream|Indlead|531|6.2|60|30|16|
+4262426520982|Fermentiertes Erzeugnis mit Ackerbohnenprotein|Vly|60|4.4|3.5|3.1||
+4262435710282|Salziges butterkaramell|Breitwieser Eismanufaktur|150|3|20.6|6|150|
+4262437410982|Protein Shake Banane Style|Pro2Be|70|9.2|5.4|1.3|330|
+4262448050382|Vegane Kabanossi|Plañeo|298|29.1|12|14.3||
+4262466950282|Flavor Craft Strawberry Ice Cream|Vit4ever|215|0.8|9.7|1.3||
+4262466953382|Yummy Whey|Vit4ever|387|74|6.3|7|30|
+4262472184282|Macadamia Süß-Salzig|Tarabao|688|7.5|26.2|64.9||
+4262476841082|Hausgemachte Osmanische Paste|TuANA FEINKOST|202|8.4|6.1|16|100|
+4262479220082|Happy Chips - Paprika Flavour|Happy Chips|514|6.1|55|29||
+4262508922482|Raw Chocolate Vegan|Iron Brothers|383|79|2.8|5.6|30|
+4270001490582|Erdbeere +Weiße Schokolade|Nusswahn|510|4.9|61.4|26.9|30|
+4270002139282|Chili con Carne klassisch mit Bohnen und Mais|LaTable Urban Stories GmbH|116|6.8|6.6|6.4|410|
+4270002312982|Geschnetzeltes vom Kalb in Senf Pilz Rahm|LaTable Urban Stories|82|8.1|1.5|3.7|380|
+4300170301782|Canard Laqué et Riz Cantonnais|Sky kitchens|153|9.1|19.2|4|350|
+4300175128582|Speisequark mit Sahne|K-Classic|134|8.5|3.2|9.6||
+4301986654482|Kräuterbaguette vegan|Vehappy|323|6.7|39|15|175|
+4304218044082|Pizzabrötchen Mozzarella Kräuterbutter|Globus Fresh 'n' go|274|9.7|40|8.2||
+4304218422682|Heidelbeeren||58|0.9|10.6|0.3||
+4304218505682|Milder Apfelsaft||42|0.5|10|0.5||
+4304218507082|natürliches Mineralwasser Classic|Globus|0|0|0|0|1000|
+4304218718082|Semmelknödel|JT|361|12|69|3.3||
+4304218721082|Gewürze - Globus - Spaghetti Bolognese|Globus (GLOBUS)|309|7.8|60|2.8||
+4304795002482|Haltbare Vollmilch 3,5% Fett|BÄKO|64|3.3|4.8|3.5|250|
+4305615485782|Weiße Crunchy Mandel Creme|ener Bio|561|7|50|37||
+4305615613482|Babywasser|Rossmann|0|0.2|0|0||
+4305615615882|Basenpulver|Rossmann|357|0.5|82|0.5||
+4305615636382|Stevia Süßstofftabletten|Genuss Plus|72|0|0|0||
+4305615641782|Grüner Tee Gunpowder|King's Crown|1|0.1|0.2|0||
+4305615652382|Kessel chips|enerBIO|489|5|47|30||
+4305615663982|Guten Morgen Müsli|ener bio|388|9.7|61|9.7||
+4305615692982|Molke Riegel|Genuss Plus|402|6|20|12||
+4305615709482|Gemüseriegel Tomate & Oregano|Rossmann|352|11|43|13||
+4305615722382|Kesselchips|Enerbio|489|5|47|30||
+4305615830582|Basmati Reis|enerBIO|349|8.4|76|0.9|100|
+4305720011982|Artischocken Herzen|Tegut|56|1.9|0.6|3.9||
+4305720013382|Bandnudeln|Tegut|373|15|69|3.5||
+4305720072082|Bio-Rindersalami|Tegut|296|24|1|22||
+4305720074482|Handverlesene Aprikosen aus Griechenland|Tegut|72|0.4|17|0.5||
+4305720077582|BIO Bergkäse Stück|tegut|377|29|0|29||
+4305720079982|Pikante Bratwürstchen|Tegut...|208|28|8.3|6.8||
+4305720089882|Penne Lachs|Tegut|163|6.4|22|5.1||
+4306188013082|Kräuter Schmelzkäse|Jeden Tag|312|12|7.4|26||
+4306188052982|Kidneybohnen|Jeden Tag|105|7.2|14|0.8||
+4306188055082|Apfelkompott|Jeden Tag|84|0.5|18|0.6||
+4306188250982|Fruchtjoghurt mild Erdbeere|Jeden Tag|90|3.2|13|2.8||
+4306188341482|Mozzarella Sticks|Jeden Tag|308|14|28|15||
+4306188366782|Buttermilch Reine 1 %|Jeden Tag|34|3.3|4.1|0.5||
+4306188368182|Champignons DOSE|Jeden Tag|18|2.1|0.5|0.5||
+4306188371182|Schmelzkäse-Scheiben|Tip|245|18|5|17||
+4306188392682|Magermilch Joghurt|Ja!|45|5.5|5.4|0.1|100|
+4306188407782|Mais|Jeden Tag|77|2.6|12|1.7||
+4306188418382|Bratwurst|Jeden Tag|285|14|1|25||
+4306188430582|Cheeseburger|Jeden Tag|304|13|23|17||
+4306528143882|Schweinenacken/-kamm|Purland|197|16.5|0.7|14.1||
+4311501004982|Lachs Rückenfiletstück|Edeka|192|21|0|12||
+4311501021682|Mandeln in Vollmilchschokolade|Gut & Günstig|555|12|42.9|36|50|
+4311501036082|Schoko-Chunks Vollmilch|Edeka|512|7.6|58.8|26.6|100|
+4311501056882|Spaghetti|Edeka|368|12|75|1.5||
+4311501058282|Himbeere Konfitüre Extra|Edeka|235|0.7|55.2|0.2|100|
+4311501063682|Walnuss Eis|Gut Und Günstig|248|3.1|26.4|14.3|50|
+4311501072882|High Protein Schoko-Geschmack Drink|GUT&GÜNSTIG|67|10.6|5.3|0.3|330|
+4311501097182|Baguette Salami|GUT&GÜNSTIG|378|26|1|30|5|
+4311501101582|Sandwich Toast|Gut&Günstig|254|10|47|2.1|37.5|
+4311501107782|Lachsfilets mit Knoblauch-Kräuter Marinade|Edeka Genussmomente|222|16.4|3|16|125|
+4311501116982|Frischkäse (Kräuter)|Gut und Günstig|287|7.4|3.3|27|50|
+4311501124482|Aceton Balsamico die Modena|Edeka Bio|134|0.5|28.4|0||
+4311501125182|Ice Tea mit Pfirsich Geschmack|Edeka|25|0|6.2|0|330|
+4311501127582|Steirischer Prosciutto|Edeka|345|30|0.1|25|8|
+4311501128282|Iberische Mandeln|EDEKA Herzstücke|640|25.4|5|55.4||
+4311501141182|Maize Waffels|Edeka|377|5.8|84.1|1.4|6.9|
+4311501154182|Black Tiger Shrimp|Edeka|75|16|0|0.9||
+4311501179482|Kichererbsen|EDEKA Bio|100|7.8|14.8|2.5||
+4311501186282|Müsliriegel Schokolade|GUT&GÜNSTIG|348|6|72.4|9.2|25|
+4311501302682|Erdbeeren|Edeka|77|0.5|17|0.5||
+4311501305782|Frucht Liebe|Edeka|56|0.2|13.1|0|250|
+4311501345382|Edeka Schwarzwurzeln 4311501345382|Edeka|31|1.3|4.7|0.1|320|
+4311501362082|Knusper Müsli|Edeka|434|8.9|65.9|13.4||
+4311501389782|Edeka Pfifferlinge unsortiert|Edeka|34|1.6|2.8|0.7||
+4311501394182|Käse Aufschnitt|Edeka|368|24.6|0|30|22|
+4311501424582|Eiskaffee|gut&günstig|65|3.4|9.4|1.5|100|
+4311501434482|Kichererbsen|Edeka|126|7.3|15.2|2.6|100|
+4311501437582|Kapern|GUT&GÜNSTIG|31|2.4|1.2|0.3||
+4311501447482|Party Nuts Paprika-Style|Edeka|558|15|43.9|34.8||
+4311501489482|Gut & Günstig Schoko Kränze|GUT&GÜNSTIG|508|6.1|60.5|26.2||
+4311501619582|EDEKA GUT&GÜNSTIG 4x XXL Hamburger Buns mit Sesam 300g 1,71€ 5,70€ per|GUT&GÜNSTIG|293|10.2|47.3|6.2|75|
+4311501621882|Kokosöl|Edeka|896|0.2|0.3|99.4|100|
+4311501629482|Kartoffeltaschen mit Frischkäse|Edeka|206|2.5|19.2|12.5||
+4311501639382|Nuss-Kern Mix|EDEKA|613|24.1|11.6|50.4|100|
+4311501645482|Pilz Melange|Edeka|21|1.8|1|0.7||
+4311501661482|Milder Butterkäse|Edeka|315|23.5|0|24||
+4311501667682|Hähnchen Lyoner|Edeka|231|14|1|19|6.3|
+4311501683682|Erdnüsse geröstet gesalzen|Edeka|611|26|9.9|50||
+4311501692882|Pesto Rosso|Edeka|445|4.4|13|41||
+4311501706282|Sahnig Schmelzkäsezubereitung|Gut & Günstig|266|11.6|5.3|22||
+4311501708682|Mandeln Salz Honig|Edeka|532|19|33|36||
+4311501711682|High protein yoghurt|Gut&günstig|64|10|5|0.4|100|
+4311501715482|Feta G.U.|Edeka Bio|276|16.5|0.7|23||
+4311501721582|Prosciutto cotto|Edeka|129|20|1|5|25|
+4311501722282|High Protein Joghurterzeugnis Kirsche Aronia|Edeka|65|10|5.4|0.4|200|
+4311501770382|Sonnenblumenöl|Edeka|828|0|0|92||
+4311501792582|Italienische Fenchelsalami||339|23|1|27||
+4311501795682|Amarena-Kirsch Eis|Edeka|163|1.3|30|4.2||
+4311502072782|High Protein Schoko-Geschmack Drink|Gut & Günstig|67|10.6|5.3|0.3||
+4311532127582|Edeka Bio Erdnüsse|Edeka Bio|637|26.9|9.3|53||
+4311596014682|Protein Bar Kokosnussgeschmack|Max Balance|392|32|41|11|45|
+4311596435982|Mineralwasser, still|GUT&GÜNSTIG|0|0|0|0|1000|
+4311596468782|Schokolade Trauben Nuss|Gut & Günstig|510|6.2|55|28.8|16.7|
+4311596477982|Traubensaft|GUT&GÜNSTIG|67|0|16|0||
+4311596600182|Pausen-Drik|Tabaluga|43|0.3|9.7|0.1|300|
+4311596617982|Instant-Nudeln asiatischer Art mit Entengeschmack|Ming Chu|407|12|47.1|18||
+4311596650682|Vegane Fischstäbchen|Edeka|225|12|16|12||
+4311596654482|Kräuterbaguette||318|6.7|39|15||
+4311596656882|Grießdessert Natur|Vegappy|108|1.1|16|4.3||
+4313712045082|Schinkenzwiebelmettwurst|Rasting|104|20|0.5|2.4||
+4316268391382|Mayonnaise|Delique|710|0.9|2.6|77.2||
+4316268402682|Edelbitter schokolade orange|Choco Edition|572|7|34|43||
+4316268409582|Mini Guglhupf|Biscoteria|416|4.8|57|20||
+4316268414982|BioBio Frische Vollmilch|BioBio|67|3.3|4.8|3.8||
+4316268445382|Pommes Frites|Botato|130|2.2|20|4.1|100|
+4316268456982|Bratheringsfilet|Dreimaster|196|15|4.6|13||
+4316268457682|Sonnenmais ohne Zuckerzusatz|Beste Ernte|82|2.5|11|2.5||
+4316268474382|H-Vollmilch|Gutes Land|66|3.4|4.9|3.6||
+4316268476782|Cashew Kerne|Clarkys|604|19.5|23|47.4||
+4316268478182|Suppen Gewürz|Carat|285|8.2|45.1|1.9||
+4316268490382|Fettarmer Joghurt 4-Korn - Erdbeer-Rhabarber|Gutes Land|83|4.5|12.9|1.4||
+4316268499682|Nougat Bits|Korn Mühle|482|7.2|63|21.5|37.5|
+4316268503082|Hühner frikassee|Mein Menü|92|10.3|4.9|3.3|100|
+4316268517782|Junge Erbsen|Beste Ernte|81|5.5|3.4|9.5||
+4316268518482|Tomatenmark|Mondo Italiano|124|5.7|20.5|0.2||
+4316268534482|Haferkekse mit Vollmilchschokoladen|BioBio|504|7.1|58.8|25.7||
+4316268535182|Leichter Genuss Mozzarella|Leichter Genuss|157|19|1|8.5||
+4316268590082|Mehrkorn TOASTBRÖTCHEN|Korn Mühle|235|9.9|41.4|2.3||
+4316268591782|Rahmkäse|Gutes Land|381|21|0.1|33|100|
+4316268598682|Frische Vollmilch|Gutes Land|68|3.4|4.8|3.9|100|
+4316268604482|Kefir drink|BioBio|74|2.8|12.3|1.2|500|
+4316268607582|Grüner Veltliner|Netto MD|80|||||
+4316268609982|Fruchtjoghurt|BioBio|98|3.7|13.6|2.9||
+4316268619882|Räucherscheiben||313|21|1|25||
+4316268625982|Erdnuss Mais-Mix|Clarkys|534|17.1|36.5|33.9||
+4316268627382|Knusper Filets mit Senf Honig Füllung|Sea Gold|181|11|17|7.5||
+4316268628082|Frische Vollmilch|Gutes land|64|3.4|4.8|3.5||
+4316268633482|Pina Colada Joghurt Drink 1,1% Fett|Leichter Genuss|72|3.4|11.6|1.1||
+4316268635882|Mandeln blanchiert geröstet|Clarkys|619|24|5.7|53|200|
+4316268643382|Clarkys Knabbersnack|Clarkys|513|3.1|61|28||
+4316268654982|Schokoriegel,getrocknete und gezuckerte Ananas||414|2|78.2|8.9||
+4316268657082|Äpfel|HEIMAT|49|0.3|10.7|0.1||
+4316268660082|Regensburger Knacker|H. Gugel|246|14.6|1.2|20.3|75|
+4316268661782|Erdbeeren|Beste Ernte|64|0.4|15.6|||
+4316268662482|Hähnchen Geschnetzeltes|Gour Meat|114|23|1|2|255|
+4316268665582|Frühlingsmix||55|0.3|12.5|0.1||
+4316268673082|Maiskölbchen|Beste Ernte|47|0|11.3|0||
+4316268681582|Karottenscheiben|Beste Ernte|33|0|6.7|0||
+4316268685382|Direktsaft Orange|FruchtStern|45|0.8|9.4|0.2||
+4316268687782|Milch Drink Typ Schoko|Gutes Land|73|3.6|9.7|2.1|500|
+4316268689182|Spritzgebäck Zartbitter|Santa Claus in Town|520|6.3|60.4|27.4||
+4316268693882|Salami|Netto|304|19|0.5|25|18|
+4316268695282|Bio-Osterhase|BioBio|573|8.3|44.9|39.6||
+4316268696982|Waldfrucht|Symphonie|234|0.5|55.2|0.3||
+4316268710282|Kräuter Baguette|Genusswelt|305|6.7|39|13||
+4316268711982|Paella Pfanne Spanische Art|Genuss Welt|86|4.8|13.7|1.1|750|
+4316268712682|Wildlachsfilet Spinat|Lieblings|103|18|0.6|3|100|
+4316268715782|Nürnberger Rostbratwürstchen|BioBio|350|14.2|1|32|250|
+4316268725682|Kanadischer Ahornsirup (Canada Grade A)|BioBio|366|0|91|0.2|250|
+4316268730082|Sahne Joghurt Pur nach griechischer Art|GUTES Land|126|4|4.9|10|100|
+4316268732482|Schloss|Hell 0%|22|0.5|4.6|0|500|
+4316268737982|MOZZARELLA|MONDO Italiano|201|17.6|1|16.8||
+4316268746182|Mayonaisse|RICH|713|0.8|2.4|77.7||
+4316734084282|Sambal Oelek|Diamond|38|1.4|3.3|1.1||
+4316734763682|Rice noodles|Farmer Brand|347|7.1|77|0.9||
+4333456117982|Hühnerfrikassee||93|11|5|3||
+4334011011882|Kuvertüre weiße Schokolade|real Quality|570|6.5|55|36||
+4334011141282|real Tomaten Stücke Chili|Real quality|25|1.1|4.4|0.1||
+4334011189482|Leberwurst|Real Bio|348|14|1|32||
+4335619019782|Rote-Bete Meerrettich|Vemondo|200|3.2|10|16||
+4335619027282|Affettato vegetale raffinato|Vemondo|220|24.3|8.4|9.5|10|
+4335619029682|Medaglioni alla zucca lidl|Vemondo|259|6.9|41.6|6.2|100|
+4335619057982|Erdbeer Fruchtchips|Bio|39|0.6|6|0.2||
+4335619061682|Norwegisches Lachsfilet|Lidl|224|20.3|0|15.9|300|
+4335619062382|Zelená čočka|Golden Sun|314|24.3|40.4|1.1||
+4335619063082|Prosciutto Cotto|Italiamo|115|20|2|3|35|
+4335619097582|Tahin Mit Pistazien|Lidl|605|20.5|18.9|49.7||A
+4335619111882|Wiesenländer Würzig|Milbona|344|23|0.1|28|100|
+4335619130982|Macadamia in Vollmilchschokolade|Deluxe|607|7.8|38|46||
+4335619135482|Delikatess Leichte Schinken Würfel roh|Dulano|128|24|1|3|75|
+4335619148482|Protein Bar choclate caramel|Sportyfeel|369|32|31|16|50|A
+4335619154582|Tourteau||165|22|3.7|7|150|
+4335619173682|Vegane Bolognese|Vemondo|57|3.4|8.1|0.5||
+4335619184282|Sushi Paprika|Select & Go|120|2.6|23.9|1.3||
+4335619198982|Belgische Pralinen Klassich|Deluxe|584|5.8|51|39||
+4335619209282|Salsa Brava|Lidl|192|1.2|11|15|100|
+4335619230682|Geflügel Bernerwürstchen|Grillmeister|212|15|2|16|100|
+4335619242982|Brezel Grissini Sesam|Alpenfest style|464|12|66.4|15.8|100|
+4335619354982|Tuiles goût emmental|Lidl|502|4.3|62.9|25.2||
+4335619483682|High Protein Hafer Goreng|Chef Select|125|10|14|2.4|100|
+4335718188082|Natives Olivenöl Extra|TIP|900|0|0|100||
+4335896191782|Jogurt mild|K-Bio|69|4.7|4|3.7|200|
+4335896278582|Cafe allegro Typ Latte Macchiato Karamellgeschmack|K-Classic|80|2.8|8.1|3.9|260|
+4337182096382|Metro Chef Tomaten getrocknet|Metro Chef|202|10.9|29.9|1.1|100|
+4337182131182|Prosciutto Cotto|Metro|138|20|1|6||
+4337182276982|Apfelmus|Metro|62|0|13|0||
+4337182368182|Ananasstücke|Aro|64|0|15.5|0|68|
+4337185276682|Pfirsiche halbe Frucht|Classic|70|0.5|15|0.5||
+4337185292682|Haferflocken, Vollkorn, Kleinblatt|Bio+|351|11|56|7.1||
+4337185311482|Studentenfutter mit Erdnüssen|K Classic|521|17|31|35|30|
+4337185373282|Heringsfilet - Pfeffer-Creme|K-Favourites|269|13|6.7|21||
+4337185418082|Garnelen - Crevettes|Exquisit|99|28||0.7||
+4337185454882|Gemüsepfanne Mediterrane Art|K-Bio Organic|56|2.3|3.8|3||
+4337185455582|Speisequark Magerstufe|K-Classic|68|12|4|0.3|250|
+4337185460982|gehackte Tomaten|K-Classic|23|1.2|3|0.5||
+4337185477782|Herzhafte Salz-Stängli|K-Classic|509|10|57|26||
+4337185482182|Scheiblettenkäse &quot;Allgäuer Art&quot;|Kaufland classic|226|16|5.9|15||
+4337185495182|Bacon Streifen delikates|K-Classic|268|16|1|22||
+4337185499982|Pineaple juice|K-Favourites|51|0.5|12|0.5||
+4337185506482|Haferflocken kernig / Flocons d'avoine en pépins|K-Classic|370|13|62|5.9|40|
+4337185518782|Joghurt mild straciatella|Classic|133|3.5|17|5.7|200|
+4337185523182|Tortelloni|K-Classic|114|4.5|12|4.9||
+4337185532382|Baguette Salami|K-Classic|359|25.5|1|28||
+4337185548482|Chicken Wings|Kaufland|229|16|7.5|15|100|
+4337185565182|Apfelmark|K-Bio Organic|69|0.3|15.8|0.4||
+4337185574382|Schnittlauchkäse|Kaufland|277|7.4|2.8|26|125|
+4337185613982|Mini Schnecken|K-Classic|460|7.1|44|28||
+4337185616082|Hänchen schnitzel|K-Classic|175|18|14|1.2|100|
+4337185634482|Frisches Hähnchen Geschnetzeltes|K-Purland|104|22|0|1.8|100|
+4337185664182|Edelzartbitter-Schokolade Ganze Nuss|Kaufland|575|9.2|39|41||
+4337185670282|Griechische Kalamata Oliven Getrocknet|Kaufland|468|2.6|22|40||
+4337185678882|Makrelenfilets|K-Classic|252|18|0|20||
+4337185684982|Edamer Käse in Scheiben|K-Classic|316|25|0|24||
+4337185785382|Brandy Beans|K Favorites|452|2.7|59|18||
+4337185787782|Petersilie|K  Bio|43|3.7|3.5|0.6||
+4337185810282|erntefrische ERBSEN tiefgefroren|K-Classic|59|5.2|9|0.3||
+4337185864582|Kessel Chips|Kaufland|483|6.7|57|24||
+4337185868382|Chocolat|Kaufland|568|10|21|46||
+4337185916182|Salame Milano|K-Favourites|342|26|0|26|7.7|
+4337256047982|Mettwurst —gekocht—|Wilhelm Brandenburg|279|15|0.5|24||
+4337256055482|Apfel Pfirsich Mango|REWE Bio|57|0.5|12|0.5||
+4337256062282|Fettarme Milch 1,5 % Fett|ja!|47|3.4|4.9|1.5||
+4337256068482|Spaghetti|ja!|359|12|72|1.9||
+4337256095082|Kondensmilch, Kaffeesahne|ja!|118|3.1|4|10|10|
+4337256117982|Hühnerfrikassee|REWE Beste Wahl|93|10.8|4.5|3.4|225|
+4337256159982|Peanut Butter chunks|Rewe|309|6.5|24.3|20.4||
+4337256165082|Reibekuchen|REWE Regional|184|3.2|21.6|8.9||
+4337256172882|Sommer Edition Kopfsalat|Rewe Beste Wahl|24|1.3|2.9|0.4|150|
+4337256187282|Hähnchen Mini Schnitzel|ja!|222|15|17|10|100|
+4337256200882|Delikatess Mayonnaise|ja!|714|0.9|2.6|77.7||
+4337256211482|Wiener Würstchen|Rewe Bio|287|14|1|25||
+4337256252782|schwarze Bohnen|Rewe Beste Wahl|97|5.5|13.9|1||
+4337256253482|Gâche tranchée aux pépites de chocolat||382|7.8|51.6|15.5||
+4337256255882|Knoblauch-Salami|Wilhelm Brandenburg|325|21.7|1|26||
+4337256287982|Schinkengriller|REWE regional|303|14|1|27||
+4337256301282|Vanille Joghurt Mild|Rewe|105|3.2|13.4|4.3||
+4337256324182|Sandwich Moskauer Art Eis|ReweJa!|223|3.6|29|10.1||
+4337256381482|Vegane Pizza Pomodoro e Rucola|Italpizza|192|5.6|27.5|6.3|400|
+4337256383882|Bio Gouda|Rewe|357|24|0|29|150|
+4337256390682|Toni Water vegan|Penny|35|0|8.2|0||
+4337256402682|Kichererbsw|ja!|120|7.2|15|2.3|265|
+4337256411882|Gemüsepfanne|REWE Bio|42|1.4|3.5|2.1|100|
+4337256426282|Erdbeer Sahneschnitten|Ja!|239|3|29.7|11.8||
+4337256453882|Eisbergsalat mit Kräutern|REWE Beste Wahl|18|1.1|1.7|0.5||
+4337256461382|Margarín||351|0.5|0.5|39|500|
+4337256469982|Würstchen|ja!|214|12|1|18|100|
+4337256493482|Lachsforelle|ja!|143|20|0|7||
+4337256522182|Kokosmilch cremig|REWE Beste Wahl|183|1.9|2.9|18||
+4337256525282|Brown Sugar|Rewe  Bio|400|0|100|0||
+4337256531382|Williams Christ Birnen|Rewe|74|0.2|17.2|0.1||
+4337256534482|Alaska-Seelachs Filettafeln|REWE Beste Wahl|72|17|0|0.3|100|
+4337256535182|Tomatencremesuppe|Buss Fertiggerichte|50|1|5.7|2.3|400|
+4337256543682|Bohnen|ja!|35|1.7|4.7|0.1|150|
+4337256550482|Mehl|Ja|341|10|71|1||
+4337256555982|Grießpudding Traditionell|Rewe|148|3.7|15.3|8||
+4337256588782|Linguine|ReweBio|356|13|71|1.5||
+4337256591782|Kräuterbaguette|REWE Beste Wahl|319|6.7|39|14.6||
+4337256646482|Cashewkerne Salz & Pfeffer geröstet|REWE Bio|627|19.2|16.6|52.4||
+4337256654982|ja! Milchdrink Schoko|ja!|70|3.5|9.2|2.1|100|
+4337256655682|Peitschen mit Knoblauch|Wilhelm Brandenburg|482|31|2.5|38.7|20|
+4337256659482|Gurkentopf Süss-Sauer|ja!|27|0.7|4.5|0.5||
+4337256668682|Wurst - Salami|Wilhelm Brandenburg|311|19|1|26|100|
+4337256683982|Vegane Hasen|Rewe|564|2.9|55|36|6.2|
+4337256690782|Gemüsepfanne Französische Art|REWE Beste Wahl|44|1.1|5|1.6|500|
+4337256691482|Vegane Hasen massiv|Rewe|564|2.9|55|36|12.5|
+4337256708982|Pflaumenmus, fein gewürzt|ja!|145|0.7|33.1|0.4||
+4337256750882|Sauerkirschen ganze Früchte|REWE Beste Wahl|18|0.9|9.9|0.5||
+4337256820882|KNUSPER MÜSLI HONEY NUTS|REWE Beste Wahl|476|11|60|20||
+4337256835282|Feine Gürkchen|Rewe beste Wahl|53|1|11|0.1|10|
+4337256837682|Asiasalat|Rewe|153|2.3|13|10|310|
+4337256845182|Apfel Strudel|ja!|233|3|33|9.4|100|
+4337256855082|Brechbohnen|Rewe Bio|23|2.8|2.6|0.5|100|
+4337256912082|Puten-Innenfilet|Wilhelm Brandenburg|110|24|0.1|1.6||
+4337256946582|Stremellachs Natur|REWE Beste Wahl|231|21|0|16|125|
+4337256952682|Rote Linsen Fussili|REWE Bio|335|26|50|1.7||
+4337256959582|Zaziki|Rewe|108|6.2|4.7|6.9|200|
+4337256994682|Schinken|Wilhelm Brandenburg|138|19|1.5|6||
+4370646000082|Smoky chicken & chickpea snack soup|Coles perform|60|5.8|4.6|1.2|220|
+4388819715282|Riz complet|U|352|4.7|43|1.7|60|
+4388840028382|Schlagsahne|ja!|293|2.5|3.2|30|15|
+4388840085682|Zitronen|Rewe Bio|28|0.2|1.6|0.2||
+4388840216482|Schlagsahne|ja!|293|2.5|3.2|30||
+4388840222582|Ja! Gouda Holland jung|ja!|371|23.4|0|30.5|30|
+4388844009882|Bio Röstkaffee|Rewe Bio|290|10.5|29.4|11.3||
+4388844023482|Rewe Beste Wahl Osterhasen massiv|REWE Beste Wahl|563|6.7|53|36||
+4388844032682|Frankendammer geräuchert|Coburger|358|26|0.4|28|100|
+4388844054882|Gurkensticks|REWE|53|0.4|10.5|0.5||
+4388844066182|Jogurt Mild 0,1% Fett|ja!|50|5.2|6.6|0.1|150|
+4388844091382|Mini-Frühlingsrollen mit feinem Gemüse|Rewe|230|2.5|27.3|12||
+4388844146082|Pfefferbeißer Delikatess|REWE|417|23|2|35||
+4388844232082|Unser Mildes Weizenmischbrot|REWE Beste Wahl|224|7.4|43.3|1|56|
+4388844274082|Feigen im Speckmantel|REWE Feine Welt|383|12.3|30.9|22.2||
+4388844299382|Water ice in 5 different flavors|Rewe|44|0|11|0||
+4388844308282|ja Vollmilch|REWE|65|3.3|4.8|3.6|250|
+4388860117882|Guacamole - würzig - mit Knoblauch|REWE to go|168|1.7|2.9|15.9|100|
+4388860202182|Bio Eier|REWE Bio|140|12.7|0.3|9.8||
+4388860210682|rewe beste wahl ananas saft|REWE Beste Wahl|52|0.5|12|0.1|50|
+4388860215182|Rewe Beste Wahl Erdnuss Mix Fajita Style|Rewe Beste Wahl|553|20.1|26.6|39.3||
+4388860275582|Leerdammer Caractère|Leerdammer|368|24.5|0.1|30||
+4388860376982|Kräuter der Provence|Rewe beste Wahl|186|8.2|15.2|4.5||
+4388860439182|Ice Tea Pfirsich Vanille|Rewe|17|0.5|4|0.5||
+4388860467482|Gelee Bananen|REWE Beste Wahl|359|1.3|70|8.2||
+4388860468182|Tortellini Tricolore|REWE Beste Wahl|393|14|59|10||
+4388860479782|Nuss-nougat creme|Rewe bio|582|4.5|49|40||
+4388860553482|Kartoffelsalat|REWE Bio|177|1.7|15.1|11.8||
+4388860556582|Mandel mit chai-gewürzen||74|0.9|11|2.2|250|
+4388860632682|Zartbitter Kuvertüre|Rewe|529|6.8|42|35|100|
+4388860650082|Maximal G Antriebsstoff||40|0|9.3|0||
+4400050320282|Reines Walnussöl|Kunella Feinkost|828|0|0|92|100|
+44506582|Fürst Pückler mit Schlagsahne|Ja!|207|3|27.7|10.6||
+4582730021082|Baked Cream Cheese Balls|Fujiseika|337|6.6|61.1|7.1|35|
+4600680016382|kitkat|Nestlé|521|5.7|60.3|27.6||
+4607015938982|Пломбир Ванильный|Маруся|148|3.4|6.5|12|55|A
+4607035653582|Голландские вафли с начинкой из вареной сгущенки|Яшкино|420|6|63|16|41|
+4607070736882|СЫР ТВЕРДЫЙ BELSTER PARMESAN|BELSTER|372|30|0|28|22.5|
+4607120316682|Варенье по-домашнему из малины|SPAR|187||50|||
+4640001735882|Сыр плавленый высоко белковый Profit|Viola|185|21.3|4.5|9.1|140|
+4750020050382|Spaghetti|Presto|363|12|74.8|1.3|100|
+4750558000682|Kūkas Kartupelīši|Pellia A Gusto|422|9.1|55.8|17.3|100|
+4770179990582|Krekeriai mini, klasika|Gaidelis|473|8.3|64|19||
+4820272181582|brinza|Ferma|176|13.5|4.5|11.5||
+48746282|Minutensteak|Purland|124|21|1|4||
+4900000002782|Vita Nova Brot Roggenbrot Mit Apfel Und Saaten|Allwörden|250|12|36|6.4|40|
+4902179015082|Sangaria Anatano Ocha||0|0|0|0||
+5000112548082|Fanta Orange|Fanta|32|0.5|7.7|0.5|250|
+5000112682182|Coke lemon zero|Coca Cola|1|0|0|0|250|
+5000159607582|M&M's Crispy|M&M's|485|4.3|68|21|100|
+5000169149782|Chocolate Chip All Butter Shortbread flavoured with Madagascan vanilla|Waitrose|515|6|63.1|25.9|12.5|
+5000237203682|Truffle & Sea Salt Flavour|Tyrell‘s|509|6.8|54.3|27.9|100|A
+5000312003282|Cadbury Curly Wurly 48X26G|Cadbury|453|3.1|70|18||
+5000328035482|That's Nuts - Chilli Heatwave Flavour Coated Peanuts|Doritos|532|15|41|34|30|
+5000354160882|Hartleys Tab Jelly Raspberry|Hartley's|67|1.2|15|0.5|135|
+5004506101082|Chipsfrisch Chakalaka|Funny-frisch|534|5.8|50|33|30|
+5010034015982|Jasmin-Reis|Ben's Original|184|4.2|38|1.8|220|A
+5010358282282|Mixed Fruit & Nuts|Spar|388|6|66.4|10|25|
+5011013935482|Bailey's Espresso Cream|Baileys|313|3|22|14||
+5019503036282|Vegetarisches zitronen-pfeffer schnitzel|Quorn|263|12|28.2|10.1|100|
+5021047001282|Chili Crunch in Oil|Thai Kitchen|703|4.1|8.3|71||
+5030343002282|Preserved Lemons|Beldi|29|1|3.2|0.3||
+5053990167982|Texas BBQ Sauce|Pringles|523|6.3|56.7|30|30|
+5055534351482|BCAA Raspberry Lemonade|MYPROTEIN|0|0|0|0||
+5056307393982|Impact Whey Protein Unflavored|MyProtein|412|82|4|7.5|30|
+5056329504182|EvoPro + Digezyme - Biscuit|HSN|369|87|2.7|1.2|30|
+5056329511982|Evoclear Hydro Pineapple|HSN|347|82|3.9|0.5|100|
+5056329512682|Evowhey Bonbon Choco-Hazelnut|HSN|364|74|8|3.5|30|
+5056329532482|Peanut Butter|HSN|607|28.2|13.2|47.2|15|
+5056784906682|Top Speed Zero Sugar|Monster Energy|3|0|0.8|0|500|
+5057172103782|Marinated Sun-Dried Tomatoes|Asda|280|5.2|12|22||
+5059697746482|GOCHUJANG PASTE|TESCO|91|3.1|14.7|1.6||
+5060044762482|Bio-Jamón Serrano Reserva|Aldi-Frischetheke|232|30|1|12||
+5060318662982|Honey loops cereal|Hasbro|387|7.8|77|3.9|25|
+5060318669882|barbe||15|0.2|3.5|0||
+5060336500082|Malt vinegar|Sarson's|10|0.5|0.5|0.5||
+5060347470282|Hot Aivar|Pelagonia|161|3.7|19.9|7||
+5060428431782|Kohlroulade|Dosen Bistro / Convar|94|4.7|8.6|4.5||
+5060428434882|Karotteneintopf|ef.convar|416|7.9|47|19||
+5060428436282|Gekochtes Rindfleisch (gefriergetrocknet)|EF Basic|530|65||30||
+5060428437982|Huhn Sahne Nudeln|Convar Feldküche|393|12|63|9||
+5060453899182|Sweet & Sour Chicken & Chips|Farmfoods Air Fryer|124|4.9|18.3|3.3||
+5060519145482|Pukka Kräutertee|Pukka|1|0.1|0.2|0||
+5060560280682|ManiLife||626|26|14|51||
+5060639126682|Pacific Punch|Monster|46|0|12|0|500|
+5063089444382|Sourdough Loaf|ASDA|182|6.2|35.4|1.2|65|
+5068418049382|Bratkartoffeln mit Speck und Zwiebeln|Landfreude|92|2.4|14|2.4||
+5099323005682|Cranberry juice|Spar|20|0|4.9|0||
+5099872017082|Baileys Chocolate|Baileys|532|4.8|50|33||
+5200120444882|Grüne Olivenpaste||183|1.4|0.5|18.8||
+5200140060482|Energy Complex|Senio Vita|0||||4|
+5201051152082|Tomatenmark - Doppelt konzentriert|Zanae|105|5|18|0.5||
+5202234145082|authentic greek yogurt 10% fat|KRI KRI|130|6.2|3.7|10|100|A
+5214001930982|Griechische Hülsenfrüchte Linsen|Pa.tris|353|25.8|60.1|0.2||
+5285001401482|Eau de Rose 500ML||0|0|0|0||
+5310115008682|Napolitan Cubes Milk 250G|Vincinni|491|5.4|60.2|25.3||
+5310133003782|Softi orange|SL technology|380|6.2|75.1|6.1|115|
+54026582|Coke Zero 150ml|Coca-Cola|0|0|0|0|150|A
+5407001548282|Sorbet||127|0.5|31|0.5||
+5410056181182|mosterd de Dijon|DEVOS LEMMENS|177|8.1|7.8|11.5||
+5410153160882|Kichererbsen|Greenyard|127|7.8|14.8|2.5||
+5410522543582|Cacao|Van Houten|384|19|8.8|23|100|
+5410556214182|Sonnenblumenöl|Coppelia|900|0|0|100||
+5410651014182|Thunderbird|K-Classic|82|0.8|20|0||
+5410673004482|Langkornreis Beutel|Ben's Original|157|3.3|34|0.5||
+5411188080282|Soja. Ohne Zucker.|Provamel|43|4|0|2.3|100|
+5412158059482|Glutenvrij mini wraps|Damhert|225|3.5|44|3.2|26|
+5413408111882|Suppengrün|Greens|32|1.3|4.8|0||
+5420038401382|Schwarze Oliven mit Stein|Tagine|196||2.3|20||
+5420076400682|Vannamei Garnelen|EBI|73|16.5|0|0.8||A
+5449000027382|Nestea sparkling lemon|Nestea|29|0|7.2|0|330|
+54491182|Sprite|Sprite|33|0|8.1|0||
+5600241424082|Pastel de Nata|Nata Pura|264|4.9|36|11.2||
+5600362066482|Tremoço|Avei|126|15.1|4.3|5.1||
+5600961114782|CLEAR WHEY ISOLATE|PROZIS|364|84|8.8|0|25|
+5600961155082|Protein Pudding|Prozis|379|71|14|4.3|100|
+5601252119882|Bacalhau com alho|Gallo|357|15|0|33||
+5603952002082|Extra Virgin Olive Oil|Santa Maria|821|0|0|91.2||
+5604551123482|Beijinhos de Pombal|Confeitaria Vale|432|10|72.2|11||
+5607780125982|Whey Hydro Isolat Chocolate|Prozis|342|78|3.1|1.9|31|A
+5609690400982|Polvo em azeite||190|14|0.5|15||
+5701018057882|Den Gamle Fabrik Tyttebærsyltetøj|Den Gamle Fabrik|208|0.5|49|0.5||
+5701105522682|10 Frische Eier aus Bodenhaltung||138|12|1.2|9.5||
+5701638139982|Yasar Weichkäse|Yasar|283|14|0.4|25||A
+5705830014382|Rabarber Hindbær|REMA 1000|194|0|48|0|100|
+5705830019882|Hvedemel|Rema 1000|347|12|70|1.3|100|
+5707196164282|Saltkød|Tulip|102|22|0|1.5|100|
+5711953205682|Vanilla Protein Milk|Melkunie|51|5.7|4.9|0.9||
+5712876220882|Maccheroni|la campagna|361|14|71|1.5||
+5713471008882|Blackcurrabt Coated With Strawberry|Wally & Whiz|355|0.1|86.5|0.1||
+5760466976282|Fairtrade Frappuccino Coffee Drink Vanilla|Starbucks|63|2.8|10|1.2||
+5775345855282|Cola wassereis|Sunquick|82|0|20|0||
+5900353700082|Cola|Zozole|365|2.3|84|2.1||
+5900477000082|brocoli|Hortex|29|2.7|2.4|0.5||
+5901330090882|Protein Shot|Olimp|128|33.3|0|0|60|
+5901359084282|Tyskie Radler|Tyskie|34|0|6|0|500|
+5901529082582|pierogi z kapustą i grzybami|pycha micha netto|169|5.2|32|1.4|100|
+5901685101882|Getrocknete Mango||363|3|82|0.7||
+5902020648482|Olej lniany|Olandia|828|0|0|92||
+5902335331482|Heringsfilets in Pikanter Sauce|K-Classic|230|13|3.3|18||
+5904277721482|Sucuk||328|19|1|28||
+5904378640682|Kapary||26|2|2.4|0.5||
+5904405411582|Tortilla Wraps Vollkorn|K-Classic|292|8.8|45|6||
+5905118052482|Makaron instant|Asia style|359|12|75|1.2|62.5|
+5906190371782|Pasztet z Kaczka|Kraina Wedlin|235|||||
+5906775675182|Polnische Kabanos|Balcerzak|413|26|4|34||
+5907173293282|Choco & Peanut Cookie ENJOY!|Feel FIT|506|16.9|41.2|31.9|16|
+5908230523182|Kabanos Classic|SnackIt|517|24|5.2|44|100|
+5949040201082|Baked Squeezed Pretzels|Elephant|416|9|72|9.2|180|
+5949040203482|Pretzels sea salt & honey|Elephant|428|9.1|75|9.8||
+5998008700082|Sauerkirschmus|Tarpa|241|2|56.9|0.5||
+5998815115482|Meggy Szilva Alma|Sío Talákozások|35|0.5|2.4|||
+5999033893282|Wellness virsli light|Spar|177|14.6|0.5|13||
+5999565070182|Málnalekvár|Bíró|176|0.7|40|0.2|100|
+5999885655182|Tejmanufaktúra Nature áfonyás - levendulás joghurt|Tejmanufaktúra|91|2.6|13.6|2.9|150|
+6095511770782|Potato Chips Veggies|snaqs|484|7.5|56.6|24|100|
+6210924594682|Cream Chantilly Chocolate|nature trust|317|2.8|12.2|29.3|65|
+6260037302582|Lime Juice|Bijan|11|0.6|1.8|0.1||
+6793342023182|Satay Sauce|Thai Pride|199|3.4|23|9.3||
+6901668200082|rojo galleta sesamo|Pacific|481|8.5|61.5|21.5|25|
+6912121668882|Strohpilze (ganz)|Golden Diamond|16|2|2|0||
+6920280300482|Sweet potato noodles (large)||344|0|84.3|0||
+6925487991082|Nudel|Wheatsun|354|10.9|73|1.5||
+6925508700082|cooking wine|绍牌|110|1.4|1|0.1||
+6935133800682|Moon Cake (Honeydew Melon Flavor)|Olson Food  Company (Jiangmen)|333|1.7|73.3|3.3|60|
+6972560532182|Roasted Seaweed Sushi Nori|Kinoha|369|42|47.3|0.7||
+6973901575882|naranja spicy dandan|You Ni Yi Mian|393|12.3|54.3|12.9|100|
+7014527798282|Das ungesüßte Nuss-Müsli|Allos|388|13|53|12|100|
+7035620059582|Olive Oil|Vilje|828|0|0|92||
+7055334306482|FlavDrops Chocolate|Myprotein|0|0|0|0||
+7068098064482|Khd brood|Aldi|205|14.3|20.3|12.9|40|
+7112411981182|Witlof salade|JUMBO|103|1.6|8.3|6.8|159|
+7290010498482|Rote Beeren - Geschmack|SodaStream|15|0|3.3|0||
+7318690106982|Pasta Sosse Tomat Champions|ICA|55|1.5|4.6|3||
+7318690155782|Päron|ICA|25|0|5.9|0||A
+7340001807882|PISTACHIO SPREAD|Barebells|379|34|30|17|45|
+7340191142282|Hoisin sauce|Coop|228|1.6|47|3.7||
+7350126320982|Long White Rice|Motatos|354|6.7|80|0.4|100|
+7350162190082|Palestine cola|Energie|0|0|0|0||
+7501480700082|brillante tehuacan sparkling mineral water|brillante|0|0|0|0|355|
+7610026040282|Passion fruit mango & cream|Mövenpick|215|2.3|28.2|10|100|
+7610029219982|Jus d'orange - Denner|Denner|44|0.2|11.2|0.2|250|
+7610032056482|knusperpur|HUG|494|10|59|23||
+7610097123082|Enertea - Mate|Rivella|16|0|3.8|0|100|
+7610097126182|Rivella Refresh|Rivella|21|0|5.2|0|100|
+7610148431982|Cusco 100%|Original Beans|616|11|8.8|55||
+7610198032382|Polenta|Volg|337|9|72|0.5||
+7610200104182|Mini rice cakes|M-Classic|384|8|81|2.5|8|
+7610227895582|Tortelloni 4 fromaggi|hilcona|186|8.7|30|3.1|250|
+7610265014082|Süssmais|SPAR|77|2.5|13|1.5|285|
+7610278000782|Extra Fine Pastry Sugar|Aarberg|400|0.6|100|0||
+7610314760182|Frühlingsrollen|Kadi|227|5.7|25.8|10|62|
+7610400099882|Orange Intense|Lindt|534|6.9|51|32||
+7610442211082|Bananen chips|Sun-Snack|510|2|66|26||
+7610700623282|Kräuter Kräuterbonbons ohne Zucker|Ricola|240|0|98|0||
+7610700945582|Ricola Schweizer Kräuterzuckerl|Ricola|400|0|98|0||
+7610803009082|Mehl, Dinkelmehl||343|13|67|1.6||
+7610803012082|Zopfmehl / Farine pour tresse|Coop Prix Garantie|346|12|70|1.3||
+7610809020982|Artischockenherzen|Coop|34|1.2|5.7|0|120|
+7610827336782|Mayonnaise|Coop Prix Garantie|634|1|2|70|15|
+7610845436082|Qualité & Prix Wildrice Mix|Coop|342|10|70|0.5|60|
+7610848287582|Minestrone|Naturaplan|49|2.4|5|2||
+7610900007882|Fromage De Bellelay|Tetê De Moine|400|25|0.1|33|9|
+7610900272082|Heidelbeere Hafer|Beleaf|95|0.7|17|2.4||
+7610900892082|Kaltbach - Der cremig-milde|Emmi|401|23|0.1|34||
+7610900898282|Raclette Trüffel Scheiben|Emmi|355|25|0.1|28||
+7611100176682|Maggi Migros|Knorr|25|3.6|0.7|0.5||
+7611100325882|Rindsbouillon granulat|Knorr|11|0.5|0.8|0.5|250|
+7611471005482|APTAMIL PRONUTRA PRE Anfangsmilch 400g|Aptamil|66|1.3|7.3|1.1||
+7611687048082|Laugenbrezel mit Butter|Kern & Sammet|352|7.6|45|15||
+7612100039182|extra|Ovomaltine|515|7.6|62.2|25.4||
+7612100907382|Ovomaltine original|Ovomaltine|373|12.5|74.2|1.9||
+7612100909782|Schoko Klassiker|ovomaltine|445|10|67|13.8|20|A
+7613030083382|Smarties Buttons|Nestlé|513|5.8|63.7|25.7||
+7613034723482|Reines Rapsöl|Thomy|819|0|0|95|10|
+7613034958082|Bouillon de légumes|Maggi|3|0.2|0.5|0|250|
+7613035084582|Bauerntopf mit Hackfleisch|Maggi|126|7.3|8.9|6.7|394|
+7613035410282|Red Romance|Nescafe|0|0|0|0||A
+7613035544482|NESTLE LION Céréales 1,05 kg|Nestlé|406|8.1|73.2|7.4|30|
+7613036027182|Gebratene Nudeln|Maggi|141|10|19|2.3|696|
+7613036480482|Magic Asia Nudel Snack Ente|Maggi|76|1.9|10.1|2.9|362|
+7613037683882|5 Minuten Terrine - Hot Chili Nudeln|Maggi|87|3|15.2|1.1|249|
+7613038174082|Cini Mini|Nestlé|420|6.1|73.4|10.3||
+7613038427782|KitKat Chunky White|KitKat|538|6.2|63|26.9|40|
+7613038463582|PRE|BEBA|65|1.2|7.2|3.5||
+7613269181682|Gelée|M-Classic|15|2.5|1|0||
+7613269987482|Züribieter Himbeerquark|Migros/ Hersteller: Molkerei N|143|8|14|6||
+7613287238382|Maggi Curry Wurst Soße|Maggi|196|7.3|6.2|15.7|38|
+7613312242582|Symphonie de noix|Sun Queen|592|20|16|48||
+7613312244982|Extra Konfitüre Aprikosen|Migros|251|0.7|61|0.5||
+7613312245682|Blévità mini Savane|Blévita|131|3.5|20|3.5||
+7613312261682|Paprika Wave Chips|M-Budget|521|5.7|53|31|30|
+7613312289082|Confiture extra Abricots|Migros|240|0.5|59|0||
+7613312310182|Barre chocolat caramel|M-Budget|375|37.7|24|13.1|40|
+7613312321782|Dennys mexican wedges|Denny's|163|2.6|23|6.2||
+7613312362082|Almond Salted Caramel|Crème d'Or|237|5.1|29|11||
+7613312366882|Crème Vanille|Homemade|116|1.5|24|1.5||
+7613312373682|Extra Fraises-Rhubarbe|Belle Journée|235|0.6|57|0.5||
+7613312389782|Millet|Migros|359|10|69|3.9||
+7613312392782|basmati Reis Vollkorn|Mister Rice|351|10|69|3||
+7613312398982|Erlesene Gebäckmischung|Crea d‘Or|523|8.5|65|26||
+7613312483282|Fraises congelées|Migros|37|1.1|5.8|0.5|100|
+7613331335982|Studentenfutter|Coop|458|11|42|26|30|
+7613404016282|Toast & sandwich Clair|M CLASSIC|258|8.8|48|2.9|28|
+7613413102082|Kürbiswürfel|Naturaplan|28|1.1|5.1|0|100|
+7613413585182|Vanille Zucker|Coop|389|0|93|1.1||
+7613413870882|Chili sin carne|Coop|75|2.5|10|2.3||
+7613900015482|Caramel-Rahmbonbon|Maestrani|422|0|81|10||
+7614200119382|Ravioli|Ravioli|82|3.3|14|1.4||
+7614800261382|Zitronenblatt|kambly|493|7.2|63|23||
+7615200021682|Purée de pommes de terre|Knorr|59|1.5|11|0.7||
+7617027632782|Chou blanc râpé|Migros|30|1.4|4.2|0.5||
+7618500948482|Jus de Grenade avec Extrait de Thé Blanc|Migros|50|0.5|11|0.5||
+7622201727482|Maradou|Marabou|553|5.7|58|32|100|
+7622210583482|Schokoladen Hase|Milka|533|6.4|58|30||
+7622210824882|Zartbitter 70% bio|Suchard|580|9.1|36|42||A
+7622300589882|XL cookies|Marabou|510|5.3|60|27|23|
+7623186172182|Spätzli Kürbis|Migros Bio|152|6|27|1.8||
+7623186840982|Kabeljau 400g|Pelican|66|15|0|0.7||
+7624841029582|Petit bouquet de choux|Coop|32|2|4.5|0||
+7627534518882|Guanciale|Sapori|607|10|0|63|100|
+7627534809782|Drink Lait partiellement écrémé|Coop|46|3.2|4.9|1.5|250|
+7627535172182|Krawättli|Coop Quality And Prix|366|15|67.5|2.9|80|
+7627535954382|Coulis tomates|naturaplan|30|1.1|6|0|100|
+7627537480582|Bio Schorle Red Grape|Coop|30|0|7.5|0|500|
+7627537790582|Tortellini|Coop|209|8.5|33|4.3||
+7629493190482|Nouilles larges|Tin Lung Brand|373|12.3|75.6|1.3||
+7630294505382|Schnitzel|planted|287|14|24|16|90|
+7630537400382|SPINAT STICKS|Findus|239|6|31|9.5||
+7640107810282|Himbeersirup|Holderhof|56|0|13|0||
+7640118720082|Primitivo|Barbarossa|65||2.4|||
+7640143671182|Pesto vegane Calabrese mit Paprika|PPURA|267|1.5|5.2|26|60|
+7640147861282|Ramen noodles|Zembu|361|11|75|1.2||
+7640230491082|Lait pour nourissons 1|Holle|68|1.4|8|3.4||
+8000300379082|Bella Napoli verdure|Nestlé|174|7.8|25|4.5|156|
+8000380160082|Choco & Coco|Loacker|554|7.3|49|35|22|
+8000400203782|Amaro Averna|Averna|248|0|23|0|20|
+8000500234082|Feine Schoko-Frucht-Perlen Maqui & Heidelbeere auf Apfelbasis|Ferrero|460|2.6|57.4|24.4|20|
+8000500418482|Schokobons Crispy|Kinder|525|7.5|59.5|28.5|5.6|
+8000523001982|mini Cetriolini Croccanti in agrodolce|Citres|21|1.1|2|0.7|10|
+8000965418782|occhi di bue|Consilia|420|5|66|15||
+8001010050582|Бальзамический уксус|Ponti|96|0|20|0||
+8001020114182|Pasta fresca al forno con ripieno a base di Pomodoro, Mozzarella e Bas|Pertagni|277|10|30|13|125|A
+8001060038882|Sauce Getrocknete Tomaten & Knoblauch|Sacla|210|2.6|7.6|17||
+8001120831682|PROSCIUTTO COTTO ALTA QUALITÀ light|Coop|102|20|1|2||
+8001250120182|Macceroni|De Cecco|352|14|69.2|1.5||
+8001300091882|Olio di semi di soia|Despar|628|10|0|92||
+8001300241782|Risotto ai funghi porcini e zafferano|Despar|359|7.1|77.2|1||
+8001300243182|Brodo di manzo|Spar|0|0.1|0|0||
+8001300415282|Paccheri|Despar|354|14|71|1.3||
+8001300501282|arachidi tostate e salate|Despar|624|28|5.7|52||
+8001300659082|mix di frutta secca|Despar|445|11|39|26||
+8001300671282|FiordiCono alla panna e cioccolato|Despar|291|4|36|14||
+8001300673682|Minestrone di verdure|Despar|56|3.1|9.4|0||
+8001300681182|Sugo alle vongole Era Ora|Despar|119|5.1|0|11||
+8001300692782|Power mix|Despar|497|17|36|30||
+8001300801382|Snak di riso|Despar|436|6.2|75|12||
+8001420002782|Venere Gallo Nero Integrale|Gallo|355|7.2|73|2.9|100|
+8002207180082|Cipolle Borettane|Montanini|58|1|13|0.1||
+8002461910982|Balsamic Vinegar|Mazzetti|230|0.8|54|0||
+8002670382082|Snack Croccante Cotto al Forno|Granarolo|572|47|0|42||
+8002710420682|Grana Padano gehobelt|Zanetti|398|33|0|29||
+8003012009582|Tè al limone|Gimoka|26|0|6.4|0||
+8004225059982|Petali Di Guanciale|Casa Modena|598|10|0|62||
+8004263696682|Salmone Scozzese|Pam Panorama|187|22|0|11||
+8004603100282|Le provolizie - Provolone dolce|Auricchio|364|23|0.5|30||
+8004673700382|Provolone caciottello|Latteria Soresina|367|24.5|2|29||
+8005121001082|Spaghetti Ristorante 8|Divella|355|12|73|1.7||
+8005360006282|K-Konfitüre Quitten - 3,26€/13.7.22|Fini|239|0.7|57|0||
+8006165372282|White Balsamico|Casa Rinaldi|83|0|17|0||
+8006614282582|Huile d’olive vierge saveur Tomate & Ail|Collitali|824|0|0|91.6||
+8006704503382|Alici Panate|Soavegel|252|12|24|12||
+8007005004882|Succo di acero|Maple Farm|261|0|67|0||
+8007100011082|Biociok|Crastan|386|7.3|77|3.3||
+8007150905782|Girasole|Olitalia|828|0|0|92||
+8007222502482|Stracchino|Nonno Nanni|302|13|1.8|27||A
+8007270012582|Il grezzo|COSTA D'ORO|819|0|0|91||
+8007652253282|Kapern gross|Cinquina|36|2.5|6|0.2||
+8007722003182|Organic balsamic||339|0|78|0||
+8007990406982|Hulala|Hulalà|298|0.6|13|27||
+8008343200882|CASARECCE N° 88|RUMMO|361|14.5|69.5|1.6|85|
+8008408010982|kandierte orangenschale||399|2.9|68|13||
+8008698001882|WAFERS AL CACAO - Gaufrettes chocolat|Schär|517|4.6|62|27|8|A
+8008698037782|Steuselkuchen|Schär|360|5.9|81|0.8||
+8008698044582|ciabatta tomate|Schär|252|4.3|51.8|3.1|85|
+8009915000282|Fettucce Le Veneziane - Senza glutine|Le Veneziane|351|5.6|78|1.4||
+8011780009482|Riscossa Farfallee Eliche 500Gm|Riscossa|351|13|70|1.4||
+8012941190582|Treccine con semi di finocchio|Colacchio|454|8.8|66|17.2||
+8014347110782|aceto Balsamico|K-Classic|127|0|26.7|0|15|
+8014515335382|Kichererbsen|Valle Del Cilento|121|8.8|10|3.8||
+80147282|Condiriso|Berni|102|0.4|3.1|9.8||
+8016402000182|Vinaigre Balsamique De Modène - Aceto Balsamico Di Modena Igp|Fondo Montebello|280|0|67|0||
+8017596104182|Mozzarella di Bufala Campana DOP|Pascoli Italiani|270|13|0.5|24|100|
+8018896892182|COOKED PORK SLICED|SIMONINI|129|23|0|4.1|20|
+8019360360282|Bio birnenmark||53||13||100|
+8020819000482|Jamón Serrano|Salumificio Pedrazzoli|233|28.5|0.5|13.3||
+8024370003982|Latte fresco parzialmente scremato|Penny|47|3.2|4.9|1.6||
+8024370007782|Tomino Piemontese|Penny|345|19|1.9|29||
+8024370055882|Sadani gluteen free|Penny|360|6.5|79|1.8||
+8024370058982|Olive verdi intere in salamoia|Penny|165|4|0|15||
+8024370060282|Farina tipo “0” di grano tenero|Penny|352|11|73|1||
+8024370063382|Salsa Yogurt|Penny|210|1.1|6.8|20||
+8024370072582|Piadina romagnola riminese|Penny|271|6.6|46|6.4||
+8024370074982|Prosciutto di Parma|Penny|253|27|0|16||
+8024370076382|Mortadella|Penny|275|12|0.5|25||
+8024370079482|Frutta Snack|Penny|358|1.7|80|0.5||
+8024370108182|Hamburger di scottona|Penny|199|17|0|15||
+8024370109882|yougourt al pistacchio con granella di nocciola|Penny|143|3.3|21|5.1||
+8024370110482|Yogurt greco miele e noci|Penny|144|9|20|3||
+8024370111182|Gelato avena|Penny|233|20|32|11||
+8026415909082|Olive mit Stein||125|0.8|1.2|12||
+8028842050382|Mini frusta Margherita|La Pizza|209|10|31|4.5||
+8032754439982|Aceto balsamico di Modena 35%|De Nigris|96|1|19|0||
+8032793342182|Tomaten-Passierte Tomaten|Pomito|30|1.5|4.6|0.5||A
+8033462981282|Pesto di Mandorla|Bacco|724|14|3|71||
+8033481740082|Pasta di aldo|La Pasta di Aldo|370|16|61|5.6||
+8033749640482|Recette maison aux artichauts||84|1.3|5.6|7||
+8033874785782|Tafeltrauben kernlos weiss, Sorte: Sugraone|Top Fruit di A. Colucci|73|0.7|15.7|0.2||
+8033954555182|Crema alle nocciole budget|Despar|523|5|61|28||
+8033954556882|Prosciutto crudo|Despar|204|28|0|10||
+8033993040182|Tartufi Jimmy Black Truffle Oil|Tartufi Jimmy|900|0|0|100||
+80459682|Sesamo|Conad|631|21.1|4.5|56.1||
+8052575090582|Nocciolata Crunchy|Rigoni di Asiago|543|8.7|51|33||
+8052879380082|Hirtenkäse|Maria Hellas|256|16|0.7|21||
+8053017190082|Miscela di grassi da spalmare|Valle'|470|0|0.6|52||
+8054317704382|Pink LadyApples|Pink Lady|53|0.4|11.8|0.1|100|
+8056300955382|Pane di segale a fette|Migross|235|6.9|48|0.8||A
+8076808070882|Nudeln Cannelloni|Barilla|359|13|71|2|100|
+8076809574082|Abbracci con Cacao e Panna Fresca|Mulino Bianco|480|7|64|21|11|
+80972082|Pfefferkäse|Mila|346|23|0.6|28|100|
+80974482|Kinder Joy Boy|Kinder|550|0|60|30|20|
+8410066140282|Tomaten, stückig|Heinz|20|1|3.3|0.1|100|
+8410184800082|Arroz al Curry Verde|HERBA RICEMILLS S.L.U|132|2.1|26|1.7|125|
+8410495959882|Turron Tarta De Queso|Vicens|605|9.9|41|44||A
+8410637113882|Sweet olive tortas|Inés Rosales|513|6.5|62|26||
+8412258305882|weiße Bohnen|Beyco|88|5.5|11|0.5||
+8420638009282|Roscón de reyes||443|6.9|51.2|27.4||A
+8422584316582|Almendra y chocolate|Ecocesta|58|0.8|9.2|1.9||
+8424465945782|STRAWBERRY SPRINKLE|Dunkin'|384|6.2|44|20||
+8427298004282|Queso Manchego|Los Carpinteros|429|25|1|36||A
+8436569173282|Serrano Schinken mit Zwischenlage|Proquesa|215|30|1|10||
+8437011958082|Organic lemon olive oil|la Torre|884|0|0|100||
+8437017464082|Salsa Campera - Tartinable de tomates andalou|Cantizano Salsas|251|2.8|21.4|17.1||
+8437018227082|Huile d'olive vierge extra|Priordei|900|0|0|100||
+8445290448682|grande intenso|Nescafé Dolce Gusto|0|0|0|0||
+8445291136182|Chilli Free Range Eggs Sauce|Thomy|453|0.7|8.3|46|100|
+8445291531482|NUDELN ALL' ARRABBIATA XL|Maggi|75|2.8|14.1|0.5|331|
+8480000047182|Aceite Virgem Extra Spray|Hacendado|824|0|0|91|5|
+8480013021582|Esparragos blancos cortos|Spar|17|1.3|1.4|0.2||
+8480013035282|Sardinillas en escabeche|Spar|131|15|0.8|7.5||
+8480013214182|Biscottes integrales|Spar|372|13|65|4.8||
+8480013232582|Bahamas|Spar|25|0|6.1|0||
+8480013235682|Nectar de Naraja|Spar|19|0.1|4.6|0.1||
+8480013360582|Chips snack|Spar|503|5.1|56|28||
+8586009251282|Špaldová krupica BIO|BIOMILA|346|13.7|71.1|2.4||
+8588000016082|Kvasená kapusta|ADY|26||4.6|0.1||
+8588001701482|Múka polohrubá|aro|345|9.3|75.3|0.9||
+8590345402482|Veka krájená|Billa|295|8.7|55|3.8||B
+8592784902882|Tunakovy Sendvic|Penny|196|9.1|19|9.3|200|A
+8594002152482|aro Bezvaječ. Fliačky|ARO|370|11|78|1.1||
+8594157873782|Hydration Drink|Chimpanzee|287|0|78|0|15|
+8594199370782|Chocolate Hazelnut Energy Cookie|Vilgain|450|6.5|47.5|24|40|
+8594404005782|Lager Premium|Kozel|40|||||
+8595588202882|Maxi Snack|Kids World|92|4.3|13.8|2.1||
+8595643802682|Yoghurt Strawberry|Miil|88|3.1|12|2.9||
+8595643803382|Prager Schinken|Dacello|155|19.1|1.4|8|150|A
+8595643809582|Apricot Halves|Kitchin|60|0.5|14|0.5|475|
+8606002113582|Salakis|Salakis|207|12.5|2.2|16.5||
+8681128042282|Nar Aromalı sos||36|0|19.1|0||
+8681925066382|Acma|Lezza|338|8.7|49.1|11.5||
+8683555359582|Crunchy Zimt Nuss müsli|Lidl|430|12.7|57.1|15.1||
+8690103294882|Dried Natural Black Olives|Marmarabirlik|364|2|5.6|36.8|25|
+8690105000382|Rize Çayı|Altınbaş|1|0|0.2|0|100|
+8690131122782|Meal Replacement Shake Chocolate|Nutriplus|372|37|33.3|9.3|54|
+8698726181282|Türkische Süßigkeit|Alipasazada|356|0|89|||
+8710236091582|Gemüse Fond|Larco|9|0.2|1.4|0.3||
+8710319508082|Karibik-Garnelen|Heiploeg|65|13|0|0.7|50|
+8710442433282|Verse Filet Americain Uitjes|Spar|195|12|2.6|15||
+8710448595182|Sweet Dalton|Remia|153|0.9|36|0.3||
+8710448639282|Pindasaus|Remia|190|4|27|6.9|15|
+8710496978982|Vlokfeest|De Ruyter|451|2.6|76|14|15|
+8710506083682|Kartoffelsalat mit Gurke und Ei|Homann|178|1.8|16.6|10.9||
+8710532452582|Maapähkinävoi Smooth|Nuts About Nature|606|26.4|11.9|48.3|100|
+8710573726482|Protein Karamell|Brinkers|569|19|25|41||
+8710609412082|Champignons Bio|Lutèce|18|2.1|0.2|0.4||
+8710624337582|Chocolate Spread|Gwoon|572|1.7|59|36.3||
+8710624432782|Knäckebröd goudbruin|PLUS|420|14|77|5.2||
+8710624497682|Kaassoufle|Plus|403|6.8|34.3|25.3|60|
+8710671151582|Wasabi peanuts|Spar|511|14|41|32|100|A
+8710861999482|Frikadellen|mora|225|13|6.1|16||
+8711000496282|Instant Kaffee|Wunderbar|441|1.8|74|15||
+8711000616482|Milchmischgetränk mit Kaffee-Extrakt|JDE|43|2.9|6.5|0.5||
+8711000708682|Kaffee mild|Jacobs|1|0|0|0||
+8711000899182|Dark Espresso|Jacobs|397|14.4|40.2|15.4||
+8711200424382|Tomato Ketchup|Hellmann's|99|1.5|22|0.5||
+8711200548682|Mayonnaise de Dijon|Amora|648|1.2|1.6|70|15|
+8711258033482|Smoked Cheese Goat|Henri Willig|294|18|2.5|24|100|
+8711271101182|Cocktailmix|Kesbeke|13|1|1|0.3|40|
+8711299017182|Bbq corn snack|Action - The world|463|9.5|57.7|20||
+8711327609082|Classic Almond White Chocolate|Magnum|276|3.8|26|17|55|
+8711327690882|Kombucha|Liptob|11|0.5|2.5|0.5|330|A
+8711393000882|Salatmenü Linsen & Hähnchen|Plukon Convenience|135|5|9.4|8|350|
+8711659050682|ÖzBerat||255|11|1.1|23||
+8711823194082|Delikatess Mayonnaise (bio)|De Rit|757|1.1|3.7|82||
+8712100816482|Noodle Express Asia Huhn Geschmack|Knorr|86|1.6|11|3.8|365|
+8712469079382|Holländischer salziger Lakritz Küstenmix||329|0.3|81|0.3||
+8713576003482|Purée de graines de courges|TerraSana|582|24|14|46||
+8713576100082|Dark Tahin|Terrasana|627|21.4|4.7|55.4||
+8714100823682|Salatkrönung Griechische Art|Knorr|437|0.5|5.2|46||
+8714811000082|Yoghurt halfvol bio|Weerribben zuivel|47|3.4|4.8|1.7||
+8715700422282|Heinz passierte Tomaten|Heinz|37|1.6|7.1|0.1||
+87157482|tomato ketchup|Heinz|102|1.2|23.2|0.1||
+8717185474282|Herz Kekse Knuspriger Keks mit Erdbeer-Cremefüllung|Nora|483|6.4|62|23||
+8717496906182|Tomaten, pomodorini|La Bio Idea|23|1|3.3|0.4||
+8718144571882|Fried onions|Top Taste|590|6|40|44|10|
+8718300883682|Vivera veganes Filet Hähnchen art|Vivera|204|9.4|1.1|16||
+8718300884382|Pflanzliche Filets Lachs-Art|Vivera|209|15|7.1|13|100|
+8718719782682|Kalamata olive & fig delicacy||353|0.1|70.5|6.5||
+8718774035082|Just Whey|Body&fit|379|72|5.1|7.5||
+8718781204082|Intense Truffle & Sea Salt|Kettle|493|6.7|51|28|30|
+8718868063182|Cappuccino classic|BARDOLLINI|442|3.7|81|11||
+8718868156082|100% Pure Coconut Oil||900|0|0|100||
+8719214811082|Ice tea perzik siroop|Slimpie|2|0|0.1|0|1|
+8719956493782|Vollmilch Marzipan Mandel|Tony's Chocolonely|541|8.4|50|33||
+8720195160182|Framboises|Driscoll's|49|1.2|5.8|0.8||
+8720301109982|Prawn Crackers|Flying Goose|405|2.9|53|24|80|
+8720500129682|Appelazijn biologisch natuurtroebel|Tromp & Rueb|18|0.5|0.5|0.6|750|
+8720618707482|Maanzaad knackerbrod|TastyBasics|458|23|33|23|19|
+8720892599582|Amaranth Gepufft|K-Bio|370|8.8|70|4.3|15|
+8721201900082|Carbonara Sauce|Knorr|114|3.9|7.2|7.6||
+8721274805482|Strawberry Doughnut-eeee|Ben & Jerry's|221|3.2|27|11|393|
+8721317706882|Stocki|Knorr|64|2.2|11|0.9||
+8800025309582|Knackfrisches Brötchen|Alnatura|261|8.5|54|0.9|70|
+8801104668682|99 칼로리칩 버터솔트|빙그레|330|16.7|60|6.3|30|A
+8809260947382|Corn Balls|Samjin|548|4.8|57.1|33.3|42|A
+8851876001682|Instant Rice Noodles Creamy Tom Yum Flavor|MAMA|49|0.7|8.9|1.2|405|
+8852018141082|Carton Yumyum Kimchi|Kim Chi|71|1.5|11|2.4||
+8853662023182|Satay Sauce|Thai Pride|195|3.4|23|9.3||
+8858306005982|Reis thai||347|7.3|77|1.3||
+8886390200082|Pâte d'épices de poulet Vietnamien Gà Càri|Asian Home Gourmet|152|3|11|9.9||
+8934684029182|Mi Ly Instant Noodle|A one|464|8.7|60|21||
+8997219060982|Banana Chunky Chips|Woh|500|4|70|25||
+9000000039082|Cheesecake crème de marrons||280|4.4|27.6|15.7||A
+9000159198482|Riffles Salsa & Lime|Kelly's|520|5.8|49|33|30|A
+9000295831182|Gulaschsuppe|Felix|80|3.4|6.2|4.4||A
+9000295872482|Curry Gewürzketchup|Felix|114|0.7|26|0.5||A
+9000331607382|Milk-vanilla Cream Wafers|Manner|497|6.5|61|25||A
+9000332810682|Dragee Keksi Schoko Brownie|Napoli|479|7.1|59|23||A
+9000332813782|Rum-Kokos Kugeln classic Dose|Casali|492|4.9|61|23||A
+9000403846282|Julius Meinl Die Feine Heidelbeere|Julius Meinl|848|0.3|48|0.3||A
+9000405030382|Cremosissimo||447|12.3|0.1|44.1||A
+9001100000182|Latte parzialmente scremato a lunga conservazione||47|3.2|5|1.6||A
+9001383005782|Moutarde à l'ancienne||160|8.3|3.4|11||A
+9001397507982|Noci sgusciate|Farmer's Country|679|14|11|63||A
+9001407103982|Kartoffelsalat Klassik|efko|86|1.4|13|2.7||A
+9001414010082|401059 Safran|Kotanyi|352|11.4|61.5|5.8||A
+9001426005182|Cheddar-Jalapeño Berner Würstel|Radatz|269|15|2.4|22||A
+9001432035982|Marmellata lamponi|Darbo|222|0.7|53|0||A
+9001432044182|D’Arbo||139|0.8|32|0||A
+9001432051982|Fruchtaufstrich passiert Marille zuckerreduziert|Darbo|135|0.8|32|0||A
+9001536013282|Pâte à Pizza à la Farine Complète||271|11|44|4.5||A
+9001638004782|Mousse au chocolat|Heindl|509|6.1|42|34||A
+9001745001582|Bergwurz|Handl Tyrol|421|26|0.5|35|100|A
+9002233059382|Weißweinessig|Billa immer gut|22|0|0|0||A
+9002355004482|Marmellata di arance||229|0|56|0||A
+9002403835082|Longan/Lotus Seed Mixed Congee|Wa Ha Ha|70|1.2|12.7|0.9|360|A
+9002490206482|Energy Drink|Red Bull|46|0|11|0||A
+9002515552082|Pago Tomate 20CL (Pack De 12)|Pago|17|0.8|3|0.5||A
+9002515602282|Pago (pommes pressées)|Pago|46|0|11|0||A
+9002540810782|Wiberg Grill Mexikana, Gewürzsalz||166|6.7|21|4.1||A
+9002674011482|Rindsgulasch mit Spätzle|Gourmet|128|10.7|10.5|4.5|500|A
+9002674015282|Huhn Teppanyaki|Gourmet|109|5.5|15.4|2.3|100|A
+9002684100282|Vollmilch ESL|Unipur|64|3.3|4.8|3.5||A
+9002859019982|Bad dog||46|0|11|0||A
+9002859051982|Thunfisch Natur In Salzlake 3x80g Dose Don Fernando|Don Fernando|101|24|0.5|0.6||A
+9003402620082|Salzburger Stiegl|Stiegl Goldbräu|43|||||A
+9003600490982|Truffes||522|4.5|49|32||A
+9003740069482|Schlemmerfilet Bordelaise|Clever|139|13.4|4.4|7.5||BA
+9003740091582|Puten leberkase||186|15|0.5|14|50|A
+9003740096082|Paradeiser ohne Öl getrocknet|ja natürlich|101|6.5|12|0.6||A
+9004145008182|Adios Salz!|Sonnentor|302|12|43.4|3||A
+9004307073782|Sucre de fleur de coco||376|1.2|91.9|0.1||A
+9004584001782|Premium Bio Alpenmilch ESL|SalzburgMilch|64|3.3|4.8|3.5||A
+9004584060482|Premium Original Bergkäse würzig-kräftig|SalzburgMilch|418|28|0|34||A
+9004593976682|Kaffeelikör Kugeln|EZA|491|5.1|57|25.4|100|A
+9004617066382|Crunchy croccante di Farro BIO||427|9.7|60|15||A
+9004680002782|Bio Erdäpfel Grillinge|Morgentau (AT)|76|2|15|0.5|250|A
+9004698295282|Datteltomaten geschält|Conte DeCesare|25|1.4|4|0|100|A
+9004831021082|Karamell Joghurt|Erlebnis Sennerei Zillertal|98|3.2|14.6|3||A
+9004998900282|Organic almonds japanese tamari|Landgarten|646|21|3.8|58||A
+9005015009582|Grillwürstel roh|M-BBQ|250|15|0.3|21|33|A
+9005182012682|Bergbauern Naturjoghurt 3,6%|Pinzgau Milch|71|4.1|5|3.6||A
+9005200132682|Pflanzencreme||828|1|1|92||A
+9005200134082|Pflanzenöl|bona|828|||92||A
+9005300011382|Mini Nuss Stangen|Ölz|365|8|53|13||A
+9005300802782|Dinkel Toast|Ölz|276|9.3|48|4.3||A
+9005861013382|Bergkäse|Käsehof|418|28|0|34||A
+9006020050682|Kitzbüheler Bergkäse|Tirol Milch|396|27|0|32||A
+9006403023982|Kaffeetafel mit Kalaobutter|zotter Schokoladen Manufaktur |569|5.9|51|37||A
+9006403031482|Trinkschokolade Milch Kakao||581|8.2|43|41||A
+9006403067382|Für süße Hasen|Zotter|567|7.1|49|37||A
+9006900205782|Pfanner C D A|Pfanner|45|0.5|11|0.5||A
+9006900207182|Mango-Maracuja IceTea|Pfanner|27|0.5|6.5|0.5||A
+9007192018982|Halloween Kürbisse mit roter Ribiselfruchtfüllung|Guschelbauer|418|6.2|58|18|55|A
+90084782|Staud's Waldpreiselbeeren / Leichtkonfitüre|Staud's|174|0|39|0||
+9008684038082|Extra jam apricot|Billa|227|0.5|55|0.5||A
+9008684041082|Broskvový kompot se skořicí|Billa premium|78|0.7|18|0.5||A
+9008684042782|Cold Water Cocktail Prawns|Billa|66|15|0|0.7|100|A
+9008684055782|Cashew Roasted And Salted|Nice Bites|588|18|30|44|100|A
+9008684063282|Těsto na pizzu s rajčatovým základem|Billa|186|6.2|33|2||A
+9008684064982|Chicken Liver Sous Vide|Billa Premium|112|18|1.5|3.7|450|A
+9008700112482|happy day orange|Rauch|45|0.7|9.4|0.2||A
+9008700146982|Happy Day 100% Multivitamin, Rote Früchte|Rauch|52|0.2|12.3|0.1||A
+9008700149082|Happy Day, Rote Traube|Rauch|71|0.6|15.5|0.5|100|A
+9008700173582|Rauch Yippy Red Berries|Rauch|38|0.5|8.9|0.5||A
+9008700193382|Happy day Winterpunsch|Rauch|49|0.5|11|0.5||A
+9008700230582|Bravo arancia rossa|Rauch|32|0.5|7.2|0.5||A
+90087882|Schwarzer Johannisbeersaft|Franz Josef Rauch|53|0.5|12|0.5|200|
+9009301005982|Holländer Schmelzkäse|Alpenhof|192|13.8|6.5|12.2||A
+9009301009782|Biser idealen topljenje sira|Biser idelen topljene sira|245|19|8|16|100|A
+9009473009382|Bio Datteln entsteint|Jeden Tag BIO|296|2.1|67|0.5||A
+9009865009082|Siciliana Linguine Bowl|Simply Good|130|5.7|17|4.3||BA
+9010001043082|Alpenmilch Schokolade mit Erdbeer-Crème-Füllung|Bensdorp|560|4.6|56.5|35||A
+9010054144682|Haferflocken|Natura|360|14|58|7||A
+9010128001682|Protein wafers vanille|Women's Best|474|42.9|14.3|25.7||A
+9010128004782|Complex weight gainer|Women's Best|404|31.3|48.3|6.1||A
+9010128010882|Fit pro Whey|Women's Best|373|79|5.3|3.7||A
+9010158004882|Griessnockerlsuppe|Clever|423|12|55|17||A
+9010158009382|Pulled beef||215|17|8.9|12||A
+9010158012382|Fusli|Clever|354|13|70|1.7||A
+9010158016182|Kamin Wurzerl Bergkäse|Clever|433|29|0.5|35|165|A
+9010343941282|Karaage|Huber|207|14|15|9.8|100|A
+9010437002882|Bio Bauchspeck|Ja! Natürlich.|465|19|0.5|43||A
+9010437008082|Activ Drink|Billa|66|3|11|0.9||BA
+9010437009782|Kartoffel Gnocchi|Simply Good|149|2.8|31|1||A
+9010437014182|Bio Schokomüsli|Free|387|11|63|8.3||A
+9010437015882|clever HAFER FLOCKEN zart|clever|371|13.3|57.9|6.5||A
+9010437017282|Dinkelmehl|Billa immer gut|349|15|67|1||A
+9010437020282|Arrabiata Sauce|Clever|50|1.6|6.2|1.8||A
+9010437028882|Sahne Pudding Vanille|Billa immer gut|151|2.7|15|8.8|500|A
+9010437029582|Wildlachs Mousse|Billa|190|14|2.1|14||A
+9010437030182|Spaghetti Bolognese|Clever|95|5|14|2.1|330|A
+9010437034982|Dinkel Schoko Lebkuchen|Billa|389|8.8|64|11|15|A
+9010437038782|Clever Käferbohnen|Clever|117|7.9|17|0.7||A
+9010437039482|Billa Bio Smoothie Blaue Pause|Billa|56|0.5|12|0.5||A
+9010437045582|Nacho Cheese Nuggets|Billa|252|6|31|11|120|A
+9010437047982|Paprika Hendl|Billa Immergut|91|5.5|12.9|1.8|325|A
+9010437049382|Bio Lebkuchen klassik|Ja natürlich|351|5.6|71|4.1|7.5|A
+9010437051682|Kessel Chips Lime & Pink Pepper|Billa|518|6.5|58|28||A
+9010437055482|PUTEN FRANKFURTER|HOFSTÄDTER|187|12|0.9|15|60|A
+9010437063982|Beeren Müsli|Billa Simply Good|121|4|18|3.1|220|A
+9010437067782|Österreichischer Toastschinken|Hofstädter|98|19|0.5|2||A
+9010479002482|Kräuter|Bionade|22|0.5|5|0.5|330|A
+9010523000082|chocolate chip tamarind||413|10|43|20||A
+9011600008182|Caesar Wrap|Wojnars|257|12|33|8.1||A
+9014000000282|Freibier||22|0.3|4.5|0||A
+9014978401082|Proteína Whey Caramelo Salado|Sin Intermediarios|400|75.8|10|6.1|33|A
+9015160000082|Original|Almdudler|33|0|7.9|0||A
+9015180129282|Zisch Alkoholfrei|Egger|27|0|5.9|0|500|A
+9015810000882|waffeln|manner|495|5.2|65|23||A
+90161582|Cola-Mix Limonade|Schlägl|39|0|9.6|0|500|A
+9020200016282|Kokos Reis Drink|dmBio|64|0.3|11.4|1.8||A
+9021600160582|Carmolis|Bertil's Health|200|1.3|47|0.5||A
+9024741003282|Extra Thin Yellow Corn Tortillas|Mission|211|5.3|43.9|1.8|57|A
+9027014266582|Galette riz complet|U|388|7.9|81|3|7.6|A
+9028800151082|Budvar 0.0%|Budweiser|14|0.4|3.2|0|100|A
+9028800159682|Zipfer 0.0 Alkoholfreies Bier|Zipfer|17|0|4|0|500|A
+9028800616482|Natur-Radler|Gösser|35|0|5.8|0|500|A
+9031866307782|Kefir frutti misti||65|3.2|9.8|1.4||A
+9032809840182|Pancetta stufata||214|14|2.6|16||A
+9040400002182|Durstlöcher Eistee Zitrone||37|0|8.8|0||A
+9044400821682|Pez|Pez|400||95|1.6|8.5|A
+90474682|The Summer Edition White Peacj|Red Bull|45|0|11|0|250|
+9050482040682|Blanc de poulet doré au four|Saint Alby|100|21|0.9|1.4||A
+9050482087182|Nonfat yogurt||88|9|13|0||A
+9050482682882|Pur jus multifruit||50|0.5|11.2|0.1||A
+9055739122982|Clotted cream Shortbread||534|5.4|70|26|16.6|A
+9060109300082|Isolat de whey chocolat|Greenwhey|113|25.1|1.5|0.4|30|A
+9061265063682|Hamburger patties|Aldi|175|19|0.5|11|125|A
+9061467734182|2kg Hähnchen-Schenkel||197|16.3||14.6||A
+9062503442382|Biscuit|Cuetara|420|5.9|70|18|100|A
+9064486894882|Chipolatas lidl||241|18|1.8|18|750|A
+9065452666182|Chicken, chorizo & sweet potato lunch pot||71|5.2|7.9|1.4|350|A
+9069442694582|Sportness Protein Gums|DM|231|15|69||12|A
+9075384957982|TOTAL HEALTH||884|0|0|100||A
+9079880005482|мариновани пилешки шишчета|Партньори 1997|102|23.2|0.6|1.3||A
+9100000005782|BIO-DRINK MANDEL|SPAR veggie|21|0.7|1.2|1.4|100|A
+9100000017082|käsesause|Spar|78|1.9|5.8|5.2|32|A
+9100000033082|Mango-Chunks|Spar|62|0.6|14|0.5|100|A
+9100000039282|Griechischer Bio Schaf und Ziegenkäse|Spar Natur Pur|287|18|0.5|24||A
+9100000045382|Erfrischungsgetränk mit Zitronengeschmack|Spar Wellness|11|0|2.6|0||A
+9100000061382|Rinds-Gulasch|S Budget|107|9.4|4.1|5.7||A
+9100000088082|Bio Eier|Spar Natur*pur|139|12.6|0.3|9.7||A
+9100000097282|Österreichische Erdbeeren|Driscoll's|39|0.6|6|0.2||HA
+9100000139982|Roggen + Hafervollkornbrot|Spar Vital|209|6|33|3.6|72|A
+9100000155982|Bergbauern Bio-Vollmilch|Spar Natur*pur|69|3.3|4.8|4||A
+9100000450582|Nussmix|SBudget|623|23|10|53|150|A
+9100000690582|šećer|S-Budget|400|0|100|0||A
+9100000698182|Wildlachs natur|Spar|112|23|0|2.3|40|A
+9100000710082|Mini San Marzano Tomaten|Spar Natur*pur|19|0.9|2.5|0.3||A
+9100000760582|Conte|S Budget|281|3.1|34|14|78|A
+9100000763682|Eierteigwaren Fleckerl|SBudget|360|13|69|2.4||A
+9100000766782|Mehl-Mix Universal|FREE From|337|2.2|79|1||A
+9100000783482|Choco Flakes|Spar|377|16.9|40.8|15.5|100|A
+9100000801582|Salat-Dressing Jogurt|Spar|164|1|6.9|14|100|A
+9100000806082|Ziegenkäse|Spar|363|21|0|31|24|A
+9100000827582|Schoko-Mandeln|Spar|559|12|42|37||A
+9100000834382|Reis Jasmin|S-Budget|354|6.7|80|0|100|A
+9100000908182|Lachsfilet|S budget|197|20|0.5|13||A
+9100000910482|Back-Camembert|Budget|306|13|22|18||A
+9100000914282|Nuss Küsschen|Spar|366|9.2|52|12|20|A
+9100000948782|Bio Marillen Paste|Naturpur|246|2.9|60|0.5||A
+9100000981482|Vegane Toastblockscheiben|Spar Veggie|106|4.8|9.1|4.8||A
+9100009165982|Sliced Brown Bread|Breadberies|287|8.2|56|4.3|30|A
+9100200099482|Knacker|S Budget|267|11|1.8|24||A
+9120003413582|Vers 100 percent Spelt Pizzadeeg|Tante Fanny|278|11|44|5.8|400|A
+9120011120182|Paprika-Mix|Spar|26|0.8|4.5|0.3||A
+9120013230582|Bio Algen Alfa Mix||13|1.8|0.6|0.4||A
+9120021410082|Pepi’s Russenkraut|Peppis|32|0.8|5.8|0.5||A
+9120041900082|Bärlauchaufstrich|Reinis|310|6.6|3.5|20|100|A
+9120054811382|Dr Pepper Cherrx|Dr Pepper|28|0|6.8|0|330|A
+9120062174882|Butter brioche||342|7.8|52|11||A
+9120062177982|Kronprinz Rudolf Käse|Ich Bin Österreich|443|25|0|38|100|A
+9120064520182|Mango-Marille||80|0.5|4.4|0.5||A
+9120068581882|Amarena Dream|OFFSET Nutrion|91|6.3|6|26.5|275|A
+9120068794282|Vegan Snack Box Medium|Eat Happy|150|2.5|26|3.7||A
+9120077851082|Waterdrop Nero||1|0.1|0|0||A
+9120079621782|Bio Oat Cacao Drink|Nussyy|50|1.1|6.5|1.9|230|A
+9120079623182|Bio Riegel mit Datteln und Kakao|NUSSYY|415|6.7|51|19|30|A
+9120082270182|Saturo Chocolate Powder v3.0|Saturo|449|22.7|49|16|110|A
+9120082272582|Complete Powder Balanced V5.0|Saturo|400|30|40|13|100|A
+9120082322782|Whey Protein Isolat Vanille|Alpenpower|373|89|0.9|1.4|30|A
+9120085632482|Neoh crisp n cream|Neoh|464|5.9|21.8|35.9|22|A
+9120087696482|Emmentaler|Ich Bin Österreich|395|29|0|31|100|A
+9120087842582|Chicken bowl|delitaly's|104|6.1|13|2.8|370|A
+9120104980082|Cioccolato al miele||447|5.3|54|23||A
+9120107990682|Instant Rice Pudding Apple Pie|Vast|365|6|83|1|36|A
+9120107991382|Whey Protein Vanila Ice Cream|Vast|366|82|4.1|1.6|30|A
+9120107992082|Clear Whey|VAST|348|85|1.7|0.1||A
+9120117440382|Echt BIO||198|4.9|30|0||A
+9120117449682|Dattelriegel Haselnuss & Kakao|Echt Bio|454|8.5|44|24||A
+9120127330482|Strawberry Protein Powder|My Whey|117|22.5|3|1.3|31|A
+9120128134782|Waterdrop||1|0|0|0||A
+9120138981482|ICE TEA PEACH|waterdrop|1|0|0.2|0|500|A
+9120139152782|Puten Aufschnitt|Penny|110|17|5.6|2.2|100|A
+9158130419382|Donuts fourré chocolat||431|7|52|22||A
+9158130421682|Breack it||493|6.1|64|23||A
+9172067910682|TrueScan OFF connectivity test 2026-05-02T00:26:00Z|TrueScan automated test|0|0|0|0||A
+9180024040082|Protein CHICKEN|Die Protein Pizza|222|25|14.9|7|500|A
+9188783004482|50000977920|Creamer|40||6|1.5|828|A
+9260414731582|Deluxe Protein Bar|Bodylab|343|23|35|15|50|
+9300657801182|LIME MARMALADE|ROSE'S|295|0|70.7|0|15|
+9421904874282|Manuka Honig|Manuka Doctor|335|0.2|81.9|0.2|100|A
+9556417638882|Charcoal Sandwich Gua Bao Bun|PA Foods|293|7.1|61.6|2|45|
