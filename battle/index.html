@@ -79,6 +79,12 @@ dialog .who{display:flex;gap:8px} .who button{flex:1;padding:12px;border-radius:
   <div class="sync"><span id="syncState"></span><button class="gear" id="gear" aria-label="Einstellungen">⚙️</button></div>
 </div>
 
+<div class="card" id="joinBox" hidden style="border-color:var(--p)">
+  <h3 style="color:var(--txt);font-size:17px">Fast fertig 👋</h3>
+  <p class="small" style="font-size:15px;color:var(--txt)">1. Auf „Einladung kopieren“ tippen<br>2. Teilen ⬆️ → „Zum Home-Bildschirm“<br>3. Die App dort öffnen → ⚙️ → „📋 Token oder Einladung einfügen“</p>
+  <button class="big p" id="joinCopy">Einladung kopieren</button>
+</div>
+
 <div class="seg" id="seg">
   <button data-p="day" class="on">Tag</button><button data-p="week">Woche</button><button data-p="month">Monat</button><button data-p="year">Jahr</button>
 </div>
@@ -110,7 +116,7 @@ dialog .who{display:flex;gap:8px} .who button{flex:1;padding:12px;border-radius:
   <div class="who"><button data-w="e" class="e">😴 Elias</button><button data-w="p" class="p">🚭 Paul</button></div>
   <label>Sync über GitHub</label>
   <input id="cfRepo" placeholder="Besitzer/Repo, z.B. Fischeld/battle-data" autocapitalize="off" autocorrect="off" spellcheck="false">
-  <button class="big e" id="cfPaste">📋 Token aus Zwischenablage einfügen</button>
+  <button class="big e" id="cfPaste">📋 Token oder Einladung einfügen</button>
   <div class="hint" id="cfTokState"></div>
   <details class="small" style="margin-top:8px"><summary>Von Hand eintippen</summary>
     <input id="cfToken" placeholder="GitHub-Token (github_pat_…)" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:8px">
@@ -344,6 +350,7 @@ function setToken(t) {
 $('cfPaste').onclick = async () => {
   try {
     const t = (await navigator.clipboard.readText() || '').trim();
+    if (/join=/.test(t)) { if (applyJoin(t.split('join=')[1])) { $('joinBox').hidden = true; openCfg(); render(); sync(true); } return; }
     if (!/^(github_pat_|ghp_)/.test(t)) return toast('Kein Token in der Zwischenablage');
     setToken(t);
   } catch { toast('Einfügen nicht erlaubt – bitte „Von Hand eintippen“'); }
@@ -361,10 +368,21 @@ $('cfInvite').onclick = async () => {
   catch { try { await navigator.clipboard.writeText(link); toast('Link kopiert'); } catch { prompt('Link kopieren:', link); } }
 };
 // Einladungslink: #join=…
+function applyJoin(code) {
+  try { const j = JSON.parse(atob(decodeURIComponent(code.trim()))); cfg.repo = j.r; cfg.token = j.t; if (!cfg.me) cfg.me = j.m; cfg.sha = null; cfg.dirty = true; saveLocal(); toast('Verbunden ✓'); return true; }
+  catch { toast('Link ungültig'); return false; }
+}
 (function join() {
   const m = location.hash.match(/join=([^&]+)/); if (!m) return;
-  try { const j = JSON.parse(atob(decodeURIComponent(m[1]))); cfg.repo = j.r; cfg.token = j.t; if (!cfg.me) cfg.me = j.m; cfg.sha = null; cfg.dirty = true; saveLocal(); toast('Verbunden ✓'); } catch { toast('Link ungültig'); }
+  const link = location.href;
+  applyJoin(m[1]);
   history.replaceState(null, '', location.pathname);
+  // iPhone: Safari und Home-Bildschirm-App speichern getrennt -> Einladung muss in der App nochmal eingefügt werden
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (!standalone) {
+    $('joinBox').hidden = false;
+    $('joinCopy').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Kopiert ✓'); } catch { prompt('Link kopieren:', link); } };
+  }
 })();
 
 // ---------- Sync über GitHub (Datei battle.json im Repo) ----------
