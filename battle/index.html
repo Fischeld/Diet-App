@@ -7,156 +7,190 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Battle">
-<meta name="theme-color" content="#0e1013">
+<meta name="theme-color" content="#0b0c0f">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Battle</title>
 <style>
-:root{--bg:#0e1013;--card:#171a20;--line:#262a33;--txt:#eef0f4;--dim:#8a909c;--e:#5b6cff;--p:#ff7a3d;--ok:#3ecf8e;--bad:#ff5468}
+:root{--bg:#0b0c0f;--card:#15171c;--card2:#1e2128;--line:#24272f;--txt:#f3f4f7;--dim:#878d99;
+  --e:#6d7bff;--e2:#a35bff;--p:#ff7a3d;--p2:#ff3d77;--ok:#34d399;--gold:#ffd75e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;touch-action:manipulation}
-body{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 24px)}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-input{font:inherit;font-size:16px;color:var(--txt);background:#0f1217;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.top h1{font-size:20px;margin:0;letter-spacing:.5px}
-.top h1 b{color:var(--e)} .top h1 i{color:var(--p);font-style:normal}
-.sync{font-size:12px;color:var(--dim);display:flex;gap:10px;align-items:center}
-.gear{font-size:22px;padding:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-.seg{display:flex;background:#0f1217;border-radius:12px;padding:3px;margin-bottom:12px}
-.seg button{flex:1;padding:9px 0;border-radius:9px;font-weight:600;color:var(--dim);font-size:15px}
-.seg button.on{background:var(--line);color:var(--txt)}
-.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.nav button{font-size:22px;padding:0 12px;color:var(--dim)} .nav button:disabled{opacity:.2}
-.nav span{font-weight:600}
-.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:6px}
-.fighter .name{font-weight:700;font-size:17px}
-.fighter .emo{font-size:34px;line-height:1.1;position:relative;display:inline-block}
-.fighter .crown{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:20px}
-.fighter .pct{font-size:40px;font-weight:800;letter-spacing:-1px}
-.fighter .sub{font-size:13px;color:var(--dim);min-height:17px}
-.fighter.e .pct{color:var(--e)} .fighter.p .pct{color:var(--p)}
-.vsx{font-weight:900;font-size:20px;color:var(--dim)}
-.tug{height:14px;border-radius:7px;overflow:hidden;display:flex;margin-top:12px;background:var(--line)}
-.tug div{transition:width .5s} .tug .te{background:var(--e)} .tug .tp{background:var(--p)}
-.verdict{text-align:center;margin-top:10px;font-weight:700;min-height:22px}
-.tally{display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:13px;color:var(--dim)}
-.in h2{font-size:15px;margin:0 0 10px;color:var(--dim);font-weight:600;display:flex;justify-content:space-between;align-items:center}
-.in h2 button{color:var(--dim);font-size:18px;padding:0 8px}
-.stepper{display:flex;align-items:center;gap:10px}
-.stepper button.s{width:48px;height:48px;border-radius:14px;background:var(--line);font-size:24px;flex:none}
-.stepper input{text-align:center;font-size:26px;font-weight:700;padding:6px}
-.big{width:100%;padding:16px;border-radius:16px;font-size:19px;font-weight:800;margin-top:10px}
-.big.e{background:var(--e)} .big.p{background:var(--p)} .big.ok{background:var(--ok);color:#06210f}
-.row2{display:flex;gap:10px} .row2 .big{flex:1}
-.hint{font-size:13px;color:var(--dim);text-align:center;margin-top:8px}
-.counter{text-align:center;font-size:64px;font-weight:900;line-height:1;color:var(--p)}
-.hist .d{display:grid;grid-template-columns:62px 1fr 34px 1fr;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
-.hist .d:first-of-type{border-top:0}
-.hist .dt{color:var(--dim)} .hist .w{text-align:center;font-size:16px}
-.hist .ve{text-align:right;color:var(--e)} .hist .vp{color:var(--p)}
-.hist .lose{opacity:.45}
-h3{font-size:15px;margin:0 0 8px;color:var(--dim);font-weight:600}
-.recs{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:6px}
-.recs b{display:block;font-size:18px} .recs small{color:var(--dim);font-size:12px}
-.recs .re{color:var(--e)} .recs .rp{color:var(--p)}
-dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:18px;width:min(94vw,440px);padding:16px}
-dialog::backdrop{background:#000a}
-dialog label{display:block;font-size:13px;color:var(--dim);margin:10px 0 4px}
-dialog .who{display:flex;gap:8px} .who button{flex:1;padding:12px;border-radius:12px;background:var(--line);font-weight:700}
-.who button.on.e{background:var(--e)} .who button.on.p{background:var(--p)}
-.small{font-size:13px;color:var(--dim)} .small a{color:var(--e)}
-.btn{padding:10px 14px;border-radius:12px;background:var(--line);font-weight:600;margin-top:10px}
-.btn.wide{width:100%}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#000c;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:auto;user-select:auto}
+body{padding:calc(env(safe-area-inset-top) + 6px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input{font:inherit;font-size:16px;color:var(--txt);background:var(--card2);border:0;border-radius:14px;padding:12px;width:100%}
+.num{font-variant-numeric:tabular-nums}
+.ge{background:linear-gradient(135deg,var(--e),var(--e2))} .gp{background:linear-gradient(135deg,var(--p),var(--p2))}
+.te{color:var(--e)} .tp{color:var(--p)} .dim{color:var(--dim)}
+
+/* Kopf */
+.top{display:flex;align-items:center;justify-content:space-between;height:50px;margin-bottom:6px}
+.logo{font-size:26px;font-weight:900;letter-spacing:-1px}
+.logo span{background:linear-gradient(90deg,var(--e),var(--e2) 40%,var(--p2) 60%,var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ticons{display:flex;gap:6px;align-items:center}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.dot.ok{background:var(--ok)} .dot.wait{background:var(--gold)} .dot.err{background:#ff5468}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--dim);margin:22px 2px 10px;font-weight:700}
+.card{background:var(--card);border-radius:24px;padding:16px}
+
+/* Arena */
+.arena{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;text-align:center;padding:24px 8px 16px}
+.av{position:relative;width:112px;height:112px;margin:0 auto}
+.av svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.av .face{position:absolute;inset:13px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:44px}
+.av .badge{position:absolute;right:-4px;bottom:-2px}
+.av .crown{position:absolute;top:-22px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:28px;filter:drop-shadow(0 2px 6px #0008)}
+.pn{font-weight:800;font-size:17px;margin-top:8px}
+.pc{font-size:36px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+.ps{font-size:13px;color:var(--dim);min-height:17px}
+.vs{font-weight:900;font-size:16px;color:var(--dim);font-style:italic}
+.status{text-align:center;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;font-weight:800;font-size:15px;background:var(--card)}
+
+/* Eingabe */
+.act{padding:18px}
+.act .lbl{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--dim);font-size:14px;margin-bottom:12px}
+.act .lbl button{width:34px;height:34px;border-radius:50%;background:var(--card2);font-size:18px;color:var(--txt)}
+.act .lbl button:disabled{opacity:.2}
+.step{display:flex;align-items:center;gap:10px}
+.step .s{width:56px;height:56px;border-radius:18px;background:var(--card2);font-size:28px;flex:none}
+.step input{text-align:center;font-size:34px;font-weight:900;padding:4px;background:none}
+.go{display:block;width:100%;padding:17px;border-radius:18px;font-size:19px;font-weight:800;margin-top:12px;color:#fff;text-align:center}
+.go.dark{background:var(--card2)} .go.ok{background:var(--ok);color:#052e1c}
+.big{font-size:76px;font-weight:900;text-align:center;line-height:1;margin:2px 0 4px}
+.row{display:flex;gap:10px} .row .go{flex:1}
+.hint{text-align:center;color:var(--dim);font-size:14px;margin-top:10px}
+
+/* Zeiträume */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tri .card{padding:14px 8px;text-align:center;border-radius:20px}
+.tri .t{font-size:12px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.tri .w{font-size:28px;margin:6px 0 2px}
+.tri .sc{font-weight:800;font-size:15px}
+
+/* Battles */
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;padding:10px 0;border-radius:11px;font-weight:700;color:var(--dim);font-size:15px}
+.seg button.on{background:var(--card2);color:var(--txt)}
+.score{display:flex;align-items:center;justify-content:center;gap:22px;padding:18px}
+.score .n{font-size:44px;font-weight:900;text-align:center}
+.score .who{font-size:13px;color:var(--dim);font-weight:700;text-align:center}
+.list .it{display:grid;grid-template-columns:1fr auto 36px auto;align-items:center;gap:10px;padding:13px 4px;border-top:1px solid var(--line)}
+.list .it:first-child{border-top:0}
+.list .d{font-weight:700} .list .d small{display:block;color:var(--dim);font-weight:500;font-size:12px}
+.list .v{font-weight:800;font-size:17px;min-width:48px;text-align:center}
+.list .v.l{opacity:.35}
+.list .m{font-size:22px;text-align:center}
+.live{font-size:10px;font-weight:900;background:#ff3d57;color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.more{display:block;width:100%;text-align:center;color:var(--dim);font-weight:700;padding:14px}
+
+/* Profil */
+.who2{display:flex;gap:8px;margin-bottom:14px}
+.who2 button{flex:1;padding:12px;border-radius:14px;background:var(--card2);font-weight:800;color:var(--dim);text-align:center}
+.who2 button.on.e{background:linear-gradient(135deg,var(--e),var(--e2));color:#fff}
+.who2 button.on.p{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+.hero{text-align:center;padding:22px 16px}
+.hero .rn{font-size:26px;font-weight:900;margin-top:6px}
+.bar{height:10px;background:var(--card2);border-radius:5px;overflow:hidden;margin:14px 10px 6px}
+.bar i{display:block;height:100%;border-radius:5px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kp .card{text-align:center;padding:14px 6px;border-radius:20px}
+.kp b{display:block;font-size:24px;font-weight:900}
+.kp span{font-size:12px;color:var(--dim);font-weight:600}
+.medals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;text-align:center}
+.medal{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--dim)}
+.medal.off svg{filter:grayscale(1);opacity:.22}
+.medal.on{color:var(--txt)}
+.ladder .r{display:flex;align-items:center;gap:12px;padding:6px 4px;font-weight:700;color:var(--dim)}
+.ladder .r.on{color:var(--txt)}
+.ladder .r small{margin-left:auto;font-weight:600}
+
+/* Tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(11,12,15,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);display:flex}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:700;color:var(--dim)}
+.tabs .ic{font-size:24px;line-height:1;filter:grayscale(1);opacity:.6}
+.tabs button.on{color:var(--txt)} .tabs button.on .ic{filter:none;opacity:1}
+
+/* Sheet & Overlay */
+dialog{background:var(--card);color:var(--txt);border:0;border-radius:26px;width:min(94vw,440px);padding:20px;max-height:88vh}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog .l{font-size:13px;color:var(--dim);font-weight:700;margin:16px 0 6px}
+.small{font-size:13px;color:var(--dim)}
+.btn{display:block;width:100%;padding:14px;border-radius:16px;background:var(--card2);font-weight:700;margin-top:10px;text-align:center}
+.ov{position:fixed;inset:0;z-index:20;background:#000d;display:grid;place-items:center;text-align:center;padding:30px;animation:fade .25s}
+.ov h1{font-size:30px;margin:8px 0 4px} .ov p{color:var(--dim);margin:0}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fade{from{opacity:0}} @keyframes pop{from{transform:scale(.3);opacity:0}}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translateX(-50%);background:#000e;padding:11px 18px;border-radius:14px;font-size:15px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
+canvas.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+.join{border:2px solid var(--p);margin-bottom:12px}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1><b>Schlaf</b> vs <i>Rauch</i></h1>
-  <div class="sync"><span id="syncState"></span><button class="gear" id="gear" aria-label="Einstellungen">⚙️</button></div>
+  <div class="logo"><span>Battle</span></div>
+  <div class="ticons"><span class="dot" id="dot"></span><button class="ib" id="gear" aria-label="Einstellungen">⚙️</button></div>
 </div>
 
-<div class="card" id="joinBox" hidden style="border-color:var(--p)">
-  <h3 style="color:var(--txt);font-size:17px">Fast fertig 👋</h3>
-  <p class="small" style="font-size:15px;color:var(--txt)">1. Auf „Einladung kopieren“ tippen<br>2. Teilen ⬆️ → „Zum Home-Bildschirm“<br>3. Die App dort öffnen → ⚙️ → „📋 Token oder Einladung einfügen“</p>
-  <button class="big p" id="joinCopy">Einladung kopieren</button>
+<div class="card join" id="joinBox" hidden>
+  <div style="font-weight:800;font-size:18px">Fast fertig 👋</div>
+  <p style="margin:8px 0 0">1. „Einladung kopieren“<br>2. Teilen ⬆️ → „Zum Home-Bildschirm“<br>3. App öffnen → ⚙️ → „📋 Einfügen“</p>
+  <button class="go gp" id="joinCopy">Einladung kopieren</button>
 </div>
 
-<div class="seg" id="seg">
-  <button data-p="day" class="on">Tag</button><button data-p="week">Woche</button><button data-p="month">Monat</button><button data-p="year">Jahr</button>
-</div>
+<main id="view"></main>
 
-<div class="card">
-  <div class="nav"><button id="prev">‹</button><span id="plabel"></span><button id="next">›</button></div>
-  <div class="vs">
-    <div class="fighter e"><div class="emo">😴<span class="crown" id="crE"></span></div><div class="name">Elias</div><div class="pct" id="pctE">–</div><div class="sub" id="subE"></div></div>
-    <div class="vsx">VS</div>
-    <div class="fighter p"><div class="emo">🚭<span class="crown" id="crP"></span></div><div class="name">Paul</div><div class="pct" id="pctP">–</div><div class="sub" id="subP"></div></div>
-  </div>
-  <div class="tug"><div class="te" id="tugE" style="width:50%"></div><div class="tp" id="tugP" style="width:50%"></div></div>
-  <div class="verdict" id="verdict"></div>
-  <div class="tally" id="tally"></div>
-</div>
-
-<div class="card in" id="input"></div>
-
-<div class="card">
-  <h3>Gewonnene Battles</h3>
-  <div class="recs" id="recs"></div>
-</div>
-
-<div class="card hist" id="hist"></div>
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="on"><span class="ic">🏠</span>Heute</button>
+  <button data-tab="battles"><span class="ic">⚔️</span>Battles</button>
+  <button data-tab="rank"><span class="ic">🏆</span>Rang</button>
+</nav>
 
 <dialog id="dlg">
-  <h3 style="color:var(--txt);font-size:18px">Einstellungen</h3>
-  <label>Wer bist du?</label>
-  <div class="who"><button data-w="e" class="e">😴 Elias</button><button data-w="p" class="p">🚭 Paul</button></div>
-  <label>Sync über GitHub</label>
-  <input id="cfRepo" placeholder="Besitzer/Repo, z.B. Fischeld/battle-data" autocapitalize="off" autocorrect="off" spellcheck="false">
-  <button class="big e" id="cfPaste">📋 Token oder Einladung einfügen</button>
+  <div style="font-weight:900;font-size:22px">Einstellungen</div>
+  <div class="l">Ich bin</div>
+  <div class="who2" id="cfWho"><button data-w="e" class="e">😴 Elias</button><button data-w="p" class="p">🚭 Paul</button></div>
+  <div class="l">Sync über GitHub</div>
+  <input id="cfRepo" placeholder="Fischeld/battle-data" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <button class="go ge" id="cfPaste">📋 Token oder Einladung einfügen</button>
   <div class="hint" id="cfTokState"></div>
-  <details class="small" style="margin-top:8px"><summary>Von Hand eintippen</summary>
-    <input id="cfToken" placeholder="GitHub-Token (github_pat_…)" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:8px">
-    <button class="btn wide" id="cfSave">Speichern</button>
+  <details class="small" style="margin-top:10px"><summary>Von Hand eintippen</summary>
+    <input id="cfToken" placeholder="github_pat_…" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:8px">
+    <button class="btn" id="cfSave">Speichern</button>
   </details>
-  <button class="btn wide" id="cfInvite">Link für Paul</button>
-  <p class="small" id="cfInfo"></p>
-  <details class="small"><summary>Wie wird gerechnet?</summary>
-    <p>Beides wird in verlorene Lebenszeit umgerechnet:</p>
-    <p>🚬 1 Zigarette ≈ 20 Min. (UCL-Studie 2025).<br>😴 1 Std. unter 8 Std. Schlaf ≈ 20 Min. (Meta-Analyse: unter 7 Std. +12 % Sterberisiko).</p>
-    <p>Also: <b>1 Zigarette = 1 Stunde zu wenig Schlaf</b>. Jede davon kostet 12,5 %. 100 % = 8+ Std. Schlaf bzw. rauchfrei, 0 % = 8 Zigaretten bzw. gar kein Schlaf.</p>
-    <p>Tag: höhere % gewinnt. Woche/Monat/Jahr: höherer Durchschnitt gewinnt. Gezählt werden nur Tage, an denen beide eingetragen haben.</p>
+  <button class="btn" id="cfInvite">Einladungslink teilen</button>
+  <details class="small" style="margin-top:14px"><summary>Wie wird gerechnet?</summary>
+    <p>🚬 1 Zigarette ≈ 20 Min. Lebenszeit (UCL 2025)<br>😴 1 Std. unter 8 Std. Schlaf ≈ 20 Min. (Meta-Analyse: &lt;7 h = +12 % Sterberisiko)</p>
+    <p><b>1 Zigarette = 1 Std. zu wenig Schlaf = −12,5 %</b></p>
+    <p>Höhere % gewinnt den Tag. Woche/Monat/Jahr: höherer Durchschnitt. Nur Tage, an denen beide eingetragen haben. Rang = Anzahl Tagessiege.</p>
   </details>
-  <button class="btn wide" id="dlgClose">Fertig</button>
+  <button class="btn" id="dlgClose">Fertig</button>
 </dialog>
 
 <div class="toast" id="toast"></div>
 
 <script>
 'use strict';
-// ---------- Regeln ----------
-const ZIEL_SCHLAF = 8;        // Stunden für 100 %
-const MIN_PRO_ZIG = 20;       // verlorene Lebensminuten pro Zigarette
-const MIN_PRO_STD = 20;       // verlorene Lebensminuten pro fehlender Schlafstunde
-const NULL_PROZENT = 160;     // so viele Minuten Schaden = 0 % (8 Zigaretten / 8 Std. zu wenig)
-
+// ================= Regeln =================
+const ZIEL_SCHLAF = 8, MIN_PRO_ZIG = 20, MIN_PRO_STD = 20, NULL_PROZENT = 160;
 const harmE = h => Math.max(0, ZIEL_SCHLAF - h) * MIN_PRO_STD;
 const harmP = c => c * MIN_PRO_ZIG;
 const pct = harm => Math.max(0, Math.round(100 - harm / NULL_PROZENT * 100));
 const scoreE = h => pct(harmE(h));
 const scoreP = c => pct(harmP(c));
+const NAME = { e: 'Elias', p: 'Paul' }, FACE = { e: '😴', p: '🚭' }, OTHER = { e: 'p', p: 'e' };
 
-// ---------- Daten ----------
+// ================= Daten (gleiche Speicher-Schlüssel wie bisher: battle-data / battle-cfg) =================
 const LS = 'battle-data', LSC = 'battle-cfg';
 let data = load(LS, { e: {}, p: {} });
 let cfg = load(LSC, { me: null, repo: 'Fischeld/battle-data', token: '', dirty: false, sha: null });
 function load(k, d) { try { return Object.assign(d, JSON.parse(localStorage.getItem(k)) || {}); } catch { return d; } }
 function saveLocal() { localStorage.setItem(LS, JSON.stringify(data)); localStorage.setItem(LSC, JSON.stringify(cfg)); }
 
-// ---------- Datum ----------
+// ================= Datum =================
 const pad = n => String(n).padStart(2, '0');
 const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const fromKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -180,169 +214,278 @@ function shift(type, ref, n) {
   if (type === 'month') return new Date(d.getFullYear(), d.getMonth() + n, 1);
   return new Date(d.getFullYear() + n, 0, 1);
 }
-function label(type, ref) {
-  const [s, e] = periodRange(type, ref), t = today();
-  if (type === 'day') {
-    const diff = Math.round((t - s) / 864e5);
-    return diff === 0 ? 'Heute' : diff === 1 ? 'Gestern' : `${WT[s.getDay()]} ${s.getDate()}.${s.getMonth() + 1}.`;
-  }
-  if (type === 'week') return `${s.getDate()}.${s.getMonth() + 1}. – ${e.getDate()}.${e.getMonth() + 1}.`;
-  if (type === 'month') return `${MON[s.getMonth()]} ${s.getFullYear()}`;
-  return String(s.getFullYear());
+function dayLabel(d) {
+  const diff = Math.round((today() - d) / 864e5);
+  return diff === 0 ? 'Heute' : diff === 1 ? 'Gestern' : `${WT[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
+}
+function weekNo(d) { const t = new Date(d); t.setDate(t.getDate() + 3 - (t.getDay() + 6) % 7); const w1 = new Date(t.getFullYear(), 0, 4); return 1 + Math.round(((t - w1) / 864e5 - 3 + (w1.getDay() + 6) % 7) / 7); }
+function periodLabel(type, ref) {
+  const [s, e] = periodRange(type, ref);
+  if (type === 'day') return [dayLabel(s), ''];
+  if (type === 'week') return [`KW ${weekNo(s)}`, `${s.getDate()}.${s.getMonth() + 1}. – ${e.getDate()}.${e.getMonth() + 1}.`];
+  if (type === 'month') return [MON[s.getMonth()], String(s.getFullYear())];
+  return [String(s.getFullYear()), ''];
 }
 
 // Ergebnis eines Zeitraums: Durchschnitt über Tage, an denen beide eingetragen haben
 function result(type, ref) {
   let [s, e] = periodRange(type, ref);
-  const t = today(); if (e > t) e = t;
-  let n = 0, se = 0, sp = 0, we = 0, wp = 0, ownE = [], ownP = [];
+  const t = today(), end = e; if (e > t) e = t;
+  let n = 0, se = 0, sp = 0, we = 0, wp = 0;
   for (let d = new Date(s); d <= e; d = addDays(d, 1)) {
     const k = key(d), h = data.e[k], c = data.p[k];
-    if (h != null) ownE.push(h);
-    if (c != null) ownP.push(c);
     if (h == null || c == null) continue;
     const a = scoreE(h), b = scoreP(c);
     n++; se += a; sp += b; if (a > b) we++; else if (b > a) wp++;
   }
-  const avg = arr => arr.length ? arr.reduce((x, y) => x + y, 0) / arr.length : null;
-  return { n, e: n ? Math.round(se / n) : null, p: n ? Math.round(sp / n) : null, we, wp, avgH: avg(ownE), avgC: avg(ownP), done: periodRange(type, ref)[1] < t };
+  const r = { n, e: n ? Math.round(se / n) : null, p: n ? Math.round(sp / n) : null, we, wp, done: end < t, start: s };
+  if (type === 'day') { const k = key(s); if (data.e[k] != null) r.e = scoreE(data.e[k]); if (data.p[k] != null) r.p = scoreP(data.p[k]); }
+  r.w = !n ? null : r.e > r.p ? 'e' : r.p > r.e ? 'p' : 'x';
+  return r;
 }
-function winner(r) { if (!r.n) return null; return r.e > r.p ? 'e' : r.p > r.e ? 'p' : 'x'; }
+function firstDay() { const all = [...Object.keys(data.e), ...Object.keys(data.p)].sort(); return all.length ? fromKey(all[0]) : today(); }
+function periods(type) { // neueste zuerst, inkl. laufendem
+  const out = []; let ref = periodRange(type, today())[0]; const f = periodRange(type, firstDay())[0];
+  while (ref >= f) { out.push(result(type, ref)); ref = periodRange(type, shift(type, ref, -1))[0]; }
+  return out;
+}
 
-// ---------- Anzeige ----------
-let ptype = 'day', pref = today(), editDay = null;
+// ================= Ränge (nach Tagessiegen) =================
+const TIERS = [['Eisen', '#a3acb8', '#4b525c'], ['Bronze', '#e0995a', '#7a3f15'], ['Silber', '#e6ebf2', '#7d8796'], ['Gold', '#ffd75e', '#b07a08'],
+  ['Platin', '#6ff0da', '#14786c'], ['Diamant', '#8fd3ff', '#2559c4'], ['Meister', '#d6a2ff', '#6a23bd'], ['Champion', '#ff8a8a', '#b3122f']];
+const DIV = ['III', 'II', 'I'];
+const PER_DIV = [2, 3, 3, 4, 5, 6, 8]; // Tagessiege pro Division je Rang -> Champion ab 93 Siegen
+const STEPS = []; { let acc = 0; PER_DIV.forEach((n, t) => DIV.forEach(d => { STEPS.push({ t, d, at: acc }); acc += n; })); STEPS.push({ t: 7, d: '', at: acc }); }
+function rankOf(wins) {
+  let i = 0; while (i + 1 < STEPS.length && wins >= STEPS[i + 1].at) i++;
+  const s = STEPS[i], nx = STEPS[i + 1];
+  return { idx: i, t: s.t, d: s.d, name: TIERS[s.t][0] + (s.d ? ' ' + s.d : ''), cur: wins - s.at, need: nx ? nx.at - s.at : 0, next: nx };
+}
+const nextName = r => r.next ? TIERS[r.next.t][0] + (r.next.d ? ' ' + r.next.d : '') : '';
+let uid = 0;
+function emblem(t, size = 64, div = '') {
+  const [, c1, c2] = TIERS[t], id = 'g' + (++uid);
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+  <path d="M50 4 L90 20 L86 60 Q80 84 50 96 Q20 84 14 60 L10 20 Z" fill="url(#${id})" stroke="rgba(255,255,255,.4)" stroke-width="3"/>
+  ${t >= 5 ? '<path d="M50 14 L60 34 L50 30 L40 34 Z" fill="rgba(255,255,255,.7)"/>' : ''}${t === 7 ? '<path d="M30 30 L40 40 L50 24 L60 40 L70 30 L66 48 H34 Z" fill="#fff7c2"/>' : ''}
+  <text x="50" y="${t === 7 ? 74 : 66}" text-anchor="middle" font-family="-apple-system,system-ui" font-weight="900" font-size="${div ? 26 : 20}" fill="rgba(0,0,0,.55)">${div}</text></svg>`;
+}
+
+// ================= Statistik je Spieler =================
+function stats(who) {
+  const o = OTHER[who], f = firstDay(), t = today();
+  let wins = 0, streak = 0, best = 0, logged = 0, perfect = 0, dom = 0, perfWeek = false, wkPerf = 0;
+  for (let d = new Date(f); d < t; d = addDays(d, 1)) { // nur abgeschlossene Tage
+    const k = key(d), mine = data[who][k], his = data[o][k];
+    const sm = mine == null ? null : who === 'e' ? scoreE(mine) : scoreP(mine);
+    const so = his == null ? null : o === 'e' ? scoreE(his) : scoreP(his);
+    if (d.getDay() === 1) wkPerf = 0;
+    if (sm != null) { logged++; if (sm === 100) { perfect++; if (++wkPerf === 7) perfWeek = true; } }
+    if (sm == null || so == null) continue;
+    if (sm > so) { wins++; streak++; best = Math.max(best, streak); if (sm - so >= 50) dom++; }
+    else if (so > sm) streak = 0;
+  }
+  const W = { week: 0, month: 0, year: 0 }; let comeback = false;
+  for (const type of ['week', 'month', 'year']) {
+    const ps = periods(type).filter(r => r.done).reverse();
+    ps.forEach((r, i) => { if (r.w === who) { W[type]++; if (type === 'week' && i > 0 && ps[i - 1].w === o) comeback = true; } });
+  }
+  return { wins, streak, best, logged, perfect, dom, perfWeek, W, comeback, rank: rankOf(wins) };
+}
+
+// ================= Medaillen =================
+// [id, Symbol, Name, Bedingung-Text, Prüfung, Farbstufe]
+const MEDALS = [
+  ['first', '⚔️', 'Erster Sieg', 'Ersten Tag gewonnen', s => s.wins >= 1, 1],
+  ['hat', '🎩', 'Hattrick', '3 Tage in Folge gewonnen', s => s.best >= 3, 3],
+  ['unst', '🔥', 'Unaufhaltsam', '7 Tage in Folge gewonnen', s => s.best >= 7, 6],
+  ['perf', '💯', w => w === 'e' ? 'Ausgeschlafen' : 'Rauchfrei', w => w === 'e' ? 'Mind. 8 Std. geschlafen' : 'Einen Tag nicht geraucht', s => s.perfect >= 1, 2],
+  ['pweek', '🌟', 'Perfekte Woche', 'Mo–So jeden Tag 100 %', s => s.perfWeek, 7],
+  ['dom', '💥', 'Dominanz', 'Tag mit 50 %+ Vorsprung gewonnen', s => s.dom >= 1, 4],
+  ['wk', '📅', 'Wochensieger', 'Eine Woche gewonnen', s => s.W.week >= 1, 3],
+  ['mo', '🗓️', 'Monatssieger', 'Einen Monat gewonnen', s => s.W.month >= 1, 5],
+  ['yr', '👑', 'Jahressieger', 'Ein Jahr gewonnen', s => s.W.year >= 1, 7],
+  ['cb', '🔄', 'Comeback', 'Woche gewonnen nach verlorener Woche', s => s.comeback, 4],
+  ['v10', '🥉', 'Verdienst III', '10 Tagessiege', s => s.wins >= 10, 1],
+  ['v50', '🥈', 'Verdienst II', '50 Tagessiege', s => s.wins >= 50, 2],
+  ['v100', '🥇', 'Verdienst I', '100 Tagessiege', s => s.wins >= 100, 3],
+  ['l30', '📝', 'Dranbleiber', '30 Tage eingetragen', s => s.logged >= 30, 4],
+  ['l100', '🏛️', 'Veteran', '100 Tage eingetragen', s => s.logged >= 100, 5],
+  ['l365', '💎', 'Legende', '365 Tage eingetragen', s => s.logged >= 365, 5],
+];
+const MCOL = [['#a3acb8', '#4b525c'], ['#e0995a', '#7a3f15'], ['#e6ebf2', '#7d8796'], ['#ffd75e', '#b07a08'], ['#6ff0da', '#14786c'], ['#8fd3ff', '#2559c4'], ['#d6a2ff', '#6a23bd'], ['#ff8a8a', '#b3122f']];
+const mName = (m, w) => typeof m[2] === 'function' ? m[2](w) : m[2];
+const mDesc = (m, w) => typeof m[3] === 'function' ? m[3](w) : m[3];
+function medalSVG(m, size = 58) {
+  const [c1, c2] = MCOL[m[5]], id = 'm' + (++uid);
+  return `<svg width="${size}" height="${size * 1.25}" viewBox="0 0 80 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+  <path d="M22 0 H38 L46 30 H30 Z" fill="${c2}"/><path d="M58 0 H42 L34 30 H50 Z" fill="${c1}"/>
+  <circle cx="40" cy="62" r="34" fill="url(#${id})" stroke="rgba(255,255,255,.45)" stroke-width="3"/>
+  <circle cx="40" cy="62" r="26" fill="rgba(0,0,0,.22)"/>
+  <text x="40" y="73" text-anchor="middle" font-size="30">${m[1]}</text></svg>`;
+}
+
+// ================= Ring um das Profilbild =================
+function ring(p, cls) {
+  const r = 52, C = 2 * Math.PI * r, len = Math.max(0, Math.min(100, p || 0)) / 100 * C;
+  const [a, b] = cls === 'e' ? ['var(--e)', 'var(--e2)'] : ['var(--p)', 'var(--p2)'];
+  return `<svg class="ring" viewBox="0 0 112 112"><defs><linearGradient id="rg${cls}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+  <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--card2)" stroke-width="7"/>
+  <circle cx="56" cy="56" r="${r}" fill="none" stroke="url(#rg${cls})" stroke-width="7" stroke-linecap="round" stroke-dasharray="${len} ${C}"/></svg>`;
+}
+
+// ================= Ansichten =================
+let tab = 'home', btype = 'day', bshow = 10, rwho = null, inDay = today(), lastToday = key(today());
 const $ = id => document.getElementById(id);
+const view = $('view');
 
 function render() {
-  $('plabel').textContent = label(ptype, pref);
-  $('next').disabled = periodRange(ptype, shift(ptype, periodRange(ptype, pref)[0], 1))[0] > today();
-  const r = result(ptype, pref), w = winner(r);
-  $('pctE').textContent = r.e == null ? (ptype === 'day' && data.e[key(pref)] != null ? scoreE(data.e[key(pref)]) + '%' : '–') : r.e + '%';
-  $('pctP').textContent = r.p == null ? (ptype === 'day' && data.p[key(pref)] != null ? scoreP(data.p[key(pref)]) + '%' : '–') : r.p + '%';
-  $('subE').textContent = r.avgH == null ? '' : (ptype === 'day' ? '' : 'Ø ') + fmtH(r.avgH);
-  $('subP').textContent = r.avgC == null ? '' : (ptype === 'day' ? '' : 'Ø ') + (Math.round(r.avgC * 10) / 10).toString().replace('.', ',') + ' 🚬';
-  $('crE').textContent = w === 'e' ? '👑' : ''; $('crP').textContent = w === 'p' ? '👑' : '';
-  const te = r.n ? Math.min(95, Math.max(5, 50 + (r.e - r.p) * 1.5)) : 50;
-  $('tugE').style.width = te + '%'; $('tugP').style.width = (100 - te) + '%';
-  const running = !r.done;
-  $('verdict').textContent = !r.n ? (ptype === 'day' ? 'Warte auf beide Einträge' : 'Noch keine Battle-Tage')
-    : w === 'x' ? 'Unentschieden'
-    : (w === 'e' ? 'Elias' : 'Paul') + (running ? ' führt' : ' gewinnt') + (w === 'e' ? ' 😴' : ' 🚭');
-  $('verdict').style.color = w === 'e' ? 'var(--e)' : w === 'p' ? 'var(--p)' : 'var(--dim)';
-  $('tally').innerHTML = ptype !== 'day' && r.n ? `<span>Tagessiege <b style="color:var(--e)">${r.we}</b> : <b style="color:var(--p)">${r.wp}</b></span><span>${r.n} Battle-Tage</span>` : '';
-  renderInput(); renderRecs(); renderHist(); renderSync();
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  view.innerHTML = tab === 'home' ? vHome() : tab === 'battles' ? vBattles() : vRank();
+  renderSync();
 }
 
-function renderInput() {
-  const box = $('input');
-  if (!cfg.me) { box.innerHTML = `<h2>Wer bist du?</h2><div class="row2"><button class="big e" data-me="e">😴 Elias</button><button class="big p" data-me="p">🚭 Paul</button></div>`; return; }
-  const d = editDay || (ptype === 'day' ? pref : today()), k = key(d), lbl = label('day', d);
+function vHome() {
+  const t = today(), k = key(t);
+  const se = data.e[k] != null ? scoreE(data.e[k]) : null, sp = data.p[k] != null ? scoreP(data.p[k]) : null;
+  const lead = se == null || sp == null ? null : se > sp ? 'e' : sp > se ? 'p' : 'x';
+  const st = { e: stats('e'), p: stats('p') };
+  const fighter = (w, s, sub) => `<div>
+    <div class="av">${ring(s, w)}<div class="face">${FACE[w]}</div>${lead === w ? '<div class="crown">👑</div>' : ''}<div class="badge">${emblem(st[w].rank.t, 36, st[w].rank.d)}</div></div>
+    <div class="pn">${NAME[w]}</div><div class="pc num ${w === 'e' ? 'te' : 'tp'}">${s == null ? '–' : s + '%'}</div><div class="ps">${sub}</div></div>`;
+  const status = lead == null ? `<span class="pill dim">⏳ Warte auf ${se == null && sp == null ? 'beide' : NAME[se == null ? 'e' : 'p']}</span>`
+    : lead === 'x' ? '<span class="pill">🤝 Gleichstand</span>'
+    : `<span class="pill ${lead === 'e' ? 'te' : 'tp'}">${FACE[lead]} ${NAME[lead]} führt +${Math.abs(se - sp)}</span>`;
+  const tri = ['week', 'month', 'year'].map(type => {
+    const q = result(type, t), lbl = { week: 'Woche', month: 'Monat', year: 'Jahr' }[type];
+    return `<button class="card" data-go="${type}"><div class="t">${lbl}</div><div class="w">${q.w === 'e' ? '😴' : q.w === 'p' ? '🚭' : q.w === 'x' ? '🤝' : '–'}</div>
+      <div class="sc num">${q.n ? `<span class="te">${q.e}</span> <span class="dim">:</span> <span class="tp">${q.p}</span>` : '<span class="dim">–</span>'}</div></button>`;
+  }).join('');
+  return `
+  <div class="card arena">${fighter('e', se, data.e[k] != null ? fmtH(data.e[k]) : '')}<div class="vs">VS</div>${fighter('p', sp, data.p[k] != null ? data.p[k] + ' 🚬' : '')}</div>
+  <div class="status">${status}</div>
+  ${vInput()}
+  <h2>Laufende Battles</h2><div class="tri">${tri}</div>
+  ${cfg.me ? `<h2>Dein Rang</h2>${rankCard(cfg.me, st[cfg.me], true)}` : ''}`;
+}
+
+function vInput() {
+  if (!cfg.me) return `<h2>Wer bist du?</h2><div class="row"><button class="go ge" data-me="e">😴 Elias</button><button class="go gp" data-me="p">🚭 Paul</button></div>`;
+  const d = inDay, k = key(d), atToday = d >= today();
+  const nav = txt => `<div class="lbl"><button data-dd="-1">‹</button><span>${txt} · ${dayLabel(d)}</span><button data-dd="1" ${atToday ? 'disabled' : ''}>›</button></div>`;
   if (cfg.me === 'e') {
-    const v = data.e[k];
-    const cur = v != null ? v : (box.dataset.k === k && box.dataset.v ? +box.dataset.v : 7.5);
-    box.dataset.k = k; box.dataset.v = cur;
-    box.innerHTML = `<h2><button data-dd="-1">‹</button><span>Schlaf letzte Nacht · ${lbl}</span><button data-dd="1" ${d >= today() ? 'disabled style="opacity:.2"' : ''}>›</button></h2>
-      <div class="stepper"><button class="s" data-st="-0.25">−</button><input id="hIn" inputmode="decimal" value="${String(cur).replace('.', ',')}"><button class="s" data-st="0.25">＋</button></div>
-      <button class="big e" id="saveE">${v != null ? 'Ändern' : 'Eintragen'} · ${scoreE(cur)}%</button>
-      ${v != null ? `<div class="hint">Eingetragen: ${fmtH(v)}</div>` : '<div class="hint">Stunden, z.B. 7,5</div>'}`;
-  } else {
-    const c = data.p[k];
-    box.innerHTML = `<h2><button data-dd="-1">‹</button><span>Zigaretten · ${lbl}</span><button data-dd="1" ${d >= today() ? 'disabled style="opacity:.2"' : ''}>›</button></h2>
-      <div class="counter">${c == null ? '–' : c}</div>
-      <div class="row2"><button class="big" style="background:var(--line);flex:.4" data-pc="-1">−1</button><button class="big p" data-pc="1">+1 🚬</button></div>
-      ${c == null ? '<button class="big ok" data-pc="0">Rauchfrei ✓</button>' : `<div class="hint">${scoreP(c)}% · ${c === 0 ? 'rauchfrei 💪' : c * MIN_PRO_ZIG + ' Min. Lebenszeit'}</div>`}`;
+    const v = data.e[k], cur = v != null ? v : 7.5;
+    return `<h2>Dein Eintrag</h2><div class="card act">${nav('😴 Schlaf')}
+      <div class="step"><button class="s" data-st="-0.25">−</button><input id="hIn" class="num" inputmode="decimal" value="${String(cur).replace('.', ',')}"><button class="s" data-st="0.25">＋</button></div>
+      <button class="go ${v != null ? 'dark' : 'ge'}" id="saveE">${v != null ? '✓ Gespeichert · ändern' : 'Eintragen'} · <span id="prev">${scoreE(cur)}%</span></button></div>`;
   }
+  const c = data.p[k];
+  return `<h2>Dein Eintrag</h2><div class="card act">${nav('🚬 Zigaretten')}
+    <div class="big num tp">${c == null ? '–' : c}</div>
+    <div class="row"><button class="go dark" style="flex:.45" data-pc="-1">−1</button><button class="go gp" data-pc="1">+1 🚬</button></div>
+    ${c == null ? '<button class="go ok" data-pc="0">Rauchfrei ✓</button>' : `<div class="hint">${scoreP(c)}% · ${c === 0 ? 'rauchfrei 💪' : '−' + c * MIN_PRO_ZIG + ' Min. Lebenszeit'}</div>`}</div>`;
 }
 
-function renderRecs() {
-  // Abgeschlossene Battles zählen (+ laufende als Führung nicht mitgezählt)
-  const all = [...Object.keys(data.e), ...Object.keys(data.p)].sort();
-  const out = { day: [0, 0], week: [0, 0], month: [0, 0], year: [0, 0] };
-  if (all.length) {
-    const first = fromKey(all[0]), t = today();
-    for (const type of ['day', 'week', 'month', 'year']) {
-      let ref = periodRange(type, first)[0];
-      while (ref <= t) {
-        const r = result(type, ref), w = winner(r);
-        if (r.done && w === 'e') out[type][0]++; if (r.done && w === 'p') out[type][1]++;
-        ref = shift(type, ref, 1);
-      }
-    }
-  }
-  const names = { day: 'Tage', week: 'Wochen', month: 'Monate', year: 'Jahre' };
-  $('recs').innerHTML = Object.keys(out).map(t => `<div><b><span class="re">${out[t][0]}</span> : <span class="rp">${out[t][1]}</span></b><small>${names[t]}</small></div>`).join('');
+function rankCard(w, s, compact) {
+  const r = s.rank, col = TIERS[r.t][1], left = r.need - r.cur;
+  if (compact) return `<button class="card" data-tab="rank" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left">${emblem(r.t, 56, r.d)}
+    <div style="flex:1"><div style="font-weight:900;font-size:19px">${r.name}</div>
+    ${r.need ? `<div class="bar" style="margin:8px 0 4px"><i style="width:${r.cur / r.need * 100}%;background:${col}"></i></div><div class="small num">noch ${left} ${left === 1 ? 'Sieg' : 'Siege'} bis ${nextName(r)}</div>` : `<div class="small">${s.wins} Tagessiege</div>`}</div>
+    <div style="text-align:center"><div style="font-size:20px;font-weight:900">🔥${s.streak}</div><div class="small">Serie</div></div></button>`;
+  return `<div class="card hero"><div class="pop">${emblem(r.t, 130, r.d)}</div><div class="rn">${r.name}</div>
+    ${r.need ? `<div class="bar"><i style="width:${r.cur / r.need * 100}%;background:${col}"></i></div><div class="small num">noch ${left} ${left === 1 ? 'Sieg' : 'Siege'} bis ${nextName(r)}</div>` : `<div class="small num">${s.wins} Tagessiege</div>`}</div>`;
 }
 
-function renderHist() {
-  let html = '<h3>Letzte 14 Tage</h3>';
-  for (let i = 0; i < 14; i++) {
-    const d = addDays(today(), -i), k = key(d), h = data.e[k], c = data.p[k];
-    if (h == null && c == null && i > 0) continue;
-    const a = h != null ? scoreE(h) : null, b = c != null ? scoreP(c) : null;
-    const w = a != null && b != null ? (a > b ? 'e' : b > a ? 'p' : 'x') : null;
-    html += `<div class="d"><span class="dt">${i === 0 ? 'Heute' : i === 1 ? 'Gestern' : WT[d.getDay()] + ' ' + d.getDate() + '.'}</span>
-      <span class="ve ${w === 'p' ? 'lose' : ''}">${h != null ? fmtH(h) + ' · ' + a + '%' : '–'}</span>
-      <span class="w">${w === 'e' ? '😴' : w === 'p' ? '🚭' : w === 'x' ? '🤝' : '·'}</span>
-      <span class="vp ${w === 'e' ? 'lose' : ''}">${c != null ? b + '% · ' + c + ' 🚬' : '–'}</span></div>`;
-  }
-  $('hist').innerHTML = html;
+function vBattles() {
+  const all = periods(btype), done = all.filter(r => r.done);
+  const we = done.filter(r => r.w === 'e').length, wp = done.filter(r => r.w === 'p').length;
+  const N = { day: 'Tage', week: 'Wochen', month: 'Monate', year: 'Jahre' };
+  const seg = Object.keys(N).map(t => `<button data-bt="${t}" class="${t === btype ? 'on' : ''}">${N[t]}</button>`).join('');
+  const rows = all.slice(0, bshow).map(r => {
+    const [a, b] = periodLabel(btype, r.start), k = key(r.start);
+    const em = r.w === 'e' ? '😴' : r.w === 'p' ? '🚭' : r.w === 'x' ? '🤝' : '·';
+    const sub = btype === 'day' ? [data.e[k] != null ? fmtH(data.e[k]) : '–', data.p[k] != null ? data.p[k] + ' 🚬' : '–'].join(' · ')
+      : (b ? b + ' · ' : '') + (r.n ? `Tage ${r.we}:${r.wp}` : 'keine Battle-Tage');
+    return `<div class="it"><div class="d">${a}${r.done ? '' : '<span class="live">LIVE</span>'}<small>${sub}</small></div>
+      <div class="v num te ${r.w === 'p' ? 'l' : ''}">${r.e == null ? '–' : r.e + '%'}</div><div class="m">${em}</div><div class="v num tp ${r.w === 'e' ? 'l' : ''}">${r.p == null ? '–' : r.p + '%'}</div></div>`;
+  }).join('');
+  return `<div class="seg">${seg}</div>
+  <div class="card score"><div><div class="n num te">${we}</div><div class="who">😴 Elias</div></div><div class="vs" style="font-size:22px">:</div><div><div class="n num tp">${wp}</div><div class="who">🚭 Paul</div></div></div>
+  <h2>Gewonnene ${N[btype]}</h2>
+  <div class="card list">${rows || '<div class="dim" style="text-align:center;padding:20px">Noch nichts eingetragen</div>'}</div>
+  ${all.length > bshow ? '<button class="more" id="more">Mehr anzeigen</button>' : ''}`;
 }
 
-// ---------- Eingaben ----------
-function readH() { const v = parseFloat(String($('hIn').value).replace(',', '.')); return isNaN(v) ? null : Math.min(16, Math.max(0, v)); }
+function vRank() {
+  const w = rwho || cfg.me || 'e', s = stats(w);
+  const medals = MEDALS.map(m => { const on = m[4](s); return `<button class="medal ${on ? 'on' : 'off'}" data-md="${m[0]}">${medalSVG(m)}<span>${mName(m, w)}</span></button>`; }).join('');
+  const got = MEDALS.filter(m => m[4](s)).length;
+  const ladder = TIERS.slice().reverse().map(([n], i) => { const t = 7 - i, at = STEPS.find(x => x.t === t).at;
+    return `<div class="r ${t === s.rank.t ? 'on' : ''}">${emblem(t, 30)}<span>${n}</span><small>${t === s.rank.t ? '◀ ' : ''}${at} Siege</small></div>`; }).join('');
+  return `<div class="who2"><button data-rw="e" class="e ${w === 'e' ? 'on' : ''}">😴 Elias</button><button data-rw="p" class="p ${w === 'p' ? 'on' : ''}">🚭 Paul</button></div>
+  ${rankCard(w, s)}
+  <div class="kp" style="margin-top:10px"><div class="card"><b class="num">${s.wins}</b><span>Tagessiege</span></div><div class="card"><b class="num">🔥${s.streak}</b><span>Serie</span></div><div class="card"><b class="num">${s.best}</b><span>Beste Serie</span></div></div>
+  <h2>Medaillen · ${got}/${MEDALS.length}</h2><div class="card medals">${medals}</div>
+  <h2>Ränge</h2><div class="card ladder">${ladder}</div>`;
+}
+
+// ================= Eingaben =================
+function readH() { const el = $('hIn'); if (!el) return null; const v = parseFloat(String(el.value).replace(',', '.')); return isNaN(v) ? null : Math.min(16, Math.max(0, v)); }
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.me) { cfg.me = t.dataset.me; saveLocal(); render(); sync(); return; }
-  if (t.dataset.dd) {
-    const base = editDay || (ptype === 'day' ? pref : today());
-    const nd = addDays(base, +t.dataset.dd); if (nd > today()) return;
-    editDay = nd; if (ptype === 'day') { pref = nd; editDay = null; } render(); return;
-  }
+  if (t.dataset.tab) { tab = t.dataset.tab; render(); scrollTo(0, 0); return; }
+  if (t.dataset.go) { tab = 'battles'; btype = t.dataset.go; bshow = 10; render(); scrollTo(0, 0); return; }
+  if (t.dataset.bt) { btype = t.dataset.bt; bshow = 10; render(); return; }
+  if (t.id === 'more') { bshow += 20; render(); return; }
+  if (t.dataset.rw) { rwho = t.dataset.rw; render(); return; }
+  if (t.dataset.md) { const m = MEDALS.find(x => x[0] === t.dataset.md), w = rwho || cfg.me || 'e'; toast(`${m[1]} ${mName(m, w)}: ${mDesc(m, w)}`); return; }
+  if (t.dataset.me) { cfg.me = t.dataset.me; saveLocal(); seenInit(); render(); sync(); return; }
+  if (t.dataset.dd) { const nd = addDays(inDay, +t.dataset.dd); if (nd > today()) return; inDay = nd; render(); return; }
   if (t.dataset.st) {
     const h = readH() ?? 7.5, nv = Math.min(16, Math.max(0, Math.round((h + +t.dataset.st) * 4) / 4));
-    $('hIn').value = String(nv).replace('.', ','); $('input').dataset.v = nv;
-    $('saveE').textContent = ($('saveE').textContent.startsWith('Ändern') ? 'Ändern' : 'Eintragen') + ' · ' + scoreE(nv) + '%';
-    return;
+    $('hIn').value = String(nv).replace('.', ','); $('prev').textContent = scoreE(nv) + '%'; return;
   }
-  if (t.id === 'saveE') {
-    const h = readH(); if (h == null) return toast('Zahl eingeben, z.B. 7,5');
-    const d = editDay || (ptype === 'day' ? pref : today());
-    setVal('e', key(d), h); toast(`${fmtH(h)} · ${scoreE(h)}%`); return;
-  }
+  if (t.id === 'saveE') { const h = readH(); if (h == null) return toast('Zahl eingeben, z.B. 7,5'); setVal('e', key(inDay), h); toast(`😴 ${fmtH(h)} · ${scoreE(h)}%`); return; }
   if (t.dataset.pc != null) {
-    const d = editDay || (ptype === 'day' ? pref : today()), k = key(d), cur = data.p[k];
-    const n = +t.dataset.pc === 0 ? 0 : Math.max(0, (cur || 0) + +t.dataset.pc);
-    if (navigator.vibrate) navigator.vibrate(15);
-    setVal('p', k, n); return;
+    const k = key(inDay), cur = data.p[k], n = +t.dataset.pc === 0 ? 0 : Math.max(0, (cur || 0) + +t.dataset.pc);
+    if (navigator.vibrate) navigator.vibrate(15); setVal('p', k, n); return;
   }
 });
-document.addEventListener('input', e => {
-  if (e.target.id === 'hIn') { const h = readH(); $('input').dataset.v = h ?? ''; if (h != null) $('saveE').textContent = ($('saveE').textContent.startsWith('Ändern') ? 'Ändern' : 'Eintragen') + ' · ' + scoreE(h) + '%'; }
-});
-function setVal(who, k, v) {
-  if (who !== cfg.me) return;
-  data[who][k] = v; cfg.dirty = true; saveLocal(); render(); syncSoon();
+document.addEventListener('input', e => { if (e.target.id === 'hIn') { const h = readH(); if (h != null) $('prev').textContent = scoreE(h) + '%'; } });
+function setVal(who, k, v) { if (who !== cfg.me) return; data[who][k] = v; cfg.dirty = true; saveLocal(); render(); syncSoon(); }
+
+// ================= Aufstieg & neue Medaillen =================
+function seenInit() { if (!cfg.me || cfg.seenRank != null) return; const s = stats(cfg.me); cfg.seenRank = s.rank.idx; cfg.seenMedals = MEDALS.filter(m => m[4](s)).map(m => m[0]); saveLocal(); }
+function checkRewards() {
+  if (!cfg.me || document.querySelector('.ov')) return; seenInit();
+  const s = stats(cfg.me), got = MEDALS.filter(m => m[4](s)).map(m => m[0]), fresh = got.filter(id => !(cfg.seenMedals || []).includes(id));
+  const up = s.rank.idx > cfg.seenRank;
+  cfg.seenRank = s.rank.idx; cfg.seenMedals = got; saveLocal();
+  if (up) overlay(`<div class="pop">${emblem(s.rank.t, 150, s.rank.d)}</div><p style="margin-top:14px">AUFSTIEG</p><h1>${s.rank.name}</h1>`);
+  else if (fresh.length) { const m = MEDALS.find(x => x[0] === fresh[0]); overlay(`<div class="pop">${medalSVG(m, 110)}</div><p style="margin-top:14px">NEUE MEDAILLE</p><h1>${mName(m, cfg.me)}</h1><p>${mDesc(m, cfg.me)}</p>`); }
+}
+function overlay(html) {
+  confetti(); const el = document.createElement('div'); el.className = 'ov';
+  el.innerHTML = `<div>${html}<button class="go ${cfg.me === 'p' ? 'gp' : 'ge'}" style="margin-top:26px;min-width:200px">Weiter</button></div>`;
+  el.querySelector('button').onclick = () => el.remove(); document.body.appendChild(el);
+}
+function confetti() {
+  const c = document.createElement('canvas'); c.className = 'cf'; c.width = innerWidth * 2; c.height = innerHeight * 2; document.body.appendChild(c);
+  const x = c.getContext('2d'), cols = ['#6d7bff', '#a35bff', '#ff7a3d', '#ff3d77', '#ffd75e', '#34d399'];
+  const P = Array.from({ length: 120 }, () => ({ x: c.width / 2, y: c.height * .35, vx: (Math.random() - .5) * 30, vy: -Math.random() * 30 - 8, r: Math.random() * 8 + 6, c: cols[Math.random() * 6 | 0], a: Math.random() * 6 }));
+  let f = 0; (function step() { x.clearRect(0, 0, c.width, c.height); for (const p of P) { p.vy += .9; p.x += p.vx; p.y += p.vy; p.a += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); } if (++f < 110) requestAnimationFrame(step); else c.remove(); })();
 }
 
-$('seg').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  ptype = b.dataset.p; pref = today(); editDay = null;
-  document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b)); render();
-});
-$('prev').onclick = () => { pref = shift(ptype, periodRange(ptype, pref)[0], -1); if (ptype === 'week') pref = periodRange('week', pref)[0]; editDay = null; render(); };
-$('next').onclick = () => { const n = shift(ptype, periodRange(ptype, pref)[0], 1); if (n > today()) { pref = today(); } else pref = n; editDay = null; render(); };
-
-// ---------- Einstellungen ----------
+// ================= Einstellungen =================
 function openCfg() {
   $('cfRepo').value = cfg.repo; $('cfToken').value = cfg.token;
-  document.querySelectorAll('.who button').forEach(b => b.classList.toggle('on', b.dataset.w === cfg.me));
-  $('cfTokState').textContent = cfg.token ? 'Token gespeichert: …' + cfg.token.slice(-4) : 'Noch kein Token';
-  $('cfInfo').innerHTML = cfg.repo && cfg.token ? 'Sync aktiv.' : 'Ohne Sync bleiben die Daten nur auf diesem Handy.';
-  $('dlg').showModal();
+  document.querySelectorAll('#cfWho button').forEach(b => b.classList.toggle('on', b.dataset.w === cfg.me));
+  $('cfTokState').textContent = cfg.token ? '✓ Verbunden · Token …' + cfg.token.slice(-4) : 'Noch nicht verbunden';
+  if (!$('dlg').open) $('dlg').showModal();
 }
 $('gear').onclick = openCfg;
 $('dlgClose').onclick = () => $('dlg').close();
-document.querySelectorAll('.who button').forEach(b => b.onclick = () => { cfg.me = b.dataset.w; saveLocal(); openCfg(); render(); });
+document.querySelectorAll('#cfWho button').forEach(b => b.onclick = () => { cfg.me = b.dataset.w; cfg.seenRank = null; saveLocal(); seenInit(); openCfg(); render(); });
 function setToken(t) {
   cfg.repo = ($('cfRepo').value.trim() || 'Fischeld/battle-data').replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
   cfg.token = t.trim().replace(/\s/g, ''); cfg.sha = null; cfg.dirty = true; saveLocal(); openCfg(); sync(true);
@@ -350,24 +493,19 @@ function setToken(t) {
 $('cfPaste').onclick = async () => {
   try {
     const t = (await navigator.clipboard.readText() || '').trim();
-    if (/join=/.test(t)) { if (applyJoin(t.split('join=')[1])) { $('joinBox').hidden = true; openCfg(); render(); sync(true); } return; }
+    if (/join=/.test(t)) { if (applyJoin(t.split('join=')[1])) { $('joinBox').hidden = true; seenInit(); openCfg(); render(); sync(true); } return; }
     if (!/^(github_pat_|ghp_)/.test(t)) return toast('Kein Token in der Zwischenablage');
     setToken(t);
-  } catch { toast('Einfügen nicht erlaubt – bitte „Von Hand eintippen“'); }
+  } catch { toast('Einfügen nicht erlaubt – „Von Hand eintippen“'); }
 };
-$('cfSave').onclick = () => {
-  cfg.repo = $('cfRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
-  cfg.token = $('cfToken').value.trim(); cfg.sha = null; cfg.dirty = true; saveLocal();
-  sync(true);
-};
+$('cfSave').onclick = () => setToken($('cfToken').value);
 $('cfInvite').onclick = async () => {
-  if (!cfg.repo || !cfg.token) return toast('Erst Repo und Token speichern');
+  if (!cfg.repo || !cfg.token) return toast('Erst Token einfügen');
   const other = cfg.me === 'e' ? 'p' : 'e';
   const link = location.origin + location.pathname + '#join=' + btoa(JSON.stringify({ r: cfg.repo, t: cfg.token, m: other }));
   try { if (navigator.share) await navigator.share({ title: 'Battle', text: 'Schlaf vs. Rauch – dein Link:', url: link }); else { await navigator.clipboard.writeText(link); toast('Link kopiert'); } }
   catch { try { await navigator.clipboard.writeText(link); toast('Link kopiert'); } catch { prompt('Link kopieren:', link); } }
 };
-// Einladungslink: #join=…
 function applyJoin(code) {
   try { const j = JSON.parse(atob(decodeURIComponent(code.trim()))); cfg.repo = j.r; cfg.token = j.t; if (!cfg.me) cfg.me = j.m; cfg.sha = null; cfg.dirty = true; saveLocal(); toast('Verbunden ✓'); return true; }
   catch { toast('Link ungültig'); return false; }
@@ -385,12 +523,13 @@ function applyJoin(code) {
   }
 })();
 
-// ---------- Sync über GitHub (Datei battle.json im Repo) ----------
-let syncing = false, syncErr = '', lastSync = 0, syncTimer = null;
+// ================= Sync über GitHub (Datei battle.json im Repo) =================
+let syncing = false, syncErr = '', syncTimer = null;
 const b64e = s => btoa(unescape(encodeURIComponent(s)));
 const b64d = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ''))));
 function renderSync() {
-  $('syncState').textContent = !(cfg.repo && cfg.token) ? 'offline' : syncing ? '⟳' : syncErr ? '⚠️ ' + syncErr : cfg.dirty ? '●' : '✓';
+  const d = $('dot'), on = cfg.repo && cfg.token;
+  d.className = 'dot ' + (!on ? '' : syncErr ? 'err' : (syncing || cfg.dirty) ? 'wait' : 'ok');
 }
 function syncSoon() { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1200); }
 async function gh(method, body) {
@@ -412,31 +551,36 @@ async function sync(verbose) {
       else if (r.status !== 404) throw new Error(r.status === 401 ? 'Token ungültig' : r.status === 403 ? 'Kein Zugriff' : 'Fehler ' + r.status);
       // Jeder schreibt nur seine eigenen Werte; fremde Werte kommen vom Server.
       const me = cfg.me, other = me === 'e' ? 'p' : 'e';
-      if (me) {
-        data[other] = remote[other] || {};
-        data[me] = Object.assign({}, remote[me] || {}, data[me]);
-      } else { data = { e: remote.e || {}, p: remote.p || {} }; }
+      if (me) { data[other] = remote[other] || {}; data[me] = Object.assign({}, remote[me] || {}, data[me]); }
+      else data = { e: remote.e || {}, p: remote.p || {} };
       const need = me && (cfg.dirty || r.status === 404) && JSON.stringify(data[me]) !== JSON.stringify(remote[me] || {});
       if (!need) { cfg.dirty = false; break; }
       const out = { e: me === 'e' ? data.e : remote.e || {}, p: me === 'p' ? data.p : remote.p || {}, updated: new Date().toISOString() };
       const pr = await gh('PUT', { message: `${me === 'e' ? 'Elias' : 'Paul'}: Eintrag`, content: b64e(JSON.stringify(out, null, 1)), ...(sha ? { sha } : {}) });
       if (pr.ok) { cfg.dirty = false; break; }
-      if (pr.status === 409 || pr.status === 422) continue; // jemand war schneller -> neu laden
+      if (pr.status === 409 || pr.status === 422) continue;
       throw new Error(pr.status === 403 || pr.status === 404 ? 'Token darf nicht schreiben' : 'Fehler ' + pr.status);
     }
-    syncErr = ''; lastSync = Date.now(); if (verbose) toast('Sync ✓');
+    syncErr = ''; if (verbose) toast('Sync ✓');
   } catch (err) {
     syncErr = err.message === 'Failed to fetch' ? 'kein Netz' : err.message; if (verbose) toast(syncErr);
   }
-  syncing = false; saveLocal(); render();
+  syncing = false; saveLocal();
+  if (!document.querySelector('#hIn:focus')) render(); else renderSync();
+  checkRewards();
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (key(today()) !== key(pref) && ptype === 'day' && !editDay) pref = today(); sync(); } });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  if (key(today()) !== lastToday) { lastToday = key(today()); inDay = today(); render(); }
+  sync();
+});
 setInterval(() => { if (!document.hidden) sync(); }, 60000);
+$('dot').onclick = () => toast(!(cfg.repo && cfg.token) ? 'Nicht verbunden' : syncErr ? '⚠️ ' + syncErr : '✓ Synchron');
 
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1800); }
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2400); }
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-render(); sync();
+seenInit(); render(); sync(); checkRewards();
 </script>
 </body>
 </html>

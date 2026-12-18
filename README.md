@@ -33,7 +33,7 @@ Push auf `main` → GitHub Pages. In `sw.js` die Cache-Version (`diaet-vNN`) bei
 
 ## Battle: Schlaf vs. Rauchen (`battle/`)
 
-Eigene kleine App im Unterordner: Elias (Schlaf) gegen Paul (Zigaretten), Tag/Woche/Monat/Jahr.
+Eigene kleine App im Unterordner: Elias (Schlaf) gegen Paul (Zigaretten), Tag/Woche/Monat/Jahr. Tabs: Heute, Battles (Verlauf), Rang (Rang nach Tagessiegen, 16 Medaillen).
 Live: https://fischeld.github.io/Diet-App/battle/ · eigener Service Worker (`battle/sw.js`, Cache `battle-vN` hochzählen).
 
 - Rechnung: 1 Zigarette ≈ 20 Min. Lebenszeit (UCL 2025), 1 Std. unter 8 Std. Schlaf ≈ 20 Min. (Cappuccio 2010: <7 h → +12 % Sterberisiko). 100 % = 0 Schaden, 0 % = 160 Min.
