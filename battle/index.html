@@ -110,8 +110,13 @@ dialog .who{display:flex;gap:8px} .who button{flex:1;padding:12px;border-radius:
   <div class="who"><button data-w="e" class="e">😴 Elias</button><button data-w="p" class="p">🚭 Paul</button></div>
   <label>Sync über GitHub</label>
   <input id="cfRepo" placeholder="Besitzer/Repo, z.B. Fischeld/battle-data" autocapitalize="off" autocorrect="off" spellcheck="false">
-  <input id="cfToken" placeholder="GitHub-Token (github_pat_…)" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:8px" type="password">
-  <div class="row2"><button class="btn" id="cfSave" style="flex:1">Speichern</button><button class="btn" id="cfInvite" style="flex:1">Link für Paul</button></div>
+  <button class="big e" id="cfPaste">📋 Token aus Zwischenablage einfügen</button>
+  <div class="hint" id="cfTokState"></div>
+  <details class="small" style="margin-top:8px"><summary>Von Hand eintippen</summary>
+    <input id="cfToken" placeholder="GitHub-Token (github_pat_…)" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:8px">
+    <button class="btn wide" id="cfSave">Speichern</button>
+  </details>
+  <button class="btn wide" id="cfInvite">Link für Paul</button>
   <p class="small" id="cfInfo"></p>
   <details class="small"><summary>Wie wird gerechnet?</summary>
     <p>Beides wird in verlorene Lebenszeit umgerechnet:</p>
@@ -141,7 +146,7 @@ const scoreP = c => pct(harmP(c));
 // ---------- Daten ----------
 const LS = 'battle-data', LSC = 'battle-cfg';
 let data = load(LS, { e: {}, p: {} });
-let cfg = load(LSC, { me: null, repo: '', token: '', dirty: false, sha: null });
+let cfg = load(LSC, { me: null, repo: 'Fischeld/battle-data', token: '', dirty: false, sha: null });
 function load(k, d) { try { return Object.assign(d, JSON.parse(localStorage.getItem(k)) || {}); } catch { return d; } }
 function saveLocal() { localStorage.setItem(LS, JSON.stringify(data)); localStorage.setItem(LSC, JSON.stringify(cfg)); }
 
@@ -325,12 +330,24 @@ $('next').onclick = () => { const n = shift(ptype, periodRange(ptype, pref)[0], 
 function openCfg() {
   $('cfRepo').value = cfg.repo; $('cfToken').value = cfg.token;
   document.querySelectorAll('.who button').forEach(b => b.classList.toggle('on', b.dataset.w === cfg.me));
+  $('cfTokState').textContent = cfg.token ? 'Token gespeichert: …' + cfg.token.slice(-4) : 'Noch kein Token';
   $('cfInfo').innerHTML = cfg.repo && cfg.token ? 'Sync aktiv.' : 'Ohne Sync bleiben die Daten nur auf diesem Handy.';
   $('dlg').showModal();
 }
 $('gear').onclick = openCfg;
 $('dlgClose').onclick = () => $('dlg').close();
 document.querySelectorAll('.who button').forEach(b => b.onclick = () => { cfg.me = b.dataset.w; saveLocal(); openCfg(); render(); });
+function setToken(t) {
+  cfg.repo = ($('cfRepo').value.trim() || 'Fischeld/battle-data').replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
+  cfg.token = t.trim().replace(/\s/g, ''); cfg.sha = null; cfg.dirty = true; saveLocal(); openCfg(); sync(true);
+}
+$('cfPaste').onclick = async () => {
+  try {
+    const t = (await navigator.clipboard.readText() || '').trim();
+    if (!/^(github_pat_|ghp_)/.test(t)) return toast('Kein Token in der Zwischenablage');
+    setToken(t);
+  } catch { toast('Einfügen nicht erlaubt – bitte „Von Hand eintippen“'); }
+};
 $('cfSave').onclick = () => {
   cfg.repo = $('cfRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '');
   cfg.token = $('cfToken').value.trim(); cfg.sha = null; cfg.dirty = true; saveLocal();
