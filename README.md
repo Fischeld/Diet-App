@@ -30,3 +30,11 @@ python3 tools/builddb.py /tmp/atde.jsonl db
 
 ## Deploy
 Push auf `main` → GitHub Pages. In `sw.js` die Cache-Version (`diaet-vNN`) bei jeder Änderung hochzählen.
+
+## Battle: Schlaf vs. Rauchen (`battle/`)
+
+Eigene kleine App im Unterordner: Elias (Schlaf) gegen Paul (Zigaretten), Tag/Woche/Monat/Jahr.
+Live: https://fischeld.github.io/Diet-App/battle/ · eigener Service Worker (`battle/sw.js`, Cache `battle-vN` hochzählen).
+
+- Rechnung: 1 Zigarette ≈ 20 Min. Lebenszeit (UCL 2025), 1 Std. unter 8 Std. Schlaf ≈ 20 Min. (Cappuccio 2010: <7 h → +12 % Sterberisiko). 100 % = 0 Schaden, 0 % = 160 Min.
+- Sync: Datei `battle.json` in einem privaten Repo (z.B. `Fischeld/battle-data`) über die GitHub-API, Fine-grained-Token mit „Contents: Read and write“ nur für dieses Repo. Jeder schreibt nur seine eigenen Werte. Einladungslink (`#join=…`) in den Einstellungen.
