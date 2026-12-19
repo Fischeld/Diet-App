@@ -164,8 +164,9 @@ canvas.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   </details>
   <button class="btn" id="cfInvite">Einladungslink teilen</button>
   <details class="small" style="margin-top:14px"><summary>Wie wird gerechnet?</summary>
-    <p>🚬 1 Zigarette ≈ 20 Min. Lebenszeit (UCL 2025)<br>😴 1 Std. unter 8 Std. Schlaf ≈ 20 Min. (Meta-Analyse: &lt;7 h = +12 % Sterberisiko)</p>
-    <p><b>1 Zigarette = 1 Std. zu wenig Schlaf = −12,5 %</b></p>
+    <p>😴 Ideal: 7,5 Std. (±15 Min.). Jede Stunde zu wenig <b>oder zu viel</b>: −15 %</p>
+    <p>🚬 Jede Zigarette: −4 %</p>
+    <p>Fairness: 1 Std. danebengeschlafen ≈ 4 Zigaretten.</p>
     <p>Höhere % gewinnt den Tag. Woche/Monat/Jahr: höherer Durchschnitt. Nur Tage, an denen beide eingetragen haben. Rang = Anzahl Tagessiege.</p>
   </details>
   <button class="btn" id="dlgClose">Fertig</button>
@@ -176,12 +177,12 @@ canvas.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 <script>
 'use strict';
 // ================= Regeln =================
-const ZIEL_SCHLAF = 8, MIN_PRO_ZIG = 20, MIN_PRO_STD = 20, NULL_PROZENT = 160;
-const harmE = h => Math.max(0, ZIEL_SCHLAF - h) * MIN_PRO_STD;
-const harmP = c => c * MIN_PRO_ZIG;
-const pct = harm => Math.max(0, Math.round(100 - harm / NULL_PROZENT * 100));
-const scoreE = h => pct(harmE(h));
-const scoreP = c => pct(harmP(c));
+// Schlaf: Ideal 7,5 h (geringstes Risiko liegt bei 7–8 h). Jede Abweichung nach oben ODER unten kostet,
+// ±15 Min. Toleranz. Fairness-Handicap: 1 Std. Abweichung (−15 %) ≈ 4 Zigaretten (je −4 %).
+const IDEAL_SCHLAF = 7.5, TOLERANZ = 0.25, PROZ_PRO_STD = 15, PROZ_PRO_ZIG = 4, MIN_PRO_ZIG = 20;
+const devE = h => Math.max(0, Math.abs(h - IDEAL_SCHLAF) - TOLERANZ);
+const scoreE = h => Math.max(0, Math.round(100 - devE(h) * PROZ_PRO_STD));
+const scoreP = c => Math.max(0, Math.round(100 - c * PROZ_PRO_ZIG));
 const NAME = { e: 'Elias', p: 'Paul' }, FACE = { e: '😴', p: '🚭' }, OTHER = { e: 'p', p: 'e' };
 
 // ================= Daten (gleiche Speicher-Schlüssel wie bisher: battle-data / battle-cfg) =================
@@ -300,7 +301,7 @@ const MEDALS = [
   ['first', '⚔️', 'Erster Sieg', 'Ersten Tag gewonnen', s => s.wins >= 1, 1],
   ['hat', '🎩', 'Hattrick', '3 Tage in Folge gewonnen', s => s.best >= 3, 3],
   ['unst', '🔥', 'Unaufhaltsam', '7 Tage in Folge gewonnen', s => s.best >= 7, 6],
-  ['perf', '💯', w => w === 'e' ? 'Ausgeschlafen' : 'Rauchfrei', w => w === 'e' ? 'Mind. 8 Std. geschlafen' : 'Einen Tag nicht geraucht', s => s.perfect >= 1, 2],
+  ['perf', '💯', w => w === 'e' ? 'Ausgeschlafen' : 'Rauchfrei', w => w === 'e' ? 'Ideal geschlafen (7¼–7¾ h)' : 'Einen Tag nicht geraucht', s => s.perfect >= 1, 2],
   ['pweek', '🌟', 'Perfekte Woche', 'Mo–So jeden Tag 100 %', s => s.perfWeek, 7],
   ['dom', '💥', 'Dominanz', 'Tag mit 50 %+ Vorsprung gewonnen', s => s.dom >= 1, 4],
   ['wk', '📅', 'Wochensieger', 'Eine Woche gewonnen', s => s.W.week >= 1, 3],

@@ -36,5 +36,5 @@ Push auf `main` → GitHub Pages. In `sw.js` die Cache-Version (`diaet-vNN`) bei
 Eigene kleine App im Unterordner: Elias (Schlaf) gegen Paul (Zigaretten), Tag/Woche/Monat/Jahr. Tabs: Heute, Battles (Verlauf), Rang (Rang nach Tagessiegen, 16 Medaillen).
 Live: https://fischeld.github.io/Diet-App/battle/ · eigener Service Worker (`battle/sw.js`, Cache `battle-vN` hochzählen).
 
-- Rechnung: 1 Zigarette ≈ 20 Min. Lebenszeit (UCL 2025), 1 Std. unter 8 Std. Schlaf ≈ 20 Min. (Cappuccio 2010: <7 h → +12 % Sterberisiko). 100 % = 0 Schaden, 0 % = 160 Min.
+- Rechnung (seit 2026-12-19, fairer für Paul): Schlaf ideal 7,5 h ±15 Min., jede Stunde Abweichung (drüber oder drunter) −15 %; jede Zigarette −4 %.
 - Sync: Datei `battle.json` in einem privaten Repo (z.B. `Fischeld/battle-data`) über die GitHub-API, Fine-grained-Token mit „Contents: Read and write“ nur für dieses Repo. Jeder schreibt nur seine eigenen Werte. Einladungslink (`#join=…`) in den Einstellungen.

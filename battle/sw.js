@@ -1,5 +1,5 @@
 // Service Worker: offline-fähig, "Network first" (online immer neueste Version).
-const CACHE = 'battle-v5';
+const CACHE = 'battle-v6';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
