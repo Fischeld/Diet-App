@@ -169,7 +169,7 @@ canvas.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <details class="small" style="margin-top:14px"><summary>Wie wird gerechnet?</summary>
     <p>😴 Ideal: 7:15 bis 8:00 Std. Jede Stunde zu wenig <b>oder zu viel</b>: −15 %</p>
     <p>🌙 Nach Mitternacht eingeschlafen: −2 % pro Stunde (max. −10 %)</p>
-    <p>🚬 1. Zigarette −8 %, jede weitere 2 % mehr (−8, −10, −12 …). 5 Zigaretten = −60 %</p>
+    <p>🚬 1. Zigarette −4 %, jede weitere 2 % mehr (−4, −6, −8 …). 5 Zigaretten = −40 %</p>
     <p>Höhere % gewinnt den Tag. Woche/Monat/Jahr: höherer Durchschnitt. Nur Tage, an denen beide eingetragen haben. Rang = Anzahl Tagessiege.</p>
   </details>
   <button class="btn" id="dlgClose">Fertig</button>
@@ -195,8 +195,8 @@ const latePen = v => Math.min(SPAET_MAX, lateOf(v) * PROZ_PRO_STD_SPAET);
 const scoreE = v => Math.max(0, Math.round(100 - devE(hoursOf(v)) * PROZ_PRO_STD - latePen(v)));
 const mkSleep = (s, w) => ({ s, w, h: (((toMin(w) - toMin(s)) % 1440) + 1440) % 1440 / 60 });
 const showE = v => typeof v === 'number' ? fmtH(v) : `${v.s}–${v.w}`;
-// Steigend: 1. Zigarette −8 %, jede weitere 2 % mehr als die davor (8, 10, 12, …) -> Summe = c² + 7c
-const penP = c => c * c + 7 * c;
+// Steigend: 1. Zigarette −4 %, jede weitere 2 % mehr als die davor (4, 6, 8, …) -> Summe = c² + 3c (5 Zig. = −40 %)
+const penP = c => c * c + 3 * c;
 const scoreP = c => Math.max(0, Math.round(100 - penP(c)));
 const NAME = { e: 'Elias', p: 'Paul' }, FACE = { e: '😴', p: '🚭' }, OTHER = { e: 'p', p: 'e' };
 
