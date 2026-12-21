@@ -169,8 +169,7 @@ canvas.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <details class="small" style="margin-top:14px"><summary>Wie wird gerechnet?</summary>
     <p>😴 Ideal: 7:15 bis 8:00 Std. Jede Stunde zu wenig <b>oder zu viel</b>: −15 %</p>
     <p>🌙 Nach Mitternacht eingeschlafen: −2 % pro Stunde (max. −10 %)</p>
-    <p>🚬 Jede Zigarette: −4 %</p>
-    <p>Fairness: 1 Std. danebengeschlafen ≈ 4 Zigaretten.</p>
+    <p>🚬 1. Zigarette −8 %, jede weitere 2 % mehr (−8, −10, −12 …). 5 Zigaretten = −60 %</p>
     <p>Höhere % gewinnt den Tag. Woche/Monat/Jahr: höherer Durchschnitt. Nur Tage, an denen beide eingetragen haben. Rang = Anzahl Tagessiege.</p>
   </details>
   <button class="btn" id="dlgClose">Fertig</button>
@@ -182,8 +181,8 @@ canvas.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 'use strict';
 // ================= Regeln =================
 // Schlaf: idealer Bereich 7:15–8:00 h (Elias' Wahl). Jede Abweichung nach oben ODER unten kostet.
-// Fairness-Handicap: 1 Std. Abweichung (−15 %) ≈ 4 Zigaretten (je −4 %).
-const IDEAL_VON = 7.25, IDEAL_BIS = 8, PROZ_PRO_STD = 15, PROZ_PRO_ZIG = 4, MIN_PRO_ZIG = 20;
+// Fairness-Handicap: 1 Std. Abweichung kostet −15 %.
+const IDEAL_VON = 7.25, IDEAL_BIS = 8, PROZ_PRO_STD = 15, MIN_PRO_ZIG = 20;
 const devE = h => h < IDEAL_VON ? IDEAL_VON - h : h > IDEAL_BIS ? h - IDEAL_BIS : 0;
 // Schlafenszeit: Einschlafen nach Mitternacht kostet leicht, 2 % pro Stunde (max. 10 %). 22:00–6:00 und 0:00–8:00 = perfekt.
 const PROZ_PRO_STD_SPAET = 2, SPAET_MAX = 10;
@@ -196,7 +195,9 @@ const latePen = v => Math.min(SPAET_MAX, lateOf(v) * PROZ_PRO_STD_SPAET);
 const scoreE = v => Math.max(0, Math.round(100 - devE(hoursOf(v)) * PROZ_PRO_STD - latePen(v)));
 const mkSleep = (s, w) => ({ s, w, h: (((toMin(w) - toMin(s)) % 1440) + 1440) % 1440 / 60 });
 const showE = v => typeof v === 'number' ? fmtH(v) : `${v.s}–${v.w}`;
-const scoreP = c => Math.max(0, Math.round(100 - c * PROZ_PRO_ZIG));
+// Steigend: 1. Zigarette −8 %, jede weitere 2 % mehr als die davor (8, 10, 12, …) -> Summe = c² + 7c
+const penP = c => c * c + 7 * c;
+const scoreP = c => Math.max(0, Math.round(100 - penP(c)));
 const NAME = { e: 'Elias', p: 'Paul' }, FACE = { e: '😴', p: '🚭' }, OTHER = { e: 'p', p: 'e' };
 
 // ================= Daten (gleiche Speicher-Schlüssel wie bisher: battle-data / battle-cfg) =================
@@ -403,7 +404,7 @@ function vInput() {
   return `<h2>Dein Eintrag</h2><div class="card act">${nav('🚬 Zigaretten')}
     <div class="big num tp">${c == null ? '–' : c}</div>
     <div class="row"><button class="go dark" style="flex:.45" data-pc="-1">−1</button><button class="go gp" data-pc="1">+1 🚬</button></div>
-    ${c == null ? '<button class="go ok" data-pc="0">Rauchfrei ✓</button>' : `<div class="hint">${scoreP(c)}% · ${c === 0 ? 'rauchfrei 💪' : '−' + c * MIN_PRO_ZIG + ' Min. Lebenszeit'}</div>`}</div>`;
+    ${c == null ? '<button class="go ok" data-pc="0">Rauchfrei ✓</button>' : `<div class="hint">${scoreP(c)}% · ${c === 0 ? 'rauchfrei 💪' : '−' + c * MIN_PRO_ZIG + ' Min. Lebenszeit'} · nächste −${penP(c + 1) - penP(c)} %</div>`}</div>`;
 }
 
 function rankCard(w, s, compact) {
