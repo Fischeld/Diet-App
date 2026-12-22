@@ -36,5 +36,5 @@ Push auf `main` → GitHub Pages. In `sw.js` die Cache-Version (`diaet-vNN`) bei
 Eigene kleine App im Unterordner: Elias (Schlaf) gegen Paul (Zigaretten), Tag/Woche/Monat/Jahr. Tabs: Heute, Battles (Verlauf), Rang (Rang nach Tagessiegen, 16 Medaillen).
 Live: https://fischeld.github.io/Diet-App/battle/ · eigener Service Worker (`battle/sw.js`, Cache `battle-vN` hochzählen).
 
-- Rechnung (seit 2026-12-19, fairer für Paul): Schlaf ideal 7:15–8:00 h, jede Stunde Abweichung (drüber oder drunter) −15 %; Zigaretten steigend: 1. −7 %, jede weitere 0,5 % mehr (5 Zig. = −40 %). Elias trägt Einschlaf- und Aufwachzeit ein; Einschlafen nach Mitternacht −2 %/Std. (max. −10 %).
+- Rechnung (seit 2026-12-19, fairer für Paul): Schlaf ideal 7:15–8:00 h, jede Stunde Abweichung (drüber oder drunter) −15 %; Zigaretten steigend: 1. −5 %, jede weitere 0,5 % mehr (5 Zig. = −30 %). Elias trägt Einschlaf- und Aufwachzeit ein; Einschlafen nach Mitternacht −2 %/Std. (max. −10 %).
 - Sync: Datei `battle.json` in einem privaten Repo (z.B. `Fischeld/battle-data`) über die GitHub-API, Fine-grained-Token mit „Contents: Read and write“ nur für dieses Repo. Jeder schreibt nur seine eigenen Werte. Einladungslink (`#join=…`) in den Einstellungen.
