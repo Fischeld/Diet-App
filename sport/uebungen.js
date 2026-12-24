@@ -1,0 +1,109 @@
+// Übungen und Trainingspläne. Regeln für alles hier: Rücken gerade, kein Beugen oder Verdrehen der Wirbelsäule,
+// kein Springen, kein Liegen am Boden, keine Gewichte, immer ein fester Halt, ruhig weiteratmen.
+// kamera: [Winkel°, Höhe°, Mitte y, sichtbare Höhe m]. phasen: k = Zielhaltung, d = Sekunden, t = Ansage.
+const LR = (hin, halt, zur, h, z) => [1, -1].flatMap(s => [{ t: hin, k: 1, von: 0, d: h, s }, ...(z ? [{ t: halt, k: 1, d: z, s }] : []), { t: zur, k: 0, von: 1, d: h + .5, s }, { t: 'Kurz stehen', k: 0, d: .7, s }]);
+export const ORTE = { stuhl: ['🪑', 'Fester Stuhl'], theke: ['🍳', 'Küchenzeile'], wand: ['🧱', 'Freie Wand'] };
+
+export const UEBUNGEN = {
+  marschSitz: { name: 'Im Sitzen marschieren', ort: 'stuhl', pose: 'marschSitz', bereiche: ['beine', 'kreis'], muskel: ['schenkel'], einseitig: true, wdh: 10, kamera: [58, 8, .72, 1.65], pfeil: { an: 'knie#', weg: [.1, .2] },
+    schritte: ['Setz dich aufrecht auf den Stuhl.', 'Halte dich links und rechts am Sitz fest.', 'Heb ein Knie ein kleines Stück. Dann das andere.'], achte: 'Rücken bleibt gerade', nicht: 'Nicht nach hinten lehnen',
+    phasen: [1, -1].flatMap(s => [{ t: s > 0 ? 'Linkes Knie hoch' : 'Rechtes Knie hoch', k: 1, von: 0, d: 1.4, s }, { t: 'Langsam runter', k: 0, von: 1, d: 1.6, s }]) },
+  fusswippe: { name: 'Fußwippe', ort: 'stuhl', pose: 'fusswippe', bereiche: ['kreis'], muskel: ['wade'], wdh: 6, kamera: [62, 7, .66, 1.6], pfeil: null,
+    schritte: ['Setz dich aufrecht hin. Beide Füße am Boden.', 'Heb beide Fersen. Die Zehen bleiben unten.', 'Dann Fersen runter und die Zehen heben.'], achte: 'Langsam und gleichmäßig', nicht: 'Beine nicht überkreuzen',
+    phasen: [{ t: 'Fersen hoch', k: 1, d: 2, pfeil: { an: 'ferseL', weg: [.17, .02] } }, { t: 'Halten', k: 1, d: 1 }, { t: 'Zehen hoch', k: -1, d: 2.4, pfeil: { an: 'zeheL', weg: [-.02, .17] } }, { t: 'Halten', k: -1, d: 1 }] },
+  schultern: { name: 'Schultern kreisen', ort: 'stuhl', pose: 'schultern', bereiche: ['ruecken'], muskel: ['ruecken'], wdh: 8, linear: true, kamera: [128, 10, .82, 1.45], pfeil: { an: 'schulterL', weg: [.17, .08] },
+    schritte: ['Setz dich aufrecht hin. Hände auf die Oberschenkel.', 'Zieh die Schultern sanft hoch.', 'Kreise sie nach hinten und lass sie sinken.'], achte: 'Klein und locker kreisen', nicht: 'Den Kopf nicht kreisen',
+    phasen: [{ t: 'Schultern hoch', k: .4, von: 0, d: 1.6 }, { t: 'Nach hinten', k: .7, d: 1.4 }, { t: 'Sinken lassen', k: 1, d: 1.6 }, { t: 'Locker', k: 0, von: 0, d: .6 }] },
+  aufstehen: { name: 'Aufstehen und hinsetzen', ort: 'stuhl', pose: 'aufstehen', bereiche: ['beine', 'knochen', 'gleich'], muskel: ['schenkel'], wdh: 4, kamera: [68, 7, .86, 1.95, .12], pfeil: { an: 'hip', weg: [-.38, .12] },
+    schritte: ['Stell den Stuhl mit der Lehne an die Wand. Rutsch nach vorne.', 'Stütz die Hände auf die Oberschenkel. Rücken gerade.', 'Steh langsam auf. Setz dich langsam wieder hin.'], achte: 'Beim Aufstehen ausatmen', nicht: 'Nicht auf den Stuhl plumpsen',
+    phasen: [{ t: 'Langsam aufstehen', k: 1, d: 3 }, { t: 'Gerade stehen', k: 1, d: 1.5 }, { t: 'Langsam hinsetzen', k: 0, d: 3.5 }, { t: 'Kurz ausruhen', k: 0, d: 2 }] },
+  schulterblatt: { name: 'Schulterblätter zusammen', ort: 'stuhl', pose: 'schulterblatt', bereiche: ['ruecken'], muskel: ['ruecken'], wdh: 4, kamera: [142, 12, .84, 1.45], pfeil: { an: 'ellbogenL', weg: [.12, .12] },
+    schritte: ['Setz dich aufrecht hin. Ellbogen angewinkelt.', 'Zieh die Ellbogen sanft nach hinten.', 'Halte kurz. Dann wieder locker lassen.'], achte: 'Brust auf, Schultern tief', nicht: 'Kein Hohlkreuz machen',
+    phasen: [{ t: 'Ellbogen zurück', k: 1, d: 2 }, { t: 'Halten, weiteratmen', k: 1, d: 4 }, { t: 'Locker lassen', k: 0, d: 2 }, { t: 'Pause', k: 0, d: 2 }] },
+  fersen: { name: 'Fersen heben', ort: 'theke', pose: 'fersen', bereiche: ['beine', 'kreis', 'knochen'], muskel: ['wade'], wdh: 5, kamera: [118, 7, .84, 1.95], pfeil: { an: 'ferseL', weg: [.17, .02] },
+    schritte: ['Stell dich vor die Küchenzeile.', 'Halte dich mit beiden Händen fest.', 'Heb beide Fersen. Langsam wieder senken.'], achte: 'Hände bleiben am Halt', nicht: 'Nicht wippen oder fallen lassen',
+    phasen: [{ t: 'Fersen hoch', k: 1, d: 2 }, { t: 'Oben halten', k: 1, d: 2 }, { t: 'Langsam runter', k: 0, d: 3 }, { t: 'Kurz stehen', k: 0, d: 1 }] },
+  wand: { name: 'Von der Wand abdrücken', ort: 'wand', pose: 'wand', bereiche: ['arme', 'knochen'], muskel: ['arme'], wdh: 5, kamera: [104, 6, .86, 1.95, .28], pfeil: { an: 'schulterL', weg: [.3, .05] },
+    schritte: ['Stell dich eine Armlänge vor die Wand.', 'Hände in Brusthöhe flach an die Wand.', 'Beug die Arme langsam. Drück dich sanft zurück.'], achte: 'Körper bleibt gerade wie ein Brett', nicht: 'Nicht die Luft anhalten',
+    phasen: [{ t: 'Langsam zur Wand', k: 1, d: 3 }, { t: 'Wegdrücken, ausatmen', k: 0, d: 3 }, { t: 'Kurz stehen', k: 0, d: 2 }] },
+  beinSeite: { name: 'Bein zur Seite', ort: 'theke', pose: 'beinSeite', bereiche: ['beine', 'gleich', 'knochen'], muskel: ['schenkel'], einseitig: true, wdh: 6, kamera: [168, 7, .84, 1.95], pfeil: { an: 'fuss#', weg: [0, .2] },
+    schritte: ['Stell dich vor die Küchenzeile. Beide Hände halten fest.', 'Heb ein Bein ein kleines Stück zur Seite.', 'Langsam zurück. Dann das andere Bein.'], achte: 'Oberkörper bleibt aufrecht', nicht: 'Nicht zur Seite kippen',
+    phasen: LR('Bein zur Seite', 'Kurz halten', 'Langsam zurück', 2, 1) },
+  beinHinten: { name: 'Bein nach hinten', ort: 'theke', pose: 'beinHinten', bereiche: ['beine', 'ruecken', 'gleich'], muskel: ['schenkel'], einseitig: true, wdh: 6, kamera: [108, 7, .84, 1.95], pfeil: { an: 'fuss#', weg: [0, .22] },
+    schritte: ['Stell dich vor die Küchenzeile. Beide Hände halten fest.', 'Schieb ein Bein ein kleines Stück nach hinten.', 'Langsam zurück. Dann das andere Bein.'], achte: 'Rücken bleibt aufrecht', nicht: 'Nicht nach vorne beugen',
+    phasen: LR('Bein nach hinten', 'Kurz halten', 'Langsam zurück', 2, 1) },
+  kniestrecken: { name: 'Knie strecken', ort: 'stuhl', pose: 'kniestrecken', bereiche: ['beine'], muskel: ['schenkel'], einseitig: true, wdh: 6, kamera: [62, 7, .7, 1.65, .15], pfeil: { an: 'fuss#', weg: [.02, .2] },
+    schritte: ['Setz dich aufrecht hin. Halte dich am Sitz fest.', 'Streck ein Bein langsam nach vorne.', 'Langsam absenken. Dann das andere Bein.'], achte: 'Rücken bleibt gerade', nicht: 'Nicht nach hinten lehnen',
+    phasen: LR('Bein strecken', 'Kurz halten', 'Langsam senken', 2, 1).map(p => p.t === 'Kurz stehen' ? { ...p, t: 'Kurz ausruhen' } : p) },
+  sicherStehen: { name: 'Sicher stehen', ort: 'theke', pose: 'sicherStehen', bereiche: ['gleich'], muskel: ['wade'], wdh: 2, kamera: [-38, 9, .84, 1.95], pfeil: null,
+    schritte: ['Stell dich seitlich an die Küchenzeile. Eine Hand hält fest.', 'Stell einen Fuß ein Stück vor den anderen.', 'Ruhig stehen bleiben. Dann Füße tauschen.'], achte: 'Hand bleibt am Halt', nicht: 'Nicht die Augen schließen',
+    phasen: [{ t: 'Ruhig stehen', k: 1, von: 1, d: 17 }, { t: 'Füße tauschen', k: -1, d: 3 }, { t: 'Ruhig stehen', k: -1, d: 17 }, { t: 'Füße tauschen', k: 1, d: 3 }] },
+  gehen: { name: 'Gehen am Platz', ort: 'theke', pose: 'gehen', bereiche: ['kreis', 'beine', 'gleich'], muskel: ['schenkel'], einseitig: true, wdh: 16, kamera: [-52, 8, .84, 1.95], pfeil: { an: 'knie#', weg: [.02, .2] },
+    schritte: ['Stell dich seitlich an die Küchenzeile.', 'Eine Hand hält immer fest.', 'Heb die Füße abwechselnd ein kleines Stück.'], achte: 'Leise und ruhig auftreten', nicht: 'Nicht stampfen',
+    phasen: [1, -1].flatMap(s => [{ t: 'Ruhig gehen', k: 1, von: 0, d: 1.1, s }, { t: 'Ruhig gehen', k: 0, von: 1, d: 1.1, s }]) },
+  gewicht: { name: 'Gewicht verlagern', ort: 'theke', pose: 'gewicht', bereiche: ['gleich', 'beine'], muskel: ['schenkel'], wdh: 5, kamera: [172, 7, .84, 1.95], pfeil: { an: 'hip', weg: [0, .1] },
+    schritte: ['Stell dich breitbeinig vor die Küchenzeile.', 'Halte dich mit beiden Händen fest.', 'Schieb dein Gewicht langsam von Bein zu Bein.'], achte: 'Beide Füße bleiben am Boden', nicht: 'Den Oberkörper nicht verdrehen',
+    phasen: [{ t: 'Langsam nach links', k: 1, d: 2.5 }, { t: 'Kurz bleiben', k: 1, d: 1.2 }, { t: 'Langsam nach rechts', k: -1, d: 2.5 }, { t: 'Kurz bleiben', k: -1, d: 1.2 }] },
+  miniKnie: { name: 'Kleine Kniebeuge', ort: 'theke', pose: 'miniKnie', bereiche: ['beine'], muskel: ['schenkel'], wdh: 5, kamera: [112, 7, .84, 1.95], pfeil: { an: 'hip', weg: [-.26, .05] },
+    schritte: ['Stell dich vor die Küchenzeile. Beide Hände halten fest.', 'Geh nur eine Handbreit in die Knie.', 'Drück dich langsam wieder hoch.'], achte: 'Rücken bleibt gerade', nicht: 'Nicht tief gehen',
+    phasen: [{ t: 'Ein kleines Stück runter', k: 1, d: 2.5 }, { t: 'Langsam hoch, ausatmen', k: 0, d: 2.5 }, { t: 'Gerade stehen', k: 0, d: 2 }] },
+  bauchWand: { name: 'Bauch sanft anspannen', ort: 'wand', pose: 'bauchWand', bereiche: ['ruecken'], muskel: ['bauch'], halte: true, wdh: 4, kamera: [48, 7, .86, 1.95], pfeil: null,
+    schritte: ['Lehn dich mit dem Rücken an die Wand.', 'Leg die Hände auf den Bauch.', 'Spann den Bauch leicht an. Dann wieder locker.'], achte: 'Dabei ruhig weiteratmen', nicht: 'Nicht pressen, nicht die Luft anhalten',
+    phasen: [{ t: 'Bauch leicht anspannen', k: 1, d: 1.5 }, { t: 'Halten, weiteratmen', k: 1, d: 4 }, { t: 'Locker lassen', k: 0, d: 1.5 }, { t: 'Ausruhen', k: 0, d: 2.5 }] },
+  seitSchritt: { name: 'Schritt zur Seite', ort: 'theke', pose: 'seitSchritt', bereiche: ['beine', 'gleich', 'kreis'], muskel: ['schenkel'], einseitig: true, wdh: 8, kamera: [172, 7, .84, 1.95], pfeil: { an: 'fuss#', weg: [0, .2] },
+    schritte: ['Stell dich vor die Küchenzeile. Beide Hände halten fest.', 'Mach einen kleinen Schritt zur Seite.', 'Langsam zurück. Dann zur anderen Seite.'], achte: 'Kleine, leise Schritte', nicht: 'Die Füße nicht überkreuzen',
+    phasen: [1, -1].flatMap(s => [{ t: s > 0 ? 'Schritt nach links' : 'Schritt nach rechts', k: 1, von: 0, d: 2, s }, { t: 'Langsam zurück', k: 0, von: 1, d: 2, s }, { t: 'Kurz stehen', k: 0, d: 1, s }]) },
+  ferseTippen: { name: 'Ferse nach vorne tippen', ort: 'theke', pose: 'ferseTippen', bereiche: ['kreis', 'gleich', 'beine'], muskel: ['wade'], einseitig: true, wdh: 10, kamera: [-52, 8, .84, 1.95], pfeil: { an: 'fuss#', weg: [0, .22] },
+    schritte: ['Stell dich seitlich an die Küchenzeile. Eine Hand hält fest.', 'Tipp eine Ferse vorne auf den Boden.', 'Zurück. Dann die andere Ferse.'], achte: 'Hand bleibt am Halt', nicht: 'Nicht stampfen',
+    phasen: [1, -1].flatMap(s => [{ t: 'Ferse nach vorne', k: 1, von: 0, d: 1.7, s }, { t: 'Zurück', k: 0, von: 1, d: 1.7, s }, { t: 'Kurz stehen', k: 0, d: .6, s }]) },
+  ferseHeben: { name: 'Ferse nach hinten heben', ort: 'theke', pose: 'ferseHeben', bereiche: ['beine', 'gleich'], muskel: ['schenkel'], einseitig: true, wdh: 6, kamera: [112, 7, .84, 1.95], pfeil: { an: 'fuss#', weg: [.14, .12] },
+    schritte: ['Stell dich vor die Küchenzeile. Beide Hände halten fest.', 'Heb eine Ferse langsam nach hinten hoch.', 'Langsam senken. Dann das andere Bein.'], achte: 'Die Knie bleiben nebeneinander', nicht: 'Kein Hohlkreuz machen',
+    phasen: LR('Ferse hoch', 'Kurz halten', 'Langsam senken', 2, 1) },
+  poSpannen: { name: 'Po anspannen', ort: 'theke', pose: 'poSpannen', bereiche: ['beine', 'ruecken'], muskel: ['po', 'schenkel'], halte: true, wdh: 4, kamera: [148, 8, .84, 1.95], pfeil: null,
+    schritte: ['Stell dich gerade vor die Küchenzeile.', 'Halte dich mit beiden Händen fest.', 'Spann den Po leicht an. Dann wieder locker.'], achte: 'Dabei ruhig weiteratmen', nicht: 'Nicht die Luft anhalten',
+    phasen: [{ t: 'Po leicht anspannen', k: 1, d: 1.5 }, { t: 'Halten, weiteratmen', k: 1, d: 4 }, { t: 'Locker lassen', k: 0, d: 1.5 }, { t: 'Ausruhen', k: 0, d: 2.5 }] },
+  haendeDruck: { name: 'Hände zusammendrücken', ort: 'stuhl', pose: 'haendeDruck', bereiche: ['arme'], muskel: ['arme'], halte: true, wdh: 4, kamera: [36, 9, .82, 1.45], pfeil: null,
+    schritte: ['Setz dich aufrecht hin.', 'Leg die Handflächen vor der Brust aneinander.', 'Drück sanft zusammen. Dann wieder locker.'], achte: 'Dabei ruhig weiteratmen', nicht: 'Nicht pressen, nicht die Luft anhalten',
+    phasen: [{ t: 'Sanft drücken', k: 1, d: 1.5 }, { t: 'Halten, weiteratmen', k: 1, d: 4 }, { t: 'Locker lassen', k: 0, d: 1.5 }, { t: 'Ausruhen', k: 0, d: 2.5 }] },
+  armeHeben: { name: 'Arme nach vorne heben', ort: 'stuhl', pose: 'armeHeben', bereiche: ['arme', 'ruecken'], muskel: ['arme'], wdh: 5, kamera: [62, 8, .8, 1.6, .15], pfeil: { an: 'handL', weg: [-.02, .2] },
+    schritte: ['Setz dich aufrecht hin.', 'Heb beide Arme langsam nach vorne.', 'Nur bis Schulterhöhe. Langsam senken.'], achte: 'Schultern bleiben tief', nicht: 'Nicht höher als die Schultern',
+    phasen: [{ t: 'Arme langsam hoch', k: 1, d: 2.5 }, { t: 'Kurz halten', k: 1, d: 1 }, { t: 'Langsam senken', k: 0, d: 2.5 }, { t: 'Ausruhen', k: 0, d: 2 }] },
+  atmen: { name: 'Ruhig atmen', ort: 'stuhl', pose: 'atmen', bereiche: ['atem'], muskel: ['bauch'], halte: true, wdh: 4, kamera: [40, 8, .74, 1.6], pfeil: null,
+    schritte: ['Setz dich aufrecht und bequem hin.', 'Leg die Hände auf den Bauch.', 'Atme ruhig ein und lange aus.'], achte: 'Ganz ohne Anstrengung', nicht: 'Nicht die Luft anhalten',
+    phasen: [{ t: 'Einatmen', k: 1, d: 4 }, { t: 'Langsam ausatmen', k: 0, d: 6 }] }
+};
+
+// 16 × (35 s ansehen und ausruhen + 40 s bewegen) = genau 20 Minuten
+export const RUHE = 35, AKTIV = 40, WOCHENZIEL = 3;
+// Jeder Platz im Training hat eine Auswahl gleichwertiger Übungen. Von Training zu Training wird weitergedreht.
+// Die Plätze sind nach Ort sortiert, damit niemand hin- und herlaufen muss.
+const PLAETZE = {
+  g: [['marschSitz'], ['fusswippe', 'schultern', 'armeHeben'], ['schultern', 'armeHeben', 'fusswippe'], ['aufstehen'], ['schulterblatt', 'haendeDruck'],
+    ['fersen'], ['beinSeite', 'beinHinten', 'ferseHeben'], ['beinHinten', 'ferseHeben', 'beinSeite'], ['gewicht', 'seitSchritt', 'poSpannen', 'ferseTippen'],
+    ['wand'], ['bauchWand', 'wand'],
+    ['sicherStehen', 'miniKnie', 'gehen'],
+    ['aufstehen', 'kniestrecken'], ['haendeDruck', 'schulterblatt'], ['kniestrecken', 'armeHeben', 'marschSitz'], ['atmen']],
+  f: [['gehen'], ['gewicht', 'seitSchritt', 'ferseTippen'], ['fersen'], ['miniKnie', 'beinSeite'], ['beinSeite', 'ferseHeben', 'poSpannen'],
+    ['wand'], ['bauchWand'],
+    ['ferseTippen', 'gehen', 'seitSchritt'], ['fersen'], ['poSpannen', 'miniKnie', 'gewicht'], ['ferseHeben', 'seitSchritt', 'beinSeite', 'miniKnie'],
+    ['wand', 'bauchWand'],
+    ['schulterblatt', 'haendeDruck'], ['schultern', 'armeHeben'], ['fusswippe'], ['atmen']]
+};
+export function plan(wer, nr) { // nr = Anzahl bisheriger Trainings
+  const raus = [];
+  PLAETZE[wer].forEach((p, platz) => {
+    const dreh = p.map((_, i) => p[(nr + i + Math.floor(nr / 3) * (platz % 4)) % p.length]);
+    raus.push(dreh.find(x => !raus.includes(x)) || dreh.find(x => x !== raus.at(-1)) || dreh[0]);
+  });
+  return raus;
+}
+export const ALLE = Object.fromEntries(Object.entries(PLAETZE).map(([w, p]) => [w, [...new Set(p.flat())]]));
+export const BEREICHE = {
+  beine: ['🦵', 'Starke Beine', 'Hilft beim Aufstehen und Stiegensteigen'],
+  ruecken: ['🧍', 'Aufrechter Rücken', 'Rumpf und Haltung werden gestützt'],
+  arme: ['💪', 'Arme und Brust', 'Hilft beim Tragen und Abstützen'],
+  knochen: ['🦴', 'Knochen', 'Arbeitende Muskeln sind ein guter Reiz für Knochen'],
+  gleich: ['⚖️', 'Gleichgewicht', 'Hilft, Stürze zu vermeiden'],
+  kreis: ['❤️', 'Blutfluss', 'Die Wadenmuskeln pumpen das Blut nach oben'],
+  atem: ['🌬️', 'Atem und Ruhe', 'Ruhiger Ausklang für Herz und Kopf']
+};
