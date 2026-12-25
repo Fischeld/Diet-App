@@ -1,6 +1,6 @@
 // Service Worker: offline-fähig, "Network first" (online immer neueste Version).
-const CACHE = 'sport-v1';
-const FILES = ['./', 'index.html', 'manifest.json', 'app.js', 'uebungen.js', 'figur.js', 'three.min.js', 'icon-180.png', 'icon-512.png'];
+const CACHE = 'sport-v2';
+const FILES = ['./', 'index.html', 'manifest.json', 'app.js', 'uebungen.js', 'stimme.json', 'stimme.mp3', 'figur.js', 'three.min.js', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

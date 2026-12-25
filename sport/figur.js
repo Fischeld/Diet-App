@@ -10,8 +10,8 @@ const OBERARM = .27, UNTERARM = .24, OBERSCHENKEL = .42, UNTERSCHENKEL = .41, KN
 const ORANGE = new T.Color('#ff7a00');
 
 export const LOOK = {
-  g: { hemd: '#b8336f', hose: '#33415c', haar: '#d9d6d2', haut: '#e9b796', schuh: '#f7f7f7', frisur: 'bob' },
-  f: { hemd: '#1f66b5', hose: '#4a4f57', haar: '#b9bcc0', haut: '#e3ab88', schuh: '#30343a', frisur: 'kurz' }
+  g: { hemd: '#ff4f8b', hose: '#7f8da3', haar: '#d9d6d2', haut: '#e9b796', schuh: '#f7f7f7', frisur: 'bob' },
+  f: { hemd: '#2f95ff', hose: '#8a93a0', haar: '#b9bcc0', haut: '#e3ab88', schuh: '#f2f4f7', frisur: 'kurz' }
 };
 
 // ---------- Haltungen: k = 0..1 (Bewegung), s = 1 links / -1 rechts ----------
@@ -138,11 +138,11 @@ export class Buehne {
     const r = this.r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
     r.outputColorSpace = T.SRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
     const s = this.s = new T.Scene(); this.cam = new T.PerspectiveCamera(26, 1, .1, 30);
-    s.add(new T.HemisphereLight('#ffffff', '#b9c4d0', 2.1));
+    s.add(new T.HemisphereLight('#ffffff', '#5a6675', 1.9));
     this.licht = new T.DirectionalLight('#ffffff', 2.2); this.licht.castShadow = true; this.licht.shadow.mapSize.set(1024, 1024); this.licht.shadow.radius = 5;
     Object.assign(this.licht.shadow.camera, { left: -1.6, right: 1.6, top: 2.2, bottom: -1.2, near: .5, far: 9 }); this.licht.shadow.bias = -.0006; this.licht.shadow.normalBias = .02;
     s.add(this.licht, this.licht.target);
-    const boden = new T.Mesh(new T.CircleGeometry(4, 48), new T.ShadowMaterial({ color: '#12233a', opacity: .2 })); boden.rotation.x = -Math.PI / 2; boden.receiveShadow = true; s.add(boden);
+    const boden = new T.Mesh(new T.CircleGeometry(4, 48), new T.ShadowMaterial({ color: '#000000', opacity: .55 })); boden.rotation.x = -Math.PI / 2; boden.receiveShadow = true; s.add(boden);
     this.dinge = this.baueDinge(); this.pfeil = this.bauePfeil(); s.add(this.pfeil);
     this.person = null; this.az = 0;
   }
@@ -152,18 +152,18 @@ export class Buehne {
   bauePfeil() {
     const f = new T.Shape(); [[-.032, -.1], [.032, -.1], [.032, .02], [.085, .02], [0, .13], [-.085, .02], [-.032, .02]].forEach(([x, y], i) => i ? f.lineTo(x, y) : f.moveTo(x, y));
     const g = new T.Group(), ge = new T.ShapeGeometry(f);
-    const rand = new T.Mesh(ge, new T.MeshBasicMaterial({ color: '#ffffff', depthTest: false, transparent: true })); rand.scale.setScalar(1.28); rand.renderOrder = 9;
-    const kern = new T.Mesh(ge, new T.MeshBasicMaterial({ color: '#e25300', depthTest: false, transparent: true })); kern.renderOrder = 10;
+    const rand = new T.Mesh(ge, new T.MeshBasicMaterial({ color: '#0b0f14', depthTest: false, transparent: true })); rand.scale.setScalar(1.28); rand.renderOrder = 9;
+    const kern = new T.Mesh(ge, new T.MeshBasicMaterial({ color: '#c4f82a', depthTest: false, transparent: true })); kern.renderOrder = 10;
     g.add(rand, kern); g.visible = false; return g;
   }
   baueDinge() {
-    const holz = this.m('#c08a52'), holz2 = this.m('#a87340'), kasten = this.m('#f4f6f8'), platte = this.m('#7d6a58'), wandM = this.m('#c3d0dd');
+    const holz = this.m('#c08a52'), holz2 = this.m('#a87340'), kasten = this.m('#8996a6'), platte = this.m('#7d6a58'), wandM = this.m('#5d6b7d');
     const box = (g, m, w, h, d, x, y, z) => { const b = this.mesh(new T.BoxGeometry(w, h, d), m, g); b.position.set(x, y, z); return b; };
     const stuhl = new T.Group(); box(stuhl, holz, .46, .045, .44, 0, .455, -.01);
     for (const x of [-.2, .2]) { box(stuhl, holz2, .04, .435, .04, x, .217, .18); box(stuhl, holz2, .04, .9, .04, x, .45, -.21); }
     box(stuhl, holz, .4, .1, .025, 0, .83, -.21); box(stuhl, holz, .4, .07, .025, 0, .66, -.21);
     const theke = new T.Group(); box(theke, kasten, 1.5, .87, .5, 0, .435, .27); box(theke, platte, 1.56, .045, .56, 0, .905, .26);
-    for (const x of [-.37, .37]) { box(theke, this.m('#dfe5ea'), .68, .74, .012, x, .46, .015); box(theke, platte, .2, .02, .02, x, .77, .0); }
+    for (const x of [-.37, .37]) { box(theke, this.m('#738092'), .68, .74, .012, x, .46, .015); box(theke, platte, .2, .02, .02, x, .77, .0); }
     const wand = new T.Group(); box(wand, wandM, 1.1, 1.95, .05, 0, .975, 0);
     const o = { stuhl, theke, wand }; for (const g of Object.values(o)) { g.visible = false; this.s.add(g); } return o;
   }
