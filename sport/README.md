@@ -2,7 +2,7 @@
 
 Geführtes 20-Minuten-Training mit sehr einfacher Bedienung. Statische PWA ohne Build-Schritt, läuft offline.
 
-- **Training:** Person wählen, START. 16 × 50 s bewegen, 20 s Pause (36 s bei Ortswechsel), genau 20 Minuten. Eine 3D-Figur macht alles live vor.
+- **Training:** Person wählen, START. 16 × 50 s bewegen, 20 s Pause (36 s bei Ortswechsel), genau 20 Minuten. Ein 3D-Strichmännchen macht alles live vor.
 - **Abwechslung:** `plan(wer, nr)` in `uebungen.js` dreht jeden Platz im Training durch gleichwertige Übungen, sortiert nach Ort (Stuhl, Küchenzeile, Wand).
 - **Aussehen:** dunkel, sportlich, möglichst wenig Text. Auf dem Schirm steht `kurz`, die ganzen Sätze aus `schritte` stehen unter „Alle Übungen“.
 - **Stimme:** ElevenLabs „Mary K. – Clear & Captivating“ (Eleven v4, Stabilität 75 %), Schnipsel in `stimme.mp3`, Positionen in `stimme.json` (Schlüssel = Übung). Keine Gerätestimme.

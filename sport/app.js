@@ -210,7 +210,7 @@ $('ton').onclick = () => { cfg.ton = !cfg.ton; sichern(); $('ton').textContent =
 $('stopp').onclick = () => {
   if (T.ansehen) return beenden();
   pausiere(true);
-  blatt('<h1>Stopp</h1><button class="knopf gruen" id="sW">Weiter</button><button class="knopf" id="sA">Aufhören</button><a class="knopf rot" href="tel:144">📞 144</a>', { sW: () => { zu(); pausiere(false); }, sA: () => { zu(); fertig(true); } });
+  blatt('<h1>Stopp</h1><button class="knopf gruen" id="sW">Weiter</button><button class="knopf" id="sA">Aufhören</button>', { sW: () => { zu(); pausiere(false); }, sA: () => { zu(); fertig(true); } });
 };
 function beenden() { T.an = false; cancelAnimationFrame(T.raf); schweig(); wach?.release?.().catch(() => {}); wach = null; $('training').hidden = true; render(); }
 function fertig(frueher) {

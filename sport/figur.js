@@ -1,4 +1,4 @@
-// Einfache 3D-Figur, die alle Übungen live vormacht.
+// Einfaches 3D-Strichmännchen, die alle Übungen live vormacht.
 // Kein Skelett-Import: Rumpf ist ein gerader Block (der Rücken bleibt immer gerade), Arme und Beine
 // werden aus Zielpunkten für Hände und Füße berechnet (2-Knochen-IK). Meter, Blickrichtung +z, links = +x.
 import * as T from './three.min.js';
@@ -6,13 +6,10 @@ import * as T from './three.min.js';
 const V = (x, y, z) => new T.Vector3(x, y, z), UP = V(0, 1, 0), rad = g => g * Math.PI / 180;
 const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const smooth = k => { k = clamp(k); return k * k * (3 - 2 * k); };
-const OBERARM = .27, UNTERARM = .24, OBERSCHENKEL = .42, UNTERSCHENKEL = .41, KNOECHEL = .085, HUEFTE = .09, SCHULTER = .172, STAND = .903, SITZ = .57;
+const OBERARM = .27, UNTERARM = .24, OBERSCHENKEL = .42, UNTERSCHENKEL = .41, KNOECHEL = .085, HUEFTE = .09, SCHULTER = .172, STAND = .903, SITZ = .52;
 const ORANGE = new T.Color('#ff7a00');
 
-export const LOOK = {
-  g: { hemd: '#ff4f8b', hose: '#7f8da3', haar: '#d9d6d2', haut: '#e9b796', schuh: '#f7f7f7', frisur: 'bob' },
-  f: { hemd: '#2f95ff', hose: '#8a93a0', haar: '#b9bcc0', haut: '#e3ab88', schuh: '#f2f4f7', frisur: 'kurz' }
-};
+export const FARBE = { g: '#ff5c94', f: '#45a8ff' }, WEISS = '#eef3f8'; // Strichmännchen: Rumpf in der Farbe der Person, Rest weiß
 
 // ---------- Haltungen: k = 0..1 (Bewegung), s = 1 links / -1 rechts ----------
 const fuss = (x, z, pitch = 0, y = 0) => ({ x, y, z, pitch });
@@ -21,7 +18,7 @@ const sitzFuesse = (z = .4) => [fuss(.11, z), fuss(-.11, z)];
 const THEKE = { typ: 'theke', z: .25 }, THEKE_SEITE = { typ: 'thekeSeite', x: .36 };
 const thekeHaende = [{ p: [.19, .955, .30], dir: [0, 0, 1] }, { p: [-.19, .955, .30], dir: [0, 0, 1] }];
 const seitHand = { p: [.42, .955, .06], dir: [.25, 0, 1] };
-const bauchHaende = (y, z) => [{ p: [.13, y, z], dir: [-1, .05, .15], pole: [1, -.4, -.5] }, { p: [-.13, y, z], dir: [1, .05, .15], pole: [-1, -.4, -.5] }];
+const bauchHaende = (y, z) => [{ p: [.09, y, z], dir: [-1, .05, .15], pole: [1, -.4, -.5] }, { p: [-.09, y, z], dir: [1, .05, .15], pole: [-1, -.4, -.5] }];
 const beinFrei = (seite, hip, achse, winkel) => {   // gestrecktes Bein, das um die Hüfte schwingt
   const l = .81, a = rad(winkel);
   return achse === 'x' ? { knoechel: [hip[0] + seite * (HUEFTE + l * Math.sin(a)), hip[1] - l * Math.cos(a), hip[2]], pitch: 0 }
@@ -46,16 +43,16 @@ const POSEN = {
     return { hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: 'schenkel', schulter: [0, .045 * (1 - Math.cos(w)) / 1.4 - .008, -.045 * Math.sin(w * .5)], dinge: [{ typ: 'stuhl' }] };
   },
   schulterblatt(k) {
-    const h = s => ({ p: [s * lerp(.19, .25, k), lerp(.86, .87, k), lerp(.28, .07, k)], dir: [0, .05, 1], pole: [s * .25, -.3, -1] });
+    const h = s => ({ p: [s * lerp(.19, .25, k), lerp(.81, .82, k), lerp(.28, .07, k)], dir: [0, .05, 1], pole: [s * .25, -.3, -1] });
     return { hip: [0, SITZ, .06], fuesse: sitzFuesse(.46), haende: [h(1), h(-1)], schulter: [0, -.006 * k, -.035 * k], dinge: [{ typ: 'stuhl' }] };
   },
   kniestrecken(k, s) {
-    const f = sitzFuesse(), i = s > 0 ? 0 : 1, a = rad(68) * k, kn = [s * .105, SITZ - .06, .41];
+    const f = sitzFuesse(), i = s > 0 ? 0 : 1, a = rad(68) * k, kn = [s * .105, SITZ - .02, .41];
     if (k > .001) f[i] = { knoechel: [kn[0], kn[1] - .405 * Math.cos(a), kn[2] - .01 + .405 * Math.sin(a)], pitch: -a * .95 };
     return { hip: [0, SITZ, 0], fuesse: f, haende: 'sitzflaeche', dinge: [{ typ: 'stuhl' }] };
   },
   atmen(k) {
-    return { hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: bauchHaende(SITZ + .17, .165 + .018 * k), schulter: [0, .012 * k, 0], bauch: k, dinge: [{ typ: 'stuhl' }] };
+    return { hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: bauchHaende(SITZ + .13, .09 + .02 * k), schulter: [0, .012 * k, 0], bauch: k, dinge: [{ typ: 'stuhl' }] };
   },
   fersen(k) {
     const p = rad(30) * k, hub = .165 * Math.sin(p);
@@ -103,7 +100,7 @@ const POSEN = {
   },
   poSpannen(k) { return { hip: [0, STAND, 0], fuesse: standFuesse(.1), haende: thekeHaende, dinge: [THEKE] }; },
   haendeDruck(k) {
-    const h = s => ({ p: [s * lerp(.045, .026, k), .83, .27], dir: [-s * .05, 1, .15], pole: [s, -.55, -.1] });
+    const h = s => ({ p: [s * lerp(.045, .026, k), .79, .27], dir: [-s * .05, 1, .15], pole: [s, -.55, -.1] });
     return { hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: [h(1), h(-1)], dinge: [{ typ: 'stuhl' }] };
   },
   armeHeben(k) {
@@ -111,7 +108,7 @@ const POSEN = {
     return { hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: [h(1), h(-1)], dinge: [{ typ: 'stuhl' }] };
   },
   bauchWand(k) {
-    return { hip: [0, STAND - .025, 0], fuesse: [fuss(.11, .13), fuss(-.11, .13)], haende: bauchHaende(STAND + .13, .165 - .012 * k), bauch: -k * .7, dinge: [{ typ: 'wand', z: -.145 }] };
+    return { hip: [0, STAND - .025, 0], fuesse: [fuss(.11, .13), fuss(-.11, .13)], haende: bauchHaende(STAND + .12, .085 - .01 * k), bauch: -k * .7, dinge: [{ typ: 'wand', z: -.05 }] };
   }
 };
 
@@ -124,13 +121,6 @@ function glied(r1, r2, l) { // Kapsel mit zwei Radien, von 0 bis l entlang y
   return new T.LatheGeometry(p, 28);
 }
 const kugel = (rx, ry, rz) => { const g = new T.SphereGeometry(1, 32, 24); g.scale(rx, ry, rz); return g; };
-function profil(punkte, tiefe) { // weiche Rumpfform
-  const p = []; for (let i = 0; i < punkte.length - 1; i++) for (let j = 0; j < 8; j++) {
-    const [y0, r0] = punkte[i], [y1, r1] = punkte[i + 1], k = j / 8; p.push(new T.Vector2(lerp(r0, r1, smooth(k)), lerp(y0, y1, k)));
-  }
-  const e = punkte[punkte.length - 1]; p.push(new T.Vector2(e[1], e[0]));
-  const g = new T.LatheGeometry(p, 40); g.scale(1, 1, tiefe); g.computeVertexNormals(); return g;
-}
 
 export class Buehne {
   constructor(canvas) {
@@ -171,40 +161,22 @@ export class Buehne {
   setPerson(wer) {
     if (this.wer === wer) return; this.wer = wer;
     if (this.person) this.s.remove(this.person.g);
-    const l = LOOK[wer], g = new T.Group(), P = this.person = { g, teile: {} }; this.s.add(g);
-    const neu = (name, geo, farbe, eltern = g) => { const mat = this.m(farbe); mat.userData = { basis: new T.Color(farbe) }; const x = this.mesh(geo, mat, eltern); if (name) (P.teile[name] ||= []).push(x); return x; };
-    // Rumpf
+    const g = new T.Group(), P = this.person = { g, teile: {} }, F = FARBE[wer]; this.s.add(g);
+    const neu = (name, geo, farbe, eltern = g) => { const mat = this.m(farbe, .6); mat.userData = { basis: new T.Color(farbe) }; const x = this.mesh(geo, mat, eltern); if (name) (P.teile[name] ||= []).push(x); return x; };
+    const quer = (name, breite, y) => { const x = neu(name, glied(.04, .04, breite * 2), F, r); x.position.set(-breite, y, 0); x.rotation.z = -Math.PI / 2; };
+    // Rumpf: unten Bauch, oben Rücken, dazu Schulter- und Hüftlinie
     const r = P.rumpf = new T.Group(); g.add(r);
-    neu('po', profil([[-.1, .02], [-.085, .1], [-.02, .158], [.05, .150], [.12, .130]], .74), l.hose, r);
-    const dick = wer === 'f' ? 1.05 : 1;
-    neu(null, profil([[.012, .150 * dick], [.02, .172 * dick], [.12, .165 * dick], [.22, .155 * dick], [.33, .168], [.41, .165], [.465, .125], [.495, .062], [.505, .03]], .72), l.hemd, r);
-    neu(null, glied(.047, .045, .1), l.haut, r).position.set(0, .47, 0);
-    // Markierte Muskeln am Rumpf (nur sichtbar, wenn sie arbeiten)
-    const fleck = (name, rx, ry, rz, x, y, z) => { const m = neu(name, kugel(rx, ry, rz), l.hemd, r); m.position.set(x, y, z); m.userData.fleck = true; return m; };
-    for (const s of [1, -1]) fleck('ruecken', .062, .085, .03, s * .07, .345, -.1);
-    P.bauch = fleck('bauch', .095, .085, .035, 0, .175, .098);
-    // Kopf
-    const k = P.kopf = new T.Group(); r.add(k);
-    neu(null, kugel(.088, .112, .1), l.haut, k); neu(null, kugel(.016, .02, .02), l.haut, k).position.set(0, -.012, .102);
-    for (const s of [1, -1]) {
-      neu(null, kugel(.0115, .014, .008), '#22262b', k).position.set(s * .034, .014, .0905);
-      neu(null, kugel(.014, .026, .018), l.haut, k).position.set(s * .088, -.005, -.005);
-      const br = neu(null, kugel(.018, .0045, .006), l.haar, k); br.position.set(s * .034, .042, .0895);
-    }
-    const mund = neu(null, new T.TorusGeometry(.024, .0042, 10, 24, Math.PI * .7), '#a5483f', k); mund.position.set(0, -.032, .087); mund.rotation.set(.25, 0, Math.PI * 1.15);
-    const haar = new T.SphereGeometry(1, 32, 20, 0, Math.PI * 2, 0, Math.PI * .52);
-    const h = neu(null, haar, l.haar, k); h.scale.set(.098, .115, .111); h.position.set(0, .014, -.008); h.rotation.x = -.42;
-    if (l.frisur === 'bob') { const b = neu(null, kugel(.1, .1, .07), l.haar, k); b.position.set(0, -.012, -.05); for (const s of [1, -1]) { const x = neu(null, kugel(.025, .075, .055), l.haar, k); x.position.set(s * .088, -.012, -.018); } }
-    else { const b = neu(null, kugel(.092, .07, .06), l.haar, k); b.position.set(0, .005, -.052); }
+    P.bauch = neu('bauch', glied(.044, .044, .2), F, r);
+    neu('ruecken', glied(.044, .044, .235), F, r).position.y = .19;
+    quer('ruecken', SCHULTER - .01, .425); quer('po', HUEFTE, 0);
+    neu(null, glied(.03, .03, .1), WEISS, r).position.y = .44;
+    const k = P.kopf = new T.Group(); r.add(k); neu(null, kugel(.115, .115, .115), WEISS, k);
     // Arme und Beine
     P.seiten = [1, -1].map(() => {
-      const a = {}; a.ober = neu('arme', glied(.046, .037, OBERARM), l.haut); a.aermel = neu(null, glied(.06, .053, .13), l.hemd, a.ober);
-      a.unter = neu('arme', glied(.037, .027, UNTERARM), l.haut);
-      a.hand = new T.Group(); g.add(a.hand); neu(null, kugel(.034, .052, .017), l.haut, a.hand).position.y = .045; neu(null, kugel(.011, .03, .012), l.haut, a.hand).position.set(0, .035, .024);
-      a.schenkel = neu('schenkel', glied(.082, .058, OBERSCHENKEL), l.hose); a.wade = neu('wade', glied(.0555, .04, UNTERSCHENKEL), l.hose);
-      a.fuss = new T.Group(); g.add(a.fuss);
-      const sch = neu(null, kugel(.045, .042, .125), l.schuh, a.fuss); sch.position.set(0, -.045, .045); neu(null, kugel(.04, .045, .05), l.schuh, a.fuss).position.set(0, -.035, -.025);
-      const so = neu(null, new T.BoxGeometry(.074, .016, .2), '#8b949e', a.fuss); so.position.set(0, -.077, .04);
+      const a = {}; a.ober = neu('arme', glied(.036, .034, OBERARM), WEISS); a.unter = neu('arme', glied(.034, .032, UNTERARM), WEISS);
+      a.hand = new T.Group(); g.add(a.hand); neu(null, kugel(.04, .05, .03), WEISS, a.hand).position.y = .025;
+      a.schenkel = neu('schenkel', glied(.043, .04, OBERSCHENKEL), WEISS); a.wade = neu('wade', glied(.0395, .036, UNTERSCHENKEL), WEISS);
+      a.fuss = new T.Group(); g.add(a.fuss); const f = neu(null, glied(.036, .034, .15), WEISS, a.fuss); f.position.set(0, -.048, -.02); f.rotation.x = Math.PI / 2;
       return a;
     });
   }
@@ -221,8 +193,8 @@ export class Buehne {
   stelle(pose, k, s = 1) {
     const h = POSEN[pose](k, s), P = this.person, J = {}, hip = V(...h.hip), lean = h.lean || 0;
     P.rumpf.position.copy(hip); P.rumpf.rotation.x = lean; P.rumpf.updateMatrixWorld();
-    P.kopf.position.set(0, .625, .012); P.kopf.rotation.x = -lean * .35;
-    P.bauch.scale.setScalar(1 + (h.bauch || 0) * .3);
+    P.kopf.position.set(0, .64, 0); P.kopf.rotation.x = -lean * .35;
+    const bs = 1 + (h.bauch || 0) * .45; P.bauch.scale.set(bs, 1, bs);
     J.hip = hip; J.kopf = P.rumpf.localToWorld(V(0, .64, 0));
     P.seiten.forEach((a, i) => {
       const se = i ? -1 : 1, n = i ? 'R' : 'L';
@@ -237,9 +209,9 @@ export class Buehne {
       // Arm
       const so = h.schulter || [0, 0, 0], sch = P.rumpf.localToWorld(V(se * SCHULTER, .425 + so[1], so[2]));
       let hz, dir, pol = V(se * .5, -.35, -1);
-      const haengt = V(se * .25, sch.y - .495, sch.z + .05), schenkel = hg.clone().lerp(knie, .66).add(V(se * .015, .085, -.01));
+      const haengt = V(se * .25, sch.y - .495, sch.z + .05), schenkel = hg.clone().lerp(knie, .66).add(V(se * .015, .07, -.01));
       if (h.haende === 'schenkel') { const w = h.haengen || 0; hz = schenkel.lerp(haengt, w); dir = V(0, lerp(-.12, -1, w), lerp(1, .1, w)); pol = V(se * .8, -.2, -1); }
-      else if (h.haende === 'sitzflaeche') { hz = V(se * .245, .535, .02); dir = V(0, -.25, 1); pol = V(se * .6, 0, -1); }
+      else if (h.haende === 'sitzflaeche') { hz = V(se * .245, .515, .02); dir = V(0, -.25, 1); pol = V(se * .6, 0, -1); }
       else if (h.haende && h.haende[i]) { hz = V(...h.haende[i].p); dir = V(...h.haende[i].dir); if (h.haende[i].pole) pol = V(...h.haende[i].pole); }
       else { hz = haengt; dir = V(0, -1, .1); }
       const [el, h2] = this.ik(sch, hz, OBERARM, UNTERARM, pol); this.lege(a.ober, sch, el); this.lege(a.unter, el, h2);
@@ -261,9 +233,8 @@ export class Buehne {
     if (u.halte) puls = clamp(z.k) * 1.1 - .5; // Spannung sichtbar machen
     const J = this.stelle(u.pose, z.k, z.s);
     for (const [name, liste] of Object.entries(this.person.teile)) liste.forEach((m, i) => {
-      let an = u.muskel.includes(name); if (an && u.einseitig && !m.userData.fleck) { const seite = name === 'arme' ? (i < 2 ? 1 : -1) : (i ? -1 : 1); an = seite === z.s; }
-      if (m.userData.fleck) m.visible = an;
-      m.material.color.copy(m.material.userData.basis).lerp(ORANGE, an ? clamp(.45 + .5 * puls) : 0);
+      let an = u.muskel.includes(name); if (an && u.einseitig) { const seite = name === 'arme' ? (i < 2 ? 1 : -1) : (i ? -1 : 1); an = seite === z.s; }
+      m.material.color.copy(m.material.userData.basis).lerp(ORANGE, an ? (u.halte ? clamp(.45 + .5 * puls) : .75 + .25 * puls) : 0);
     });
     // Kamera
     const w = this.c.clientWidth || 300, h = this.c.clientHeight || 300, asp = w / h, [az, hoehe, mitte, spanne] = u.kamera, a = rad(az);
