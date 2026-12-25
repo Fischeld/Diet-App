@@ -1,4 +1,4 @@
-import { UEBUNGEN, BEREICHE, ORTE, ALLE, ruheVor, AKTIV, WOCHENZIEL, plan } from './uebungen.js';
+import { UEBUNGEN, BEREICHE, ORTE, ALLE, ruheVor, aktiv, ringAb, WOCHENZIEL, plan } from './uebungen.js';
 
 const $ = id => document.getElementById(id), NAME = { g: 'Gabi', f: 'Franz' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -159,7 +159,10 @@ function balken(l, linie, titel, zig) {
 // ================= Training =================
 const T = { an: false }; let buehne = null, F = null;
 async function ladeBuehne(wer) { F ||= await import('./figur.js'); buehne ||= new F.Buehne($('figur')); buehne.setPerson(wer); }
-$('los').onclick = () => starte(plan(cfg.wer, trainings(cfg.wer).length));
+$('los').onclick = () => {
+  const l = plan(cfg.wer, trainings(cfg.wer).length), ring = UEBUNGEN[l[0]].ring; if (!ring) return starte(l);
+  blatt(`<h1>🟡 Ringband anziehen</h1><ol class="ringListe"><li>Aufrecht hinsetzen</li><li>Fuß zum Band heben, nicht bücken</li><li>${ring}</li></ol><button class="knopf gruen" id="rJa" style="min-height:120px;font-size:34px">Fertig</button><button class="knopf" id="rNein">Ohne Band</button>`, { rJa: () => { zu(); starte(l); }, rNein: () => { zu(); starte(['marschSitz', ...l.slice(1)]); } });
+};
 async function starte(liste, ansehen = false) {
   const stimme = ladeStimme();
   Object.assign(T, { an: true, liste, i: 0, teil: 'ruhe', t: 0, vorher: performance.now(), pause: false, ansehen, ueb: [], sek: 0, gesagt: '', wer: cfg.wer });
@@ -170,15 +173,17 @@ async function starte(liste, ansehen = false) {
   T.vorher = performance.now(); ansage(); cancelAnimationFrame(T.raf); T.raf = requestAnimationFrame(bild);
 }
 function zeigeText() {
-  const u = UEBUNGEN[T.liste[T.i]], ruhe = T.teil === 'ruhe' || T.ansehen;
-  $('nr').textContent = `${T.i + 1} / ${T.liste.length}`; $('titel').textContent = u.name; $('ort').textContent = u.band ? '🪑 Stuhl + 🟡 Band' : ORTE[u.ort].join(' ');
+  const u = UEBUNGEN[T.liste[T.i]], ruhe = T.teil === 'ruhe' || T.ansehen, ab = !T.ansehen && ruhe && ringAb(T.liste, T.i);
+  $('nr').textContent = `${T.i + 1} / ${T.liste.length}`; $('titel').textContent = u.name; $('ort').textContent = u.ring ? '🪑 Stuhl + 🟡 Ringband' : u.band ? '🪑 Stuhl + 🟡 Band' : ORTE[u.ort].join(' ');
   $('ansage').hidden = ruhe; $('schritte').hidden = !ruhe; $('uhr').hidden = T.ansehen; $('leiste').hidden = T.ansehen;
-  $('schritte').className = T.ansehen ? 'lang' : ''; $('ort').classList.toggle('mitBand', !!u.band); $('schritte').innerHTML = (T.ansehen ? u.schritte : u.kurz).map(s => `<li>${s}</li>`).join(''); $('achte').textContent = u.achte; $('nicht').textContent = u.nicht;
+  $('schritte').className = T.ansehen ? 'lang' : ''; $('ort').classList.toggle('mitBand', !!(u.band || u.ring)); $('schritte').innerHTML = (T.ansehen ? u.schritte : ab ? u.kurz.slice(0, 2) : u.kurz).map(s => `<li>${s}</li>`).join('');
+  if (ab) $('schritte').insertAdjacentHTML('afterbegin', '<li class="ab">Zuerst Ringband ausziehen</li>');
+  $('achte').textContent = u.achte; $('nicht').textContent = u.nicht;
   $('uhr').style.setProperty('--uf', ruhe ? 'var(--ich)' : 'var(--gruen)'); T.phase = -1; T.gesagt = '';
 }
 function ansage() { // wenig reden: beim Ansehen Name + ein Hinweis, beim Start ein Wort, vor dem Ende ein Satz
   const id = T.liste[T.i];
-  if (T.ansehen) sag(id); else if (T.teil === 'aktiv') sag('los'); else if (T.i) sag(...(st.plan?.[id] ? ['pause', id] : ['naechste'])); else sag('hallo-' + T.wer, id);
+  if (T.ansehen) sag(id); else if (T.teil === 'aktiv') sag('los'); else if (ringAb(T.liste, T.i)) sag('ringAb', id); else if (T.i) sag(...(st.plan?.[id] ? ['pause', id] : ['naechste'])); else sag('hallo-' + T.wer, id);
 }
 function naechste(gemacht) {
   const id = T.liste[T.i];
@@ -190,13 +195,13 @@ function naechste(gemacht) {
 function bild(jetzt) {
   if (!T.an) return; T.raf = requestAnimationFrame(bild);
   const dt = Math.min(1, (jetzt - T.vorher) / 1000); T.vorher = jetzt; if (!T.pause) { T.t += dt; if (!T.ansehen) T.sek += dt; }
-  const u = UEBUNGEN[T.liste[T.i]], ruhe = T.teil === 'ruhe', dauer = ruhe ? ruheVor(T.liste, T.i) : AKTIV;
+  const u = UEBUNGEN[T.liste[T.i]], ruhe = T.teil === 'ruhe', dauer = ruhe ? ruheVor(T.liste, T.i) : aktiv(T.liste[T.i]);
   if (!T.ansehen && T.t >= dauer) { naechste(ruhe ? null : true); return; }
   const z = phase(u, T.t);
   if (buehne) buehne.zeige(u, z, .5 + .5 * Math.sin(jetzt / 260));
   if (T.ansehen) return;
   const rest = Math.ceil(dauer - T.t), uhr = $('uhr'); uhr.firstElementChild.textContent = rest; uhr.style.setProperty('--p', T.t / dauer * 100 + '%');
-  const bis = n => T.liste.slice(0, n).reduce((x, _, i) => x + ruheVor(T.liste, i) + AKTIV, 0), ges = bis(T.liste.length), um = bis(T.i) + (ruhe ? 0 : ruheVor(T.liste, T.i)) + T.t; $('leiste').firstElementChild.style.width = um / ges * 100 + '%'; $('restzeit').textContent = `noch ${Math.max(1, Math.ceil((ges - um) / 60))} Min.`;
+  const bis = n => T.liste.slice(0, n).reduce((x, id, i) => x + ruheVor(T.liste, i) + aktiv(id), 0), ges = bis(T.liste.length), um = bis(T.i) + (ruhe ? 0 : ruheVor(T.liste, T.i)) + T.t; $('leiste').firstElementChild.style.width = um / ges * 100 + '%'; $('restzeit').textContent = `noch ${Math.max(1, Math.ceil((ges - um) / 60))} Min.`;
   if (!ruhe && !T.pause) {
     const nr = z.runde * 100 + z.i;
     if (nr !== T.phase) { T.phase = nr; $('ansage').textContent = z.text; if (z.text === 'Füße tauschen') sag('tausch'); }
