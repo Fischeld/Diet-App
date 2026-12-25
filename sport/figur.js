@@ -25,6 +25,10 @@ const beinFrei = (seite, hip, achse, winkel) => {   // gestrecktes Bein, das um 
     : { knoechel: [hip[0] + seite * HUEFTE, hip[1] - l * Math.cos(a), hip[2] - l * Math.sin(a)], pitch: a };
 };
 
+const band = h => ({ hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: [h(1), h(-1)], dinge: [{ typ: 'stuhl' }], band: 'haende' });
+
+const misch = (x, s, halt, zug) => { const w = (1 + s * x) / 2, m = (a, b) => a.map((v, i) => lerp(v, b[i], w)); return { p: m(halt.p, zug.p), dir: m(halt.dir, zug.dir), pole: m(halt.pole, zug.pole) }; };
+
 const POSEN = {
   aufstehen(k) {
     const h = smooth((k - .22) / .78), v = smooth(k / .85), lehn = rad(34) * Math.sin(Math.PI * Math.pow(clamp(k), .75));
@@ -98,6 +102,17 @@ const POSEN = {
     if (k > .001) f[i] = { knoechel: [hip[0] + s * HUEFTE, lerp(KNOECHEL, hip[1] - .418 - .405 * Math.cos(a), u), lerp(0, .02 - .405 * Math.sin(a), u)], pitch: a * .9 };
     return { hip, fuesse: f, haende: thekeHaende, dinge: [THEKE] };
   },
+  // Theraband: Enden immer in den Händen (oder unter dem Gesäß), nie um Beine oder Finger
+  bandZiehen(k) { return band((s) => ({ p: [s * lerp(.1, .36, k), SITZ + lerp(.31, .335, k), lerp(.40, .26, k)], dir: [s * .15, 0, 1], pole: [s * .7, -1, -.2] })); },
+  bandAussen(k) { return band((s) => ({ p: [s * lerp(.1, .35, k), SITZ + .165, lerp(.22, .16, k)], dir: [s * .5 * k, 0, 1], pole: [s * .3, -.6, -1] })); },
+  // s wandert beim Händetauschen stufenlos von 1 nach -1, darum werden Halte- und Zughand gemischt
+  bandHoch(k, s) { return band(x => misch(x, s,
+    { p: [x * .13, SITZ + .11, .16], dir: [-x * .3, 0, 1], pole: [x * .6, 0, -1] },
+    { p: [x * .30 * k, SITZ + lerp(.17, .41, k), lerp(.22, .33, k)], dir: [x * .6, .5, .6], pole: [x * .8, -1, -.2] })); },
+  bandRunter(k, s) { return band(x => misch(x, s,
+    { p: [x * .08, SITZ + .34, .22], dir: [-x * .3, .2, 1], pole: [x, -.6, -.2] },
+    { p: [x * lerp(.05, .25, k), SITZ + lerp(.30, .06, k), lerp(.25, .14, k)], dir: [x * .3, -.4, 1], pole: [x * .5, 0, -1] })); },
+  bandArme(k) { return { ...band((s) => ({ p: [s * .2, SITZ + lerp(.12, .33, k), lerp(.29, .2, k)], dir: [0, lerp(.1, 1, k), lerp(1, -.1, k)], pole: [0, -.4, -1] })), band: 'sitz' }; },
   poSpannen(k) { return { hip: [0, STAND, 0], fuesse: standFuesse(.1), haende: thekeHaende, dinge: [THEKE] }; },
   haendeDruck(k) {
     const h = s => ({ p: [s * lerp(.045, .026, k), .79, .27], dir: [-s * .05, 1, .15], pole: [s, -.55, -.1] });
@@ -133,7 +148,7 @@ export class Buehne {
     Object.assign(this.licht.shadow.camera, { left: -1.6, right: 1.6, top: 2.2, bottom: -1.2, near: .5, far: 9 }); this.licht.shadow.bias = -.0006; this.licht.shadow.normalBias = .02;
     s.add(this.licht, this.licht.target);
     const boden = new T.Mesh(new T.CircleGeometry(4, 48), new T.ShadowMaterial({ color: '#000000', opacity: .55 })); boden.rotation.x = -Math.PI / 2; boden.receiveShadow = true; s.add(boden);
-    this.dinge = this.baueDinge(); this.pfeil = this.bauePfeil(); s.add(this.pfeil);
+    this.dinge = this.baueDinge(); this.baender = [0, 1, 2].map(() => { const b = this.mesh(new T.CylinderGeometry(1, 1, 1, 14).translate(0, .5, 0), this.m('#ffd21f', .5), s); b.visible = false; return b; }); this.pfeil = this.bauePfeil(); s.add(this.pfeil);
     this.person = null; this.az = 0;
   }
   m(farbe, rau = .85) { return new T.MeshStandardMaterial({ color: farbe, roughness: rau }); }
@@ -225,6 +240,9 @@ export class Buehne {
       if (d.typ === 'thekeSeite') { this.dinge.theke.visible = true; this.dinge.theke.rotation.y = Math.PI / 2; this.dinge.theke.position.x = d.x; }
       if (d.typ === 'wand') { this.dinge.wand.visible = true; this.dinge.wand.position.z = d.z + Math.sign(d.z) * .025; }
     }
+    // Band: gerade Stücke zwischen den Haltepunkten, gespannt wird es dünner
+    const hl = J.handL, hr = J.handR, e = x => V(x * .215, .485, .06), st = h.band === 'haende' ? [[hl, hr]] : h.band === 'sitz' ? [[hl, e(1)], [e(1), e(-1)], [e(-1), hr]] : [];
+    this.baender.forEach((b, i) => { b.visible = !!st[i]; if (!st[i]) return; const [p, q] = st[i], l = p.distanceTo(q), d = clamp(.021 - l * .014, .010, .019); this.lege(b, p, q); b.scale.set(d, l, d); });
     return J;
   }
 
@@ -264,5 +282,5 @@ export function phaseBei(u, sek) {
   const dauer = u.phasen.reduce((s, p) => s + p.d, 0), runde = Math.floor(sek / dauer); let t = sek - runde * dauer, i = 0;
   while (t >= u.phasen[i].d && i < u.phasen.length - 1) { t -= u.phasen[i].d; i++; }
   const p = u.phasen[i], vor = u.phasen[(i + u.phasen.length - 1) % u.phasen.length], von = p.von ?? vor.k, x = t / p.d;
-  return { k: lerp(von, p.k, u.linear ? x : smooth(x)), s: p.s || 1, pfeil: p.pfeil, i, runde, text: p.t, rest: p.d - t, bewegt: von !== p.k, dk: Math.sign(p.k - von) || 1 };
+  return { k: lerp(von, p.k, u.linear ? x : smooth(x)), s: p.sVon ? lerp(p.sVon, p.s, smooth(x)) : p.s || 1, pfeil: p.pfeil, i, runde, text: p.t, rest: p.d - t, bewegt: von !== p.k, dk: Math.sign(p.k - von) || 1 };
 }

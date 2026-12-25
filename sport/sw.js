@@ -1,5 +1,5 @@
 // Service Worker: offline-fähig, "Network first" (online immer neueste Version).
-const CACHE = 'sport-v3';
+const CACHE = 'sport-v4';
 const FILES = ['./', 'index.html', 'manifest.json', 'app.js', 'uebungen.js', 'stimme.json', 'stimme.mp3', 'figur.js', 'three.min.js', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

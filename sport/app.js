@@ -166,14 +166,14 @@ async function starte(liste, ansehen = false) {
 }
 function zeigeText() {
   const u = UEBUNGEN[T.liste[T.i]], ruhe = T.teil === 'ruhe' || T.ansehen;
-  $('nr').textContent = `${T.i + 1} / ${T.liste.length}`; $('titel').textContent = u.name; $('ort').textContent = ORTE[u.ort].join(' ');
+  $('nr').textContent = `${T.i + 1} / ${T.liste.length}`; $('titel').textContent = u.name; $('ort').textContent = u.band ? '🪑 Stuhl + 🟡 Band' : ORTE[u.ort].join(' ');
   $('ansage').hidden = ruhe; $('schritte').hidden = !ruhe; $('uhr').hidden = T.ansehen; $('leiste').hidden = T.ansehen;
-  $('schritte').className = T.ansehen ? 'lang' : ''; $('schritte').innerHTML = (T.ansehen ? u.schritte : u.kurz).map(s => `<li>${s}</li>`).join(''); $('achte').textContent = u.achte; $('nicht').textContent = u.nicht;
+  $('schritte').className = T.ansehen ? 'lang' : ''; $('ort').classList.toggle('mitBand', !!u.band); $('schritte').innerHTML = (T.ansehen ? u.schritte : u.kurz).map(s => `<li>${s}</li>`).join(''); $('achte').textContent = u.achte; $('nicht').textContent = u.nicht;
   $('uhr').style.setProperty('--uf', ruhe ? 'var(--ich)' : 'var(--gruen)'); T.phase = -1; T.gesagt = '';
 }
 function ansage() { // wenig reden: beim Ansehen Name + ein Hinweis, beim Start ein Wort, vor dem Ende ein Satz
   const id = T.liste[T.i];
-  if (T.ansehen) sag(id); else if (T.teil === 'aktiv') sag('los'); else if (T.i) sag('pause', id); else sag('hallo-' + T.wer, id);
+  if (T.ansehen) sag(id); else if (T.teil === 'aktiv') sag('los'); else if (T.i) sag(...(st.plan?.[id] ? ['pause', id] : ['naechste'])); else sag('hallo-' + T.wer, id);
 }
 function naechste(gemacht) {
   const id = T.liste[T.i];

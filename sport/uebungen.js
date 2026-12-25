@@ -3,6 +3,7 @@
 // kurz = im Training, schritte = in „Alle Übungen“.
 // kamera: [Winkel°, Höhe°, Mitte y, sichtbare Höhe m]. phasen: k = Zielhaltung, d = Sekunden, t = Ansage.
 const LR = (hin, halt, zur, h, z) => [1, -1].flatMap(s => [{ t: hin, k: 1, von: 0, d: h, s }, ...(z ? [{ t: halt, k: 1, d: z, s }] : []), { t: zur, k: 0, von: 1, d: h + .5, s }, { t: 'Kurz stehen', k: 0, d: .7, s }]);
+const SEITEN = (hin, zur) => [1, -1].flatMap(s => [...[1, 2, 3].flatMap(() => [{ t: hin, k: 1, von: 0, d: 2.5, s }, { t: 'Kurz halten', k: 1, d: 1, s }, { t: zur, k: 0, von: 1, d: 3, s }]), { t: 'Hände tauschen', k: 0, d: 3, s: -s, sVon: s }]);
 export const ORTE = { stuhl: ['🪑', 'Fester Stuhl'], theke: ['🍳', 'Küchenzeile'], wand: ['🧱', 'Freie Wand'] };
 
 export const UEBUNGEN = {
@@ -90,6 +91,26 @@ export const UEBUNGEN = {
     kurz: ['Aufrecht sitzen', 'Arme nach vorne hoch', 'Nur bis Schulterhöhe'],
     schritte: ['Setz dich aufrecht hin.', 'Heb beide Arme langsam nach vorne.', 'Nur bis Schulterhöhe. Langsam senken.'], achte: 'Schultern bleiben tief', nicht: 'Nicht höher heben',
     phasen: [{ t: 'Arme langsam hoch', k: 1, d: 2.5 }, { t: 'Kurz halten', k: 1, d: 1 }, { t: 'Langsam senken', k: 0, d: 2.5 }, { t: 'Ausruhen', k: 0, d: .8 }] },
+  bandZiehen: { name: 'Band auseinanderziehen', band: true, ort: 'stuhl', pose: 'bandZiehen', bereiche: ['ruecken', 'arme', 'knochen'], muskel: ['ruecken', 'arme'], kamera: [38, 12, .78, 1.45], pfeil: { an: 'handL', weg: [.02, .17] },
+    kurz: ['Band vor der Brust halten', 'Langsam auseinander', 'Langsam zurück'],
+    schritte: ['Setz dich aufrecht hin. Halte das Band vor der Brust.', 'Zieh die Hände langsam auseinander.', 'Langsam zurück. Das Band bleibt immer leicht gespannt.'], achte: 'Schultern bleiben tief', nicht: 'Nicht zurückschnellen lassen',
+    phasen: [{ t: 'Auseinander', k: 1, d: 2.5 }, { t: 'Kurz halten', k: 1, d: 1 }, { t: 'Langsam zurück', k: 0, d: 3 }, { t: 'Locker', k: 0, d: 1 }] },
+  bandAussen: { name: 'Hände nach außen ziehen', band: true, ort: 'stuhl', pose: 'bandAussen', bereiche: ['ruecken', 'arme'], muskel: ['arme'], kamera: [34, 16, .76, 1.45], pfeil: { an: 'handL', weg: [.02, .17] },
+    kurz: ['Ellbogen an den Körper', 'Hände nach außen', 'Langsam zurück'],
+    schritte: ['Setz dich aufrecht hin. Ellbogen angewinkelt am Körper.', 'Zieh die Hände langsam nach außen.', 'Langsam zurück. Die Ellbogen bleiben am Körper.'], achte: 'Ellbogen bleiben am Körper', nicht: 'Nicht zurückschnellen lassen',
+    phasen: [{ t: 'Nach außen', k: 1, d: 2.5 }, { t: 'Kurz halten', k: 1, d: 1 }, { t: 'Langsam zurück', k: 0, d: 3 }, { t: 'Locker', k: 0, d: 1 }] },
+  bandHoch: { name: 'Band schräg hochziehen', band: true, ort: 'stuhl', pose: 'bandHoch', bereiche: ['arme', 'ruecken'], muskel: ['arme'], einseitig: true, kamera: [30, 10, .8, 1.5], pfeil: { an: 'hand#', weg: [.0, .19] },
+    kurz: ['Eine Hand bleibt am Bauch', 'Andere Hand schräg hoch', 'Dann Hände tauschen'],
+    schritte: ['Setz dich aufrecht hin. Eine Hand hält das Band am Bauch.', 'Zieh mit der anderen Hand schräg hoch, nur bis Schulterhöhe.', 'Langsam zurück. Dann die Hände tauschen.'], achte: 'Oberkörper bleibt ruhig', nicht: 'Nicht mitdrehen',
+    phasen: SEITEN('Schräg hoch', 'Langsam zurück') },
+  bandRunter: { name: 'Band nach unten ziehen', band: true, ort: 'stuhl', pose: 'bandRunter', bereiche: ['arme', 'ruecken'], muskel: ['arme'], einseitig: true, kamera: [30, 10, .8, 1.5], pfeil: { an: 'hand#', weg: [.0, .19] },
+    kurz: ['Eine Hand bleibt oben', 'Andere Hand nach unten', 'Dann Hände tauschen'],
+    schritte: ['Setz dich aufrecht hin. Eine Hand hält das Band vor der Brust.', 'Zieh mit der anderen Hand langsam nach unten zur Hüfte.', 'Langsam zurück. Dann die Hände tauschen.'], achte: 'Oberkörper bleibt ruhig', nicht: 'Nicht nach vorne beugen',
+    phasen: SEITEN('Nach unten', 'Langsam zurück') },
+  bandArme: { name: 'Arme beugen mit Band', band: true, ort: 'stuhl', pose: 'bandArme', bereiche: ['arme', 'knochen'], muskel: ['arme'], kamera: [48, 9, .76, 1.5], pfeil: { an: 'handL', weg: [.17, .06] },
+    kurz: ['Auf das Band setzen', 'Hände hoch zur Schulter', 'Langsam runter'],
+    schritte: ['Leg das Band quer über den Stuhl und setz dich darauf.', 'Zieh beide Hände langsam hoch zur Schulter.', 'Langsam wieder senken.'], achte: 'Ellbogen bleiben am Körper', nicht: 'Nicht zurücklehnen',
+    phasen: [{ t: 'Langsam hoch', k: 1, d: 2.5 }, { t: 'Kurz halten', k: 1, d: 1 }, { t: 'Langsam runter', k: 0, d: 3 }, { t: 'Locker', k: 0, d: 1 }] },
   atmen: { name: 'Ruhig atmen', ort: 'stuhl', pose: 'atmen', bereiche: ['atem'], muskel: ['bauch'], halte: true, kamera: [40, 8, .74, 1.6], pfeil: null,
     kurz: ['Bequem sitzen', 'Hände auf den Bauch', 'Ein und lange aus'],
     schritte: ['Setz dich aufrecht und bequem hin.', 'Leg die Hände auf den Bauch.', 'Atme ruhig ein und lange aus.'], achte: 'Ganz ohne Anstrengung', nicht: 'Nicht die Luft anhalten',
@@ -100,18 +121,19 @@ export const UEBUNGEN = {
 export const AKTIV = 50, WOCHENZIEL = 3;
 export const ruheVor = (liste, i) => i && UEBUNGEN[liste[i]].ort === UEBUNGEN[liste[i - 1]].ort ? 20 : 36;
 // Jeder Platz im Training hat eine Auswahl gleichwertiger Übungen. Von Training zu Training wird weitergedreht.
+// Bandübungen kommen immer direkt nach dem Wechsel zum Stuhl, da ist die Pause lang genug, um das Band zu holen.
 // Die Plätze sind nach Ort sortiert, damit niemand hin- und herlaufen muss.
 const PLAETZE = {
-  g: [['marschSitz'], ['fusswippe', 'schultern', 'armeHeben'], ['schultern', 'armeHeben', 'fusswippe'], ['aufstehen'], ['schulterblatt', 'haendeDruck'],
+  g: [['marschSitz'], ['fusswippe', 'schultern', 'armeHeben'], ['schultern', 'armeHeben', 'fusswippe'], ['aufstehen'], ['schulterblatt', 'kniestrecken', 'haendeDruck'],
     ['fersen'], ['beinSeite', 'beinHinten', 'ferseHeben'], ['beinHinten', 'ferseHeben', 'beinSeite'], ['gewicht', 'seitSchritt', 'poSpannen', 'ferseTippen'],
     ['wand'], ['bauchWand', 'wand'],
     ['miniKnie', 'sicherStehen', 'gehen'],
-    ['aufstehen'], ['haendeDruck', 'schulterblatt'], ['kniestrecken', 'armeHeben', 'marschSitz'], ['atmen']],
+    ['bandZiehen', 'bandAussen', 'bandHoch', 'bandArme', 'bandRunter'], ['bandArme', 'bandRunter', 'bandZiehen', 'bandAussen', 'bandHoch'], ['aufstehen'], ['atmen']],
   f: [['gehen', 'seitSchritt', 'ferseTippen'], ['gewicht', 'seitSchritt', 'ferseTippen'], ['fersen'], ['miniKnie'], ['beinSeite', 'ferseHeben', 'poSpannen'],
     ['wand'], ['bauchWand'],
     ['ferseTippen', 'gehen', 'seitSchritt'], ['fersen', 'gehen'], ['miniKnie', 'poSpannen'], ['ferseHeben', 'seitSchritt', 'beinSeite'],
     ['wand', 'bauchWand'],
-    ['schulterblatt', 'haendeDruck'], ['schultern', 'armeHeben'], ['fusswippe', 'haendeDruck', 'schulterblatt'], ['atmen']]
+    ['bandZiehen', 'bandAussen', 'bandHoch', 'bandArme', 'bandRunter'], ['bandAussen', 'bandRunter', 'bandArme', 'bandZiehen', 'bandHoch'], ['fusswippe', 'schultern', 'schulterblatt', 'armeHeben', 'haendeDruck'], ['atmen']]
 };
 export function plan(wer, nr) { // nr = Anzahl bisheriger Trainings
   const raus = [];
