@@ -38,13 +38,19 @@ const POSEN = {
     const f = sitzFuesse(); const i = s > 0 ? 0 : 1; f[i].y = .15 * k; f[i].z -= .03 * k; f[i].pitch = rad(6) * k;
     return { hip: [0, SITZ, 0], fuesse: f, haende: 'sitzflaeche', dinge: [{ typ: 'stuhl' }] };
   },
+  marschRing(k, s) { return { ...POSEN.marschSitz(k * .85, s), band: 'ring' }; },
+  knieRing(k, s) { return { ...POSEN.kniestrecken(k * .52, s), band: 'ringUnten' }; },
+  ferseRing(k, s) {
+    const f = sitzFuesse(), i = s > 0 ? 0 : 1; f[i] = fuss(s * .11, .4 - .2 * k, rad(22) * k, .1 * k * (1 - k));
+    return { hip: [0, SITZ, 0], fuesse: f, haende: 'sitzflaeche', dinge: [{ typ: 'stuhl' }], band: 'ringUnten' };
+  },
   fusswippe(k) {
     const p = k > 0 ? rad(30) * k : rad(24) * k;
     return { hip: [0, SITZ, 0], fuesse: [fuss(.11, .4, p), fuss(-.11, .4, p)], haende: 'schenkel', dinge: [{ typ: 'stuhl' }] };
   },
-  schultern(k) {
-    const w = k * Math.PI * 2; // hoch -> zurück -> tief -> vor
-    return { hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: 'schenkel', schulter: [0, .045 * (1 - Math.cos(w)) / 1.4 - .008, -.045 * Math.sin(w * .5)], dinge: [{ typ: 'stuhl' }] };
+  boxen(k, s) {
+    const h = x => { const w = x === s ? k : 0; return { p: [x * lerp(.12, .1, w), SITZ + lerp(.35, .39, w), lerp(.2, .465, w)], dir: [0, 1 - w * .8, lerp(.3, 1, w)], pole: [x * .5, -1, -.2] }; };
+    return { hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: [h(1), h(-1)], dinge: [{ typ: 'stuhl' }] };
   },
   schulterblatt(k) {
     const h = s => ({ p: [s * lerp(.19, .25, k), lerp(.81, .82, k), lerp(.28, .07, k)], dir: [0, .05, 1], pole: [s * .25, -.3, -1] });
@@ -113,14 +119,15 @@ const POSEN = {
     { p: [x * .08, SITZ + .34, .22], dir: [-x * .3, .2, 1], pole: [x, -.6, -.2] },
     { p: [x * lerp(.05, .25, k), SITZ + lerp(.30, .06, k), lerp(.25, .14, k)], dir: [x * .3, -.4, 1], pole: [x * .5, 0, -1] })); },
   bandArme(k) { return { ...band((s) => ({ p: [s * .2, SITZ + lerp(.12, .33, k), lerp(.29, .2, k)], dir: [0, lerp(.1, 1, k), lerp(1, -.1, k)], pole: [0, -.4, -1] })), band: 'sitz' }; },
+  bandVorne(k, s) { return { ...band(x => { const a = rad(x === s ? lerp(38, 82, k) : 38); return { p: [x * .2, SITZ + .425 - .465 * Math.cos(a), .465 * Math.sin(a)], dir: [0, -Math.cos(a), Math.sin(a)], pole: [x * .5, -1, 0] }; }), band: 'sitz' }; },
   poSpannen(k) { return { hip: [0, STAND, 0], fuesse: standFuesse(.1), haende: thekeHaende, dinge: [THEKE] }; },
   haendeDruck(k) {
     const h = s => ({ p: [s * lerp(.045, .026, k), .79, .27], dir: [-s * .05, 1, .15], pole: [s, -.55, -.1] });
     return { hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: [h(1), h(-1)], dinge: [{ typ: 'stuhl' }] };
   },
-  armeHeben(k) {
-    const a = rad(lerp(38, 86, k)), h = s => ({ p: [s * .2, SITZ + .425 - .485 * Math.cos(a), .485 * Math.sin(a)], dir: [0, -Math.cos(a), Math.sin(a)], pole: [s * .6, -1, 0] });
-    return { hip: [0, SITZ, 0], fuesse: sitzFuesse(), haende: [h(1), h(-1)], dinge: [{ typ: 'stuhl' }] };
+  hampel(k) {
+    const a = rad(lerp(16, 86, k)), h = s => ({ p: [s * (SCHULTER + .485 * Math.sin(a)), SITZ + .425 - .485 * Math.cos(a), .05], dir: [s * Math.sin(a), -Math.cos(a), .1], pole: [0, -.4, -1] });
+    const x = lerp(.1, .25, k), y = .16 * k * (1 - k); return { hip: [0, SITZ, 0], fuesse: [fuss(x, .4, 0, y), fuss(-x, .4, 0, y)], haende: [h(1), h(-1)], dinge: [{ typ: 'stuhl' }] };
   },
   bauchWand(k) {
     return { hip: [0, STAND - .025, 0], fuesse: [fuss(.11, .13), fuss(-.11, .13)], haende: bauchHaende(STAND + .12, .085 - .01 * k), bauch: -k * .7, dinge: [{ typ: 'wand', z: -.05 }] };
@@ -148,7 +155,7 @@ export class Buehne {
     Object.assign(this.licht.shadow.camera, { left: -1.6, right: 1.6, top: 2.2, bottom: -1.2, near: .5, far: 9 }); this.licht.shadow.bias = -.0006; this.licht.shadow.normalBias = .02;
     s.add(this.licht, this.licht.target);
     const boden = new T.Mesh(new T.CircleGeometry(4, 48), new T.ShadowMaterial({ color: '#000000', opacity: .55 })); boden.rotation.x = -Math.PI / 2; boden.receiveShadow = true; s.add(boden);
-    this.dinge = this.baueDinge(); this.baender = [0, 1, 2].map(() => { const b = this.mesh(new T.CylinderGeometry(1, 1, 1, 14).translate(0, .5, 0), this.m('#ffd21f', .5), s); b.visible = false; return b; }); this.pfeil = this.bauePfeil(); s.add(this.pfeil);
+    this.dinge = this.baueDinge(); this.baender = Array.from({ length: 6 }, () => { const b = this.mesh(new T.CylinderGeometry(1, 1, 1, 14).translate(0, .5, 0), this.m('#ffd21f', .5), s); b.visible = false; return b; }); this.pfeil = this.bauePfeil(); s.add(this.pfeil);
     this.person = null; this.az = 0;
   }
   m(farbe, rau = .85) { return new T.MeshStandardMaterial({ color: farbe, roughness: rau }); }
@@ -202,11 +209,15 @@ export class Buehne {
     const p = pol.clone().sub(n.clone().multiplyScalar(pol.dot(n))).normalize();
     return [a.clone().addScaledVector(n, x).addScaledVector(p, h), ziel];
   }
+  ringPunkte(huefte, knie, se, wo) { // drei Punkte ums Bein: vorne, außen, hinten
+    const t = knie.clone().sub(huefte).normalize(), m = huefte.clone().lerp(knie, wo), hoch = t.clone().cross(V(1, 0, 0)).normalize();
+    return [m.clone().addScaledVector(hoch, .05), m.clone().add(V(se * .052, 0, 0)), m.clone().addScaledVector(hoch, -.05)];
+  }
   lege(m, a, b) { m.position.copy(a); m.quaternion.setFromUnitVectors(UP, b.clone().sub(a).normalize()); }
 
   // Stellt die Figur in eine Haltung und gibt die Gelenkpunkte zurück (für Pfeile und Tests)
   stelle(pose, k, s = 1) {
-    const h = POSEN[pose](k, s), P = this.person, J = {}, hip = V(...h.hip), lean = h.lean || 0;
+    const h = POSEN[pose](k, s), P = this.person, J = {}, ring = [], hip = V(...h.hip), lean = h.lean || 0;
     P.rumpf.position.copy(hip); P.rumpf.rotation.x = lean; P.rumpf.updateMatrixWorld();
     P.kopf.position.set(0, .64, 0); P.kopf.rotation.x = -lean * .35;
     const bs = 1 + (h.bauch || 0) * .45; P.bauch.scale.set(bs, 1, bs);
@@ -219,7 +230,7 @@ export class Buehne {
       else { // Boden-Drehpunkt: Ballen beim Fersenheben, Ferse beim Zehenheben
         const dz = f.pitch >= 0 ? .12 : -.055; kn = V(f.x, f.y + KNOECHEL * c + dz * si, f.z + dz - dz * c + KNOECHEL * si);
       }
-      const [knie, k2] = this.ik(hg, kn, OBERSCHENKEL, UNTERSCHENKEL, V(se * .12, .1, 1)); this.lege(a.schenkel, hg, knie); this.lege(a.wade, knie, k2);
+      const [knie, k2] = this.ik(hg, kn, OBERSCHENKEL, UNTERSCHENKEL, V(se * .12, .1, 1)); this.lege(a.schenkel, hg, knie); this.lege(a.wade, knie, k2); ring.push(h.band === 'ringUnten' ? this.ringPunkte(knie, k2, se, .86) : this.ringPunkte(hg, knie, se, .82));
       a.fuss.position.copy(k2); a.fuss.rotation.set(f.pitch, se * .08, 0);
       // Arm
       const so = h.schulter || [0, 0, 0], sch = P.rumpf.localToWorld(V(se * SCHULTER, .425 + so[1], so[2]));
@@ -241,7 +252,8 @@ export class Buehne {
       if (d.typ === 'wand') { this.dinge.wand.visible = true; this.dinge.wand.position.z = d.z + Math.sign(d.z) * .025; }
     }
     // Band: gerade Stücke zwischen den Haltepunkten, gespannt wird es dünner
-    const hl = J.handL, hr = J.handR, e = x => V(x * .215, .485, .06), st = h.band === 'haende' ? [[hl, hr]] : h.band === 'sitz' ? [[hl, e(1)], [e(1), e(-1)], [e(-1), hr]] : [];
+    const rund = [...ring[0], ...ring[1].reverse()];
+    const hl = J.handL, hr = J.handR, e = x => V(x * .215, .485, .06), st = h.band === 'haende' ? [[hl, hr]] : h.band?.startsWith('ring') ? rund.map((p, i) => [p, rund[(i + 1) % 6]]) : h.band === 'sitz' ? [[hl, e(1)], [e(1), e(-1)], [e(-1), hr]] : [];
     this.baender.forEach((b, i) => { b.visible = !!st[i]; if (!st[i]) return; const [p, q] = st[i], l = p.distanceTo(q), d = clamp(.021 - l * .014, .010, .019); this.lege(b, p, q); b.scale.set(d, l, d); });
     return J;
   }
