@@ -35,6 +35,9 @@ main { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: tou
 #zig button { min-width: 60px; height: 60px; border-radius: 18px; font-size: 32px; font-weight: 700; background: var(--taste); } #zig #zPlus { min-width: 96px; background: var(--ink); color: var(--auf); }
 nav { flex: none; display: grid; grid-template-columns: 1fr 1fr; background: var(--karte); margin: 0 -16px; padding: 6px 12px calc(var(--sb) + 8px); border-top: 1px solid var(--linie); gap: 8px; }
 nav button { min-height: 56px; border-radius: 16px; font-size: 21px; font-weight: 700; color: var(--leise); } nav [aria-pressed=true] { background: var(--taste); color: var(--ink); }
+/* Erstes Öffnen */
+#erst { position: fixed; inset: 0; z-index: 8; background: var(--bg); overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: 20px; padding: calc(var(--sa) + 20px) 20px calc(var(--sb) + 20px); } #erst h1 { font-size: 40px; line-height: 1.1; margin-bottom: 6px; }
+#erst [data-ich] { width: 100%; max-width: 480px; min-height: min(26vh, 200px); border-radius: 32px; font-size: 56px; font-weight: 900; color: var(--auf); background: #ff5c94; } #erst [data-ich=f] { background: #45a8ff; }
 /* Fortschritt */
 #fort { padding: 14px 0 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .karte { background: var(--karte); border-radius: 22px; padding: 18px; } .karte h2 { font-size: 23px; line-height: 1.2; margin-bottom: 10px; text-wrap: balance; } .karte p { color: var(--leise); font-size: 18px; } .karte p + p { margin-top: 8px; }
@@ -75,8 +78,9 @@ svg.dia { width: 100%; display: block; margin-top: 12px; } svg.dia text { font: 
 </style>
 </head>
 <body>
+<div id="erst" hidden><h1>Wer bist du?</h1><button data-ich="g">Gabi</button><button data-ich="f">Franz</button><button class="klein" id="erstZu">Ich schaue nur zu</button></div>
 <div id="app">
-  <div class="wahl" role="group" aria-label="Wer bist du?"><button data-wer="g">Gabi</button><button data-wer="f">Franz</button></div>
+  <div class="wahl" id="wahl" role="group" aria-label="Wen anzeigen?" hidden><button data-wer="g">Gabi</button><button data-wer="f">Franz</button></div>
   <main>
     <section id="start">
       <p id="hinweis" hidden></p>

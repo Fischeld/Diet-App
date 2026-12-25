@@ -56,6 +56,7 @@ function einladung(text) {
   try {
     const j = JSON.parse(b64d(decodeURIComponent(text.trim().replace(/^.*#start=/, ''))));
     if (!/^[\w.-]+\/[\w.-]+$/.test(j.r) || !j.t) throw 0;
+    if (cfg.zuschauer) cfg.fest = false;
     Object.assign(cfg, { repo: j.r, token: j.t, zuschauer: false, offen: true }); sichern(); sync(); return true;
   } catch { return false; }
 }
@@ -83,6 +84,8 @@ let wach = null; const wachhalten = async () => { try { wach = await navigator.w
 let seite = 'start';
 function render() {
   const w = cfg.wer; document.body.className = w;
+  // Einmal beim ersten Öffnen fragen, danach gehört das Handy dieser Person. Nur wer zuschaut, wechselt zwischen beiden.
+  $('erst').hidden = !!(cfg.fest || cfg.zuschauer); $('wahl').hidden = !cfg.zuschauer;
   document.querySelectorAll('[data-wer]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wer === w));
   document.querySelectorAll('[data-seite]').forEach(b => b.setAttribute('aria-pressed', b.dataset.seite === seite));
   $('start').hidden = seite !== 'start'; $('fort').hidden = seite !== 'fort';
@@ -95,6 +98,8 @@ function render() {
   if (seite === 'fort') fortschritt();
 }
 document.querySelectorAll('[data-wer]').forEach(b => b.onclick = () => { cfg.wer = b.dataset.wer; sichern(); render(); });
+document.querySelectorAll('[data-ich]').forEach(b => b.onclick = () => { cfg.wer = b.dataset.ich; cfg.fest = true; seite = 'start'; sichern(); render(); });
+$('erstZu').onclick = () => einstellungen();
 document.querySelectorAll('[data-seite]').forEach(b => b.onclick = () => { seite = b.dataset.seite; render(); document.querySelector('main').scrollTop = 0; });
 const setzeZig = n => { D().z[tag()] = { n: Math.max(0, n), at: Date.now() }; geaendert(); };
 $('zPlus').onclick = () => { setzeZig((D().z[tag()]?.n || 0) + 1); if (!D().norm) frageNorm(); };
@@ -235,10 +240,12 @@ function einstellungen() {
     ${an ? `<button class="knopf" id="eEin">Einladung für das andere Handy teilen</button><button class="knopf" id="eZu">Dieses Handy schaut nur zu: <b>${cfg.zuschauer ? 'Ja' : 'Nein'}</b></button><button class="knopf" id="eAus">Verbindung trennen</button>`
       : `<label>Einladung einfügen<input id="eCode" autocomplete="off" autocapitalize="off" placeholder="Link hier einfügen"></label><button class="knopf gruen" id="eJoin">Verbinden</button>
       <details><summary style="font-size:19px;padding:10px 0">Zum ersten Mal einrichten</summary><div style="display:grid;gap:12px"><label>Privates GitHub-Repo<input id="eRepo" autocomplete="off" autocapitalize="off" value="Fischeld/sport-data"></label><label>Schlüssel (Fine-grained Token, Contents: Read and write)<input id="eTok" type="password" autocomplete="off"></label><button class="knopf" id="eNeu">Als Zuschauer verbinden</button></div></details>`}
+    ${cfg.fest && !cfg.zuschauer ? `<button class="knopf" id="eWer">✎ Handy von <b>${NAME[cfg.wer]}</b></button>` : ''}
     <button class="knopf" id="eZ">Zurück</button>`, { eZ: () => { zu(); render(); } });
+  if ($('eWer')) $('eWer').onclick = () => { cfg.fest = false; sichern(); zu(); render(); };
   if (an) {
-    $('eZu').onclick = async () => { if (cfg.offen) { await sync(); if (cfg.offen) return toast('Bitte mit Internet noch einmal versuchen'); } cfg.zuschauer = !cfg.zuschauer; sichern(); await sync(); render(); einstellungen(); };
-    $('eAus').onclick = () => { delete cfg.repo; delete cfg.token; cfg.zuschauer = false; sichern(); render(); einstellungen(); };
+    $('eZu').onclick = async () => { if (cfg.offen) { await sync(); if (cfg.offen) return toast('Bitte mit Internet noch einmal versuchen'); } cfg.zuschauer = !cfg.zuschauer; cfg.fest = false; sichern(); await sync(); render(); einstellungen(); };
+    $('eAus').onclick = () => { if (cfg.zuschauer) cfg.fest = false; delete cfg.repo; delete cfg.token; cfg.zuschauer = false; sichern(); render(); einstellungen(); };
     $('eEin').onclick = async () => { const url = location.origin + location.pathname + '#start=' + encodeURIComponent(b64e(JSON.stringify({ r: cfg.repo, t: cfg.token }))); try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); toast('Link kopiert'); } } catch (e) { if (e.name !== 'AbortError') toast('Teilen nicht möglich'); } };
   } else {
     $('eJoin').onclick = () => { if (einladung($('eCode').value)) { toast('Verbunden ✓'); zu(); render(); } else toast('Das ist keine gültige Einladung'); };
