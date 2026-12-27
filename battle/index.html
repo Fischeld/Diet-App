@@ -65,6 +65,9 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--dim)
 .trow{margin-bottom:12px} .tl{font-size:13px;font-weight:700;color:var(--dim);margin:0 0 6px 4px}
 .tv{position:relative;flex:1;text-align:center;font-size:34px;font-weight:900}
 .tv input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.pcol{flex:1;text-align:center} .pcol .big{font-size:56px;margin:4px 0}
+.pm{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--dim)}
+.pm button{padding:6px 12px;border-radius:10px;background:var(--card2);color:var(--txt);font-weight:700}
 .hint{text-align:center;color:var(--dim);font-size:14px;margin-top:10px}
 
 /* Zeiträume */
@@ -169,7 +172,7 @@ canvas.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   <details class="small" style="margin-top:14px"><summary>Wie wird gerechnet?</summary>
     <p>😴 Ideal: 7:15 bis 8:00 Std. Jede Stunde zu wenig <b>oder zu viel</b>: −15 %</p>
     <p>🌙 Nach Mitternacht eingeschlafen: −2 % pro Stunde (max. −10 %)</p>
-    <p>🚬 1. Zigarette −5 %, jede weitere 0,5 % mehr (−5; −5,5; −6 …). 5 Zigaretten = −30 %</p>
+    <p>🚬 1. Zigarette −5 %, jede weitere 0,5 % mehr (−5; −5,5; −6 …). 5 Zigaretten = −30 %<br>🟤 1 Snus zählt wie 0,65 Zigaretten</p>
     <p>Höhere % gewinnt den Tag. Woche/Monat/Jahr: höherer Durchschnitt. Nur Tage, an denen beide eingetragen haben. Rang = Anzahl Tagessiege.</p>
   </details>
   <button class="btn" id="dlgClose">Fertig</button>
@@ -197,7 +200,14 @@ const mkSleep = (s, w) => ({ s, w, h: (((toMin(w) - toMin(s)) % 1440) + 1440) % 
 const showE = v => typeof v === 'number' ? fmtH(v) : `${v.s}–${v.w}`;
 // Steigend: 1. Zigarette −5 %, jede weitere 0,5 % mehr (5; 5,5; 6 …) -> Summe = 5c + c(c−1)/4 (5 Zig. = −30 %)
 const penP = c => 5 * c + c * (c - 1) / 4;
-const scoreP = c => Math.max(0, Math.round(100 - penP(c)));
+// Pauls Eintrag: Zahl (nur Zigaretten, alt) oder {z: Zigaretten, s: Snus}. 1 Snus zählt wie 0,65 Zigaretten.
+const SNUS_FAKTOR = 0.65;
+const cigOf = v => v == null ? 0 : typeof v === 'number' ? v : v.z || 0;
+const snusOf = v => v == null || typeof v === 'number' ? 0 : v.s || 0;
+const eqP = v => cigOf(v) + snusOf(v) * SNUS_FAKTOR;
+const mkP = (z, sn) => sn ? { z, s: sn } : z;
+const scoreP = v => Math.max(0, Math.round(100 - penP(eqP(v))));
+const showP = v => { const z = cigOf(v), sn = snusOf(v); return z === 0 && sn === 0 ? 'rauchfrei' : [z ? z + ' 🚬' : '', sn ? sn + ' Snus' : ''].filter(Boolean).join(' · '); };
 const NAME = { e: 'Elias', p: 'Paul' }, FACE = { e: '😴', p: '🚭' }, OTHER = { e: 'p', p: 'e' };
 
 // ================= Daten (gleiche Speicher-Schlüssel wie bisher: battle-data / battle-cfg) =================
@@ -379,7 +389,7 @@ function vHome() {
       <div class="sc num">${q.n ? `<span class="te">${q.e}</span> <span class="dim">:</span> <span class="tp">${q.p}</span>` : '<span class="dim">–</span>'}</div></button>`;
   }).join('');
   return `
-  <div class="card arena">${fighter('e', se, data.e[k] != null ? showE(data.e[k]) : '')}<div class="vs">VS</div>${fighter('p', sp, data.p[k] != null ? data.p[k] + ' 🚬' : '')}</div>
+  <div class="card arena">${fighter('e', se, data.e[k] != null ? showE(data.e[k]) : '')}<div class="vs">VS</div>${fighter('p', sp, data.p[k] != null ? showP(data.p[k]) : '')}</div>
   <div class="status">${status}</div>
   ${vInput()}
   <h2>Laufende Battles</h2><div class="tri">${tri}</div>
@@ -400,11 +410,13 @@ function vInput() {
       <div class="hint" id="sum">${sumTxt()}</div>
       <button class="go ${v != null && typeof v === 'object' && v.s === draft.s && v.w === draft.w ? 'dark' : 'ge'}" id="saveE">${v != null ? '✓ Gespeichert · ändern' : 'Eintragen'} · <span id="prev">${scoreE(mkSleep(draft.s, draft.w))}%</span></button></div>`;
   }
-  const c = data.p[k];
-  return `<h2>Dein Eintrag</h2><div class="card act">${nav('🚬 Zigaretten')}
-    <div class="big num tp">${c == null ? '–' : c}</div>
-    <div class="row"><button class="go dark" style="flex:.45" data-pc="-1">−1</button><button class="go gp" data-pc="1">+1 🚬</button></div>
-    ${c == null ? '<button class="go ok" data-pc="0">Rauchfrei ✓</button>' : `<div class="hint">${scoreP(c)}% · ${c === 0 ? 'rauchfrei 💪' : '−' + c * MIN_PRO_ZIG + ' Min. Lebenszeit'} · nächste −${String(penP(c + 1) - penP(c)).replace('.', ',')} %</div>`}</div>`;
+  const v = data.p[k], z = cigOf(v), sn = snusOf(v), eq = eqP(v);
+  const cost = add => String(Math.round((penP(eq + add) - penP(eq)) * 10) / 10).replace('.', ',');
+  const col = (id, lbl, n, add) => `<div class="pcol"><div class="tl">${lbl}</div><div class="big num tp">${v == null ? '–' : n}</div>
+    <button class="go gp" data-pc="${id}" data-d="1">+1</button><div class="pm"><button data-pc="${id}" data-d="-1">−1</button><span>nächste −${cost(add)} %</span></div></div>`;
+  return `<h2>Dein Eintrag</h2><div class="card act">${nav('🚭 Rauchen')}
+    <div class="row">${col('z', '🚬 Zigaretten', z, 1)}${col('s', '🟤 Snus', sn, SNUS_FAKTOR)}</div>
+    ${v == null ? '<button class="go ok" data-pc="0">Rauchfrei ✓</button>' : `<div class="hint">${scoreP(v)}% · ${eq === 0 ? 'rauchfrei 💪' : '−' + Math.round(eq * MIN_PRO_ZIG) + ' Min. Lebenszeit'}</div>`}</div>`;
 }
 
 function rankCard(w, s, compact) {
@@ -425,7 +437,7 @@ function vBattles() {
   const rows = all.slice(0, bshow).map(r => {
     const [a, b] = periodLabel(btype, r.start), k = key(r.start);
     const em = r.w === 'e' ? '😴' : r.w === 'p' ? '🚭' : r.w === 'x' ? '🤝' : '·';
-    const sub = btype === 'day' ? [data.e[k] != null ? showE(data.e[k]) : '–', data.p[k] != null ? data.p[k] + ' 🚬' : '–'].join(' · ')
+    const sub = btype === 'day' ? [data.e[k] != null ? showE(data.e[k]) : '–', data.p[k] != null ? showP(data.p[k]) : '–'].join(' · ')
       : (b ? b + ' · ' : '') + (r.n ? `Tage ${r.we}:${r.wp}` : 'keine Battle-Tage');
     return `<div class="it"><div class="d">${a}${r.done ? '' : '<span class="live">LIVE</span>'}<small>${sub}</small></div>
       <div class="v num te ${r.w === 'p' ? 'l' : ''}">${r.e == null ? '–' : r.e + '%'}</div><div class="m">${em}</div><div class="v num tp ${r.w === 'e' ? 'l' : ''}">${r.p == null ? '–' : r.p + '%'}</div></div>`;
@@ -468,8 +480,11 @@ document.addEventListener('click', e => {
   if (t.dataset.tm) { const id = t.dataset.tm, m = Math.round(toMin(draft[id]) / 15) * 15 + +t.dataset.dm; draft[id] = fromMin(m); updDraft(); return; }
   if (t.id === 'saveE') { const v = mkSleep(draft.s, draft.w); setVal('e', key(inDay), v); toast(`😴 ${fmtH(v.h)} · ${scoreE(v)}%`); return; }
   if (t.dataset.pc != null) {
-    const k = key(inDay), cur = data.p[k], n = +t.dataset.pc === 0 ? 0 : Math.max(0, (cur || 0) + +t.dataset.pc);
-    if (navigator.vibrate) navigator.vibrate(15); setVal('p', k, n); return;
+    const k = key(inDay), cur = data.p[k]; let z = cigOf(cur), sn = snusOf(cur);
+    if (t.dataset.pc === 'z') z = Math.max(0, z + +t.dataset.d);
+    else if (t.dataset.pc === 's') sn = Math.max(0, sn + +t.dataset.d);
+    else { z = 0; sn = 0; }
+    if (navigator.vibrate) navigator.vibrate(15); setVal('p', k, mkP(z, sn)); return;
   }
 });
 document.addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.ti; if (id && e.target.value) { draft[id] = e.target.value.slice(0, 5); updDraft(); } });
