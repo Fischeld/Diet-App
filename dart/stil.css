@@ -33,7 +33,9 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 .sp { display:flex; gap:10px; align-items:center; }
 .sp b { width:26px; text-align:center; color:var(--g); font-size:19px; }
 .sp button { min-height:52px; }
-.sp input { flex:1; min-width:0; font:inherit; font-size:19px; font-weight:650; color:var(--t); background:var(--bg); border:0; border-radius:12px; padding:0 14px; min-height:52px; user-select:text; -webkit-user-select:text; }
+.sp .nameKnopf { flex:1; min-width:0; width:auto; display:flex; align-items:center; gap:8px; padding:0 14px; color:var(--t); font-size:19px; font-weight:650; text-align:left; }
+.nameKnopf span { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nameKnopf i { font-style:normal; color:var(--g); }
 .sp button { width:52px; border-radius:12px; background:var(--bg); color:var(--g); font-size:22px; }
 .dazu { min-height:54px; font-weight:800; font-size:19px; color:#7ff0b0; border:2px dashed #2c6b49; border-radius:12px; }
 .schalter { display:flex; gap:10px; align-items:center; justify-content:center; color:var(--g); min-height:44px; }
@@ -74,8 +76,6 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 #brett svg .neu { animation:treffer .45s ease-out 3; }
 @keyframes treffer { 50% { fill:#fff; } }
 #korrektur,#namen { z-index:5; }
-#namen { overflow-y:auto; }
-#namen > * { width:100%; max-width:520px; margin:0 auto; flex:none; }
 #kamera { position:absolute; left:0; bottom:60px; width:76px; height:76px; object-fit:cover; border-radius:14px; border:2px solid var(--l); cursor:pointer; }
 #kamera.gross { inset:0 0 60px 0; width:100%; height:calc(100% - 60px); object-fit:contain; background:#000; }
 .kSeite,.kFeld { display:flex; flex-direction:column; gap:10px; min-height:0; }
@@ -93,6 +93,15 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 #kZahlen button { min-height:44px; border-radius:12px; background:var(--k); font-size:22px; font-weight:800; }
 #kZahlen .akt { background:var(--gelb); color:#111; }
 .kFeld .klein { font-size:19px; font-weight:800; }
+#namen { z-index:5; justify-content:center; }
+#namen > * { flex:none; width:100%; max-width:640px; margin:0 auto; }
+#nText { font-size:40px; font-weight:900; text-align:center; min-height:1.3em; overflow:hidden; white-space:nowrap; }
+#nText::after { content:''; display:inline-block; width:3px; height:.9em; margin-left:3px; vertical-align:-.1em; background:var(--gelb); }
+#nText.leer { color:#59626e; }
+#nTasten { display:flex; flex-direction:column; gap:8px; }
+#nTasten div { display:flex; gap:5px; justify-content:center; }
+#nTasten button { flex:1 1 0; max-width:9%; min-width:0; min-height:54px; border-radius:9px; background:var(--k); font-size:21px; font-weight:650; }
+#nTasten .breit { max-width:18%; flex-grow:2; }
 #sieg { z-index:6; align-items:center; justify-content:center; text-align:center; }
 #sGewinner { font-size:min(16vw,84px); font-weight:900; letter-spacing:-.03em; line-height:1; }
 #sInfo { color:var(--g); font-size:20px; margin-bottom:20px; }
@@ -111,6 +120,10 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
   #kWahl { flex-wrap:wrap; }
   #kWahl button { flex:1 0 28%; min-height:50px; }
   #los { position:static; }
+  #namen { gap:8px; }
+  #nText { font-size:30px; }
+  #nTasten { gap:5px; }
+  #nTasten button { min-height:42px; }
   .logo { flex-direction:row; margin-bottom:6px; }
   .logo img { width:90px; height:90px; border-radius:22px; }
   .unten { margin:0 0 0 auto; max-width:300px; }

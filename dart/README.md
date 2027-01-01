@@ -9,6 +9,7 @@ Live: https://fischeld.github.io/Diet-App/dart/ · Steeldart, 301/501/Training, 
 - `app.js`: Kamera, Einrichten, Spielregeln, Korrektur. localStorage `darts.v1`.
 - Ansager: `stimme.bin` enthält alle Ansagen als einzelne MP3 hintereinander, `stimme.json` Name → [Start, Länge] in Bytes. Englisch wie im Profi-Darts: `n57` ruhig, `e140` begeistert, dazu Sprüche. Was wann kommt, steht in `ansage`, `ansageDran` und `gewonnen`. ElevenLabs, eigene Stimme „DARTS Caller Tief“, Modell Eleven v4.
 - Ablauf der Seiten: Start Game → Players/Game → Kamera (Play) → Spiel. „Ohne Kamera“ spielt mit Zahlenfeld.
+- Namen: eigene Tasten (`umbenennen`), kein Textfeld. In der installierten iPhone-App bleibt die Tastatur sonst manchmal zu.
 - Korrektur: Tipp auf einen Wurf oder die Scheibe. Oben die drei Darts, darunter die wahrscheinlichsten Nachbarfelder (`nachbarn`), dann Single/Double/Triple und die Zahl. ＋ trägt einen übersehenen Dart nach (das Kamerabild landet dann bei den Fehlerbildern).
 - Wackeln: `deckung` legt jedes Bild auf das erste Vergleichsbild (Verschieben, Drehen, Zoom), `unterschied` gleicht flackernde Lichtstreifen und dunkle Räume aus. Ohne das reicht 1 Pixel Wackeln, und kein Wurf wird erkannt. Immer mit `stress.js` prüfen (Projektdateien darts/simulator).
 - Kamera: 26 bis 54° schräg zum Board. Frontal ist die Spitze verdeckt, flacher werden die Felder zu schmal.
@@ -16,4 +17,4 @@ Live: https://fischeld.github.io/Diet-App/dart/ · Steeldart, 301/501/Training, 
 
 Genauigkeit in der 3D-Simulation (90 neue Würfe, 27 bis 50°): 91 % richtige Punkte, 97 % wenn der Dart mehr als 2 mm vom Draht weg ist, typischer Fehler 1,2 mm. Mit echten Darts noch nicht gemessen.
 
-Bei jeder Änderung `CACHE` in `sw.js` hochzählen (`darts-vN`).
+Bei jeder Änderung `CACHE` in `sw.js` hochzählen (`darts-vN`), dazu „Version N“ auf der Startseite.
