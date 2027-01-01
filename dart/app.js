@@ -37,11 +37,11 @@ function aufbau() {
   const box = $('spieler'); box.innerHTML = '';
   einst.namen.forEach((n, i) => {
     const z = document.createElement('div'); z.className = 'sp'; z.innerHTML = `<b>${i + 1}</b>`;
-    const e = document.createElement('button'); e.className = 'nameKnopf'; e.innerHTML = `<span>${sicher(n.trim() || 'Player ' + (i + 1))}</span><i>✎</i>`; e.setAttribute('aria-label', 'Name von Player ' + (i + 1) + ' ändern'); e.onclick = () => umbenennen(i); z.append(e);
+    z.append(namensfeld(i));
     if (einst.namen.length > 1) { const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Spieler entfernen'); x.onclick = () => { einst.namen.splice(i, 1); merken(); aufbau(); }; z.append(x); }
     box.append(z);
   });
-  if (einst.namen.length < 4) { const b = document.createElement('button'); b.className = 'dazu'; b.textContent = '＋ Add Player'; b.onclick = () => { einst.namen.push(''); merken(); aufbau(); umbenennen(einst.namen.length - 1); }; box.append(b); }
+  if (einst.namen.length < 4) { const b = document.createElement('button'); b.className = 'dazu'; b.textContent = '＋ Add Player'; b.onclick = () => { einst.namen.push(''); merken(); aufbau(); }; box.append(b); }
   zeige('aufbau');
 }
 $('stimme').onchange = e => { einst.ansage = e.target.checked; merken(); tonAn(); if (einst.ansage) sag(['e180a1']); else still(); };
@@ -283,34 +283,24 @@ $('kamera').onclick = () => $('kamera').classList.toggle('gross');
 $('los').onclick = async () => { tonAn(); const w = await einrichten(); if (w) { neuesSpiel(); spielen(w); } else { kameraAus(); aufbau(); } };
 
 /* ---------- Umbenennen ---------- */
-// Eigene Tasten statt Textfeld: in der installierten iPhone-App geht die Tastatur bei Textfeldern nicht immer auf
-let nIdx = 0, nText = '';
-const nZeige = () => { $('nText').textContent = nText || 'Player ' + (nIdx + 1); $('nText').className = nText ? '' : 'leer'; const gross = !nText || / $/.test(nText); for (const b of $('nTasten').querySelectorAll('[data-t]')) b.textContent = gross ? b.dataset.t.toUpperCase() : b.dataset.t; };
-function nTaste(t) {
-  if (t === '⌫') nText = nText.slice(0, -1);
-  else if (nText.length < 14) nText += !nText || / $/.test(nText) ? t.toUpperCase() : t;
-  nText = nText.trimStart(); nZeige();
+// Normales Textfeld mit der Handy-Tastatur. Nie per Code fokussieren: in der installierten iPhone-App
+// ist das Feld dann markiert, die Tastatur bleibt aber zu, und auch ein Tipp hilft nicht mehr.
+function namensfeld(i) {
+  const e = document.createElement('input'); e.type = 'text'; e.value = einst.namen[i]; e.placeholder = 'Player ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.autocapitalize = 'words'; e.spellcheck = false; e.enterKeyHint = 'done'; e.setAttribute('aria-label', 'Name Player ' + (i + 1));
+  e.oninput = () => { einst.namen[i] = e.value; merken(); if (S) S.sp[i].name = e.value.trim() || 'Player ' + (i + 1); };
+  e.onkeydown = k => { if (k.key === 'Enter') e.blur(); };
+  // Feld hat schon den Fokus, aber die Tastatur ist zu: beim Tippen einmal neu fokussieren
+  e.ontouchend = () => { const v = window.visualViewport; if (e === document.activeElement && v && v.height > innerHeight * .85) { e.blur(); e.focus(); } };
+  e.onblur = () => setTimeout(() => { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') scrollTo(0, 0); }, 60);
+  return e;
 }
-function umbenennen(i) { nIdx = i; nText = einst.namen[i].trim(); nZeige(); $('namen').hidden = false; }
-function nFertig() {
-  einst.namen[nIdx] = nText.trim(); merken(); $('namen').hidden = true;
-  if (S) { S.sp[nIdx].name = nText.trim() || 'Player ' + (nIdx + 1); zeichne(); } else aufbau();
+function umbenennen() {
+  const box = $('nListe'); box.innerHTML = '';
+  S.sp.forEach((q, i) => { const z = document.createElement('div'); z.className = 'sp'; z.innerHTML = `<b>${i + 1}</b>`; z.append(namensfeld(i)); box.append(z); });
+  $('namen').hidden = false;
 }
-for (const reihe of ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnm⌫']) {
-  const z = document.createElement('div');
-  for (const t of reihe) { const b = document.createElement('button'); if (t === '⌫') { b.textContent = t; b.className = 'breit'; b.setAttribute('aria-label', 'Löschen'); } else b.dataset.t = t; b.onclick = () => nTaste(t); z.append(b); }
-  $('nTasten').append(z);
-}
-$('nLeer').onclick = () => nTaste(' ');
-$('nWeg').onclick = () => { nText = ''; nZeige(); };
-$('nFertig').onclick = nFertig;
-document.addEventListener('keydown', e => {      // echte Tastatur am Computer
-  if ($('namen').hidden || e.ctrlKey || e.metaKey) return;
-  if (e.key === 'Enter') nFertig(); else if (e.key === 'Backspace') nTaste('⌫'); else if (e.key.length === 1) nTaste(e.key); else return;
-  e.preventDefault();
-});
-$('name').onclick = () => umbenennen(S.dran);
-$('tafel').onclick = e => { const d = e.target.closest('#tafel > div'); if (d) umbenennen([...$('tafel').children].indexOf(d)); };
+$('name').onclick = $('tafel').onclick = umbenennen;
+$('nFertig').onclick = () => { document.activeElement.blur(); $('namen').hidden = true; zeichne(); };
 
 /* ---------- Korrektur ---------- */
 let kIdx = 0, kNeu = false, kWeiter = false;   // kWeiter: Darts wurden gezogen, während man noch ausbessert
