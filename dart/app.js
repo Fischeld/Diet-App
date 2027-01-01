@@ -37,12 +37,11 @@ function aufbau() {
   const box = $('spieler'); box.innerHTML = '';
   einst.namen.forEach((n, i) => {
     const z = document.createElement('div'); z.className = 'sp'; z.innerHTML = `<b>${i + 1}</b>`;
-    const e = document.createElement('input'); e.value = n; e.placeholder = 'Player ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.setAttribute('aria-label', 'Name Player ' + (i + 1));
-    e.oninput = () => { einst.namen[i] = e.value; merken(); }; z.append(e);
+    const e = document.createElement('button'); e.className = 'nameKnopf'; e.innerHTML = `<span>${sicher(n.trim() || 'Player ' + (i + 1))}</span><i>✎</i>`; e.setAttribute('aria-label', 'Name von Player ' + (i + 1) + ' ändern'); e.onclick = () => umbenennen(i); z.append(e);
     if (einst.namen.length > 1) { const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Spieler entfernen'); x.onclick = () => { einst.namen.splice(i, 1); merken(); aufbau(); }; z.append(x); }
     box.append(z);
   });
-  if (einst.namen.length < 4) { const b = document.createElement('button'); b.className = 'dazu'; b.textContent = '＋ Add Player'; b.onclick = () => { einst.namen.push(''); merken(); aufbau(); $('spieler').querySelector('.sp:last-of-type input').focus(); }; box.append(b); }
+  if (einst.namen.length < 4) { const b = document.createElement('button'); b.className = 'dazu'; b.textContent = '＋ Add Player'; b.onclick = () => { einst.namen.push(''); merken(); aufbau(); umbenennen(einst.namen.length - 1); }; box.append(b); }
   zeige('aufbau');
 }
 $('stimme').onchange = e => { einst.ansage = e.target.checked; merken(); tonAn(); if (einst.ansage) sag(['e180a1']); else still(); };
@@ -284,19 +283,34 @@ $('kamera').onclick = () => $('kamera').classList.toggle('gross');
 $('los').onclick = async () => { tonAn(); const w = await einrichten(); if (w) { neuesSpiel(); spielen(w); } else { kameraAus(); aufbau(); } };
 
 /* ---------- Umbenennen ---------- */
-function umbenennen() {
-  const box = $('nListe'); box.innerHTML = '';
-  S.sp.forEach((q, i) => {
-    const z = document.createElement('div'), e = document.createElement('input'); z.className = 'sp';
-    e.value = einst.namen[i]; e.placeholder = 'Player ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.setAttribute('aria-label', 'Name Player ' + (i + 1));
-    e.oninput = () => { einst.namen[i] = e.value; q.name = e.value.trim() || 'Player ' + (i + 1); merken(); };
-    e.onkeydown = k => { if (k.key === 'Enter') $('nFertig').click(); };
-    z.append(e); box.append(z);
-  });
-  $('namen').hidden = false;
+// Eigene Tasten statt Textfeld: in der installierten iPhone-App geht die Tastatur bei Textfeldern nicht immer auf
+let nIdx = 0, nText = '';
+const nZeige = () => { $('nText').textContent = nText || 'Player ' + (nIdx + 1); $('nText').className = nText ? '' : 'leer'; const gross = !nText || / $/.test(nText); for (const b of $('nTasten').querySelectorAll('[data-t]')) b.textContent = gross ? b.dataset.t.toUpperCase() : b.dataset.t; };
+function nTaste(t) {
+  if (t === '⌫') nText = nText.slice(0, -1);
+  else if (nText.length < 14) nText += !nText || / $/.test(nText) ? t.toUpperCase() : t;
+  nText = nText.trimStart(); nZeige();
 }
-$('name').onclick = $('tafel').onclick = umbenennen;
-$('nFertig').onclick = () => { document.activeElement.blur(); $('namen').hidden = true; zeichne(); };
+function umbenennen(i) { nIdx = i; nText = einst.namen[i].trim(); nZeige(); $('namen').hidden = false; }
+function nFertig() {
+  einst.namen[nIdx] = nText.trim(); merken(); $('namen').hidden = true;
+  if (S) { S.sp[nIdx].name = nText.trim() || 'Player ' + (nIdx + 1); zeichne(); } else aufbau();
+}
+for (const reihe of ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnm⌫']) {
+  const z = document.createElement('div');
+  for (const t of reihe) { const b = document.createElement('button'); if (t === '⌫') { b.textContent = t; b.className = 'breit'; b.setAttribute('aria-label', 'Löschen'); } else b.dataset.t = t; b.onclick = () => nTaste(t); z.append(b); }
+  $('nTasten').append(z);
+}
+$('nLeer').onclick = () => nTaste(' ');
+$('nWeg').onclick = () => { nText = ''; nZeige(); };
+$('nFertig').onclick = nFertig;
+document.addEventListener('keydown', e => {      // echte Tastatur am Computer
+  if ($('namen').hidden || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Enter') nFertig(); else if (e.key === 'Backspace') nTaste('⌫'); else if (e.key.length === 1) nTaste(e.key); else return;
+  e.preventDefault();
+});
+$('name').onclick = () => umbenennen(S.dran);
+$('tafel').onclick = e => { const d = e.target.closest('#tafel > div'); if (d) umbenennen([...$('tafel').children].indexOf(d)); };
 
 /* ---------- Korrektur ---------- */
 let kIdx = 0, kNeu = false, kWeiter = false;   // kWeiter: Darts wurden gezogen, während man noch ausbessert
