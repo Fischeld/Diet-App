@@ -1,7 +1,11 @@
 :root { --bg:#0b0d10; --k:#171b21; --l:#2a313b; --t:#f3f1ea; --g:#98a1ad; --rot:#e5383b; --gruen:#1fa463; --gelb:#ffc53d; }
 * { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent; }
 [hidden] { display:none !important; }
-html,body { height:100%; background:var(--bg); color:var(--t); font:17px/1.35 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif; overflow:hidden; user-select:none; -webkit-user-select:none; }
+/* Nur Kamera- und Spielseiten sind festgestellt. Seiten mit Textfeldern (.formular) sind normale, scrollende Seiten:
+   auf dem iPhone ließen sich die Felder in der festgestellten Seite nicht antippen (Vermutung). */
+html.fest,html.fest body { height:100%; overflow:hidden; }
+.fest .seite { user-select:none; -webkit-user-select:none; }
+html,body { background:var(--bg); color:var(--t); font:17px/1.35 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif; }
 button { font:inherit; color:inherit; border:0; background:none; cursor:pointer; touch-action:manipulation; }
 button:focus-visible, input:focus-visible { outline:3px solid var(--gelb); outline-offset:2px; }
 .seite { position:fixed; inset:0; padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 16px); display:flex; flex-direction:column; gap:14px; background:var(--bg); }
@@ -17,10 +21,11 @@ button:focus-visible, input:focus-visible { outline:3px solid var(--gelb); outli
 .rund { width:46px; height:46px; flex:none; border-radius:50%; background:var(--k); font-size:24px; line-height:1; }
 .hinweis { font-size:20px; font-weight:750; text-align:center; }
 
-#start,#aufbau { overflow-y:auto; max-width:520px; margin:0 auto; justify-content:safe center; box-shadow:0 0 0 100vmax var(--bg); }
+html:not(.fest) { min-height:100%; }
+.formular { position:relative; z-index:5; max-width:520px; margin:0 auto; min-height:100vh; min-height:100lvh; background:var(--bg); display:flex; flex-direction:column; gap:14px; padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px); box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax); }
+#start { overflow-y:auto; max-width:520px; margin:0 auto; justify-content:safe center; box-shadow:0 0 0 100vmax var(--bg); }
 #startGame,#los { flex:none; }
 #startGame { min-height:84px; font-size:28px; }
-#los { position:sticky; bottom:0; }
 #aufbau > * { flex:none; }
 .logo { display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:22px; }
 .logo img { border-radius:34px; }
@@ -31,7 +36,8 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 .wahl { min-height:54px; border-radius:12px; font-weight:800; font-size:19px; color:var(--g); background:var(--bg); }
 .wahl[aria-pressed=true] { background:var(--gruen); color:#fff; }
 .sp { display:flex; gap:10px; align-items:center; }
-.sp b { width:26px; text-align:center; color:var(--g); font-size:19px; }
+.feld { flex:1; min-width:0; display:flex; align-items:center; gap:10px; }
+.sp b { flex:none; width:26px; text-align:center; color:var(--g); font-size:19px; }
 .sp button { min-height:52px; }
 .sp input { flex:1; min-width:0; font:inherit; font-size:19px; font-weight:650; color:var(--t); background:var(--bg); border:1px solid var(--l); border-radius:12px; padding:0 14px; min-height:52px; user-select:text; -webkit-user-select:text; }
 .sp button { width:52px; border-radius:12px; background:var(--bg); color:var(--g); font-size:22px; }
@@ -73,7 +79,7 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 #brett svg { width:100%; height:100%; }
 #brett svg .neu { animation:treffer .45s ease-out 3; }
 @keyframes treffer { 50% { fill:#fff; } }
-#korrektur,#namen { z-index:5; }
+#korrektur { z-index:5; }
 #kamera { position:absolute; left:0; bottom:60px; width:76px; height:76px; object-fit:cover; border-radius:14px; border:2px solid var(--l); cursor:pointer; }
 #kamera.gross { inset:0 0 60px 0; width:100%; height:calc(100% - 60px); object-fit:contain; background:#000; }
 .kSeite,.kFeld { display:flex; flex-direction:column; gap:10px; min-height:0; }
@@ -91,8 +97,7 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 #kZahlen button { min-height:44px; border-radius:12px; background:var(--k); font-size:22px; font-weight:800; }
 #kZahlen .akt { background:var(--gelb); color:#111; }
 .kFeld .klein { font-size:19px; font-weight:800; }
-#namen { overflow-y:auto; }
-#namen > * { flex:none; width:100%; max-width:520px; margin:0 auto; }
+#namen > * { flex:none; }
 #sieg { z-index:6; align-items:center; justify-content:center; text-align:center; }
 #sGewinner { font-size:min(16vw,84px); font-weight:900; letter-spacing:-.03em; line-height:1; }
 #sInfo { color:var(--g); font-size:20px; margin-bottom:20px; }
@@ -110,7 +115,6 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
   #kZahlen button { min-height:0; }
   #kWahl { flex-wrap:wrap; }
   #kWahl button { flex:1 0 28%; min-height:50px; }
-  #los { position:static; }
   .logo { flex-direction:row; margin-bottom:6px; }
   .logo img { width:90px; height:90px; border-radius:22px; }
   .unten { margin:0 0 0 auto; max-width:300px; }

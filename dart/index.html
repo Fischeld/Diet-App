@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="fest">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0b0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,19 +14,20 @@
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<video id="video" playsinline muted autoplay></video>
+<video id="video" playsinline muted autoplay hidden></video>
 
 <section id="start" class="seite">
   <div class="logo"><img src="icon-512.png" alt="" width="150" height="150"><h1>Darts</h1></div>
   <button class="haupt" id="startGame">Start Game</button>
   <label class="schalter"><input type="checkbox" id="stimme"> Ansager</label>
   <button class="leise" id="teilen" hidden></button>
-  <p class="tipp">Version 5</p>
+  <p class="tipp">Version 6</p>
 </section>
 
-<section id="aufbau" class="seite" hidden>
+<section id="aufbau" class="formular" hidden>
   <div class="kopf"><button class="rund" id="aZurueck" aria-label="Zurück">‹</button><h2>Players</h2></div>
   <div class="karte" id="spieler"></div>
+  <p class="tipp tastInfo" hidden></p>
   <h2>Game</h2>
   <div class="karte">
     <div class="zeile" id="modus"></div>
@@ -72,9 +73,10 @@
   </div>
 </section>
 
-<section id="namen" class="seite" hidden>
+<section id="namen" class="formular" hidden>
   <div class="hinweis">Players</div>
   <div class="karte" id="nListe"></div>
+  <p class="tipp tastInfo" hidden></p>
   <button class="haupt" id="nFertig">Fertig</button>
 </section>
 
