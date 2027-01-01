@@ -248,6 +248,13 @@ function verfeinere(bild, H0, weite) {
   return { H, rms, anzahl };
 }
 
+// Anteil dunkler Stellen auf den hellen Feldern: leer fast 0, mit steckenden Darts deutlich mehr
+function belegt(bild, H) {
+  const o = [0, 0, 0], h = [];
+  for (let s = 1; s < 20; s += 2) { const f = []; for (const r of [35, 42, 49, 56, 63, 70, 77, 84, 91, 114, 121, 128, 135, 142, 149, 155]) for (const w of r < 60 ? [-4, 0, 4] : [-6, -3, 0, 3, 6]) { const q = wende(H, ...polar(r, s * 18 + w)); if (probe(bild, q[0], q[1], o)) f.push(o[0] + o[1]); } if (f.length < 20) continue; const m = [...f].sort((a, b) => a - b)[Math.floor(f.length * .7)]; for (const x of f) h.push(x < m * .5 ? 1 : 0); }
+  return h.length ? h.reduce((a, b) => a + b, 0) / h.length : 0;
+}
+
 /* ---------- Kameralage ---------- */
 // Liefert eine Funktion: Board-Punkt (x,y) + Höhe z über dem Board -> Bildpunkt
 function kamera(H, W, Hh) {
@@ -273,33 +280,112 @@ function kamera(H, W, Hh) {
   return { f, proj, ort: C, winkel: Math.acos(Math.min(1, Math.abs(C[2]) / Math.hypot(...C))) * 180 / Math.PI };
 }
 
+/* ---------- Wackeln ausgleichen ---------- */
+// Ein Handy auf dem Stativ wackelt bei jedem Schritt und jedem Treffer. Jedes neue Bild wird deshalb auf das
+// Vergleichsbild gelegt. p: 8 Zahlen, Verschiebung in Bildbreiten: dx = p0+p1X+p2Y+p6XX+p7XY, dy = p3+p4X+p5Y+p6XY+p7YY
+function grauStufen(b) {
+  const n = b.width * b.height; let g = new Float32Array(n);
+  for (let i = 0, k = 0; i < n; i++, k += 4) g[i] = b.data[k + 3] ? (b.data[k] + 2 * b.data[k + 1] + b.data[k + 2]) / 4 : -1;
+  const S = [{ W: b.width, H: b.height, g }];
+  while (S[S.length - 1].W > 70) {
+    const a = S[S.length - 1], W = a.W >> 1, H = a.H >> 1, q = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = 2 * y * a.W + 2 * x, A = a.g[i], B = a.g[i + 1], C = a.g[i + a.W], D = a.g[i + a.W + 1]; q[y * W + x] = A < 0 || B < 0 || C < 0 || D < 0 ? -1 : (A + B + C + D) / 4; }
+    S.push({ W, H, g: q });
+  }
+  return S;
+}
+// Sucht p so, dass b(x + d(x)) auf a(x) passt. Was sich wirklich geändert hat (Darts, Hände), zählt kaum mit.
+function deckung(A, B, p0, feinste) {
+  let p = (p0 || [0, 0, 0, 0, 0, 0, 0, 0]).slice(), rest = 99;
+  const grob = Math.min(A.length, B.length) - 1;
+  for (let l = grob; l >= (feinste || 0); l--) {
+    const { W, H, g: a } = A[l], b = B[l].g, sp = Math.max(1, Math.round(Math.sqrt(W * H / 7000)));
+    // grob nur schieben, dann auch drehen und zoomen, Perspektive nur im großen Bild
+    const I = [0, 3, ...(l < grob ? [1, 2, 4, 5] : []), ...(l <= 1 && W > 500 ? [6, 7] : []), 8, 9], N = I.length;
+    let gr = 25;
+    for (let it = 0; it < (l === grob ? 12 : 5); it++) {
+      const M = Array.from({ length: N }, () => new Float64Array(N)), v = new Float64Array(N), J = new Float64Array(10), R = [];
+      for (let y = 2; y < H - 2; y += sp) for (let x = 2; x < W - 2; x += sp) {
+        const va = a[y * W + x]; if (va < 0 || va > 250) continue;
+        const X = x / W - .5, Y = (y - H / 2) / W;
+        const u = x + W * (p[0] + p[1] * X + p[2] * Y + p[6] * X * X + p[7] * X * Y), w = y + W * (p[3] + p[4] * X + p[5] * Y + p[6] * X * Y + p[7] * Y * Y);
+        const x0 = Math.floor(u), y0 = Math.floor(w); if (x0 < 1 || y0 < 1 || x0 >= W - 2 || y0 >= H - 2) continue;
+        const i = y0 * W + x0, fx = u - x0, fy = w - y0, b0 = b[i], b1 = b[i + 1], b2 = b[i + W], b3 = b[i + W + 1]; if (b0 < 0 || b1 < 0 || b2 < 0 || b3 < 0) continue;
+        const vb = (b0 * (1 - fx) + b1 * fx) * (1 - fy) + (b2 * (1 - fx) + b3 * fx) * fy;
+        const gx = ((b[i + 1] - b[i - 1]) * (1 - fx) + (b[i + 2] - b[i]) * fx) / 2 * W, gy = ((b[i + W] - b[i - W]) * (1 - fy) + (b[i + 2 * W] - b[i]) * fy) / 2 * W, e = va - vb;
+        J[0] = gx; J[1] = gx * X; J[2] = gx * Y; J[3] = gy; J[4] = gy * X; J[5] = gy * Y; J[6] = X * (gx * X + gy * Y); J[7] = Y * (gx * X + gy * Y); J[8] = -va; J[9] = -50;
+        // erst mit der Helligkeit vom letzten Durchgang vergleichen, dann gewichten
+        const ee = e + (hell0[0] * va + hell0[1] * 50), z = ee / gr, g = 1 / (1 + z * z); R.push(Math.abs(ee)); const gg = g * g;
+        for (let m = 0; m < N; m++) { const q = gg * J[I[m]]; v[m] += q * e; for (let n = m; n < N; n++) M[m][n] += q * J[I[n]]; }
+      }
+      if (R.length < 300) return null;
+      for (let m = 0; m < N; m++) { for (let n = 0; n < m; n++) M[m][n] = M[n][m]; M[m][m] *= 1.0001; M[m][m] += 1e-3; }
+      const k = loese(M.map(z => [...z]), [...v]); if (!k || !k.every(isFinite)) return null;
+      for (let m = 0; m < N - 2; m++) p[I[m]] += k[m];
+      hell0[0] = k[N - 2]; hell0[1] = k[N - 1];
+      R.sort((c, d) => c - d); rest = R[R.length >> 1]; gr = Math.max(4, rest * 3);
+      if (Math.hypot(...k.slice(0, N - 2)) * W < .03) break;
+    }
+  }
+  hell0[0] = hell0[1] = 0;
+  return p.some(x => Math.abs(x) > .25) ? null : { p, rest };
+}
+const hell0 = [0, 0];
+function lege(b, p) {
+  const { width: W, height: H, data: D } = b, Z = new Uint8ClampedArray(W * H * 4);
+  if (Math.hypot(p[0], p[3]) * W + Math.hypot(...p.slice(1)) * W * .3 < .08) return b;
+  for (let y = 0; y < H; y++) { const Y = (y - H / 2) / W; for (let x = 0; x < W; x++) {
+    const X = x / W - .5, u = x + W * (p[0] + p[1] * X + p[2] * Y + p[6] * X * X + p[7] * X * Y), w = y + W * (p[3] + p[4] * X + p[5] * Y + p[6] * X * Y + p[7] * Y * Y);
+    const x0 = Math.floor(u), y0 = Math.floor(w); if (x0 < 0 || y0 < 0 || x0 >= W - 1 || y0 >= H - 1) continue;
+    const fx = u - x0, fy = w - y0, i = (y0 * W + x0) * 4, k = (y * W + x) * 4, a = (1 - fx) * (1 - fy), c = fx * (1 - fy), d = (1 - fx) * fy, e = fx * fy, s = W * 4;
+    if (!D[i + 3] || !D[i + 7] || !D[i + s + 3] || !D[i + s + 7]) continue;
+    for (let q = 0; q < 3; q++) Z[k + q] = D[i + q] * a + D[i + 4 + q] * c + D[i + s + q] * d + D[i + s + 4 + q] * e + .5; Z[k + 3] = 255;
+  } }
+  return { width: W, height: H, data: Z };
+}
+
 /* ---------- Unterschied zweier Bilder ---------- */
 // Gleicht Helligkeit/Weißabgleich aus und liefert Stärke (0..255) und Schatten-Kennung
-function unterschied(alt, neu) {
+function unterschied(alt, neu, kante = .2) {
   const W = alt.width, H = alt.height, n = W * H, a = alt.data, b = neu.data, g = [1, 1, 1];
   const sch = Math.max(1, Math.floor(n / 6000));
   for (let c = 0; c < 3; c++) {
     const v = [];
-    for (let i = 0; i < n; i += sch) { const p = a[i * 4 + c], q = b[i * 4 + c]; if (p > 25 && p < 240 && q > 8 && q < 250) v.push(q / p); }
+    for (let i = 0; i < n; i += sch) { const p = a[i * 4 + c], q = b[i * 4 + c]; if (a[i * 4 + 3] && b[i * 4 + 3] && p > 25 && p < 240 && q > 8 && q < 250) v.push(q / p); }
     if (v.length > 50) { v.sort((x, y) => x - y); g[c] = v[v.length >> 1]; }
   }
+  // Kunstlicht flackert: helle und dunkle Streifen wandern quer durchs Bild. Ausgleich je Streifen, in beiden Richtungen.
+  const streif = (L, Q, px, vor) => {
+    const B = Math.min(48, L >> 3), w = L / B, r = new Float32Array(B).fill(1), sq = Math.max(1, Math.floor(Q * w / 400 / 2)), sl = Math.max(1, Math.floor(w / 3));
+    for (let s = 0; s < B; s++) { const v = []; for (let l = Math.floor(s * w); l < Math.floor((s + 1) * w); l += sl) for (let q = (l * 7) % sq; q < Q; q += sq) { const k = px(l, q) * 4; if (!a[k + 3] || !b[k + 3]) continue; const A = a[k] * g[0] + a[k + 1] * g[1], z = b[k] + b[k + 1]; if (A > 70 && A < 470 && z > 16) v.push(z / A / (vor ? vor[q] : 1)); } if (v.length > 25) { v.sort((x, y) => x - y); r[s] = v[v.length >> 1]; } else r[s] = 0; }
+    for (let s = 0; s < B; s++) if (!r[s]) { let d = 1; while (d < B && !(r[s - d] > 0) && !(r[s + d] > 0)) d++; r[s] = -(r[s - d] > 0 ? r[s - d] : r[s + d] > 0 ? r[s + d] : 1); }
+    const e = Array.from(r, Math.abs), aus = new Float32Array(L);
+    const m = e.map((x, s) => (e[Math.max(0, s - 1)] + 2 * x + e[Math.min(B - 1, s + 1)]) / 4);
+    for (let l = 0; l < L; l++) { const z = Math.max(0, Math.min(B - 1, (l + .5) / w - .5)), i = Math.floor(z), f = z - i; aus[l] = Math.max(.6, Math.min(1.6, m[i] * (1 - f) + m[Math.min(B - 1, i + 1)] * f)); }
+    return aus;
+  };
+  const zy = streif(H, W, (l, q) => l * W + q), zx = streif(W, H, (l, q) => q * W + l, zy);
+  // Dunkles Zimmer: rechnerisch aufhellen, sonst gehen dunkle Darts unter
+  const hs = []; for (let i = 0; i < n; i += sch) if (a[i * 4 + 3]) hs.push(Math.max(a[i * 4], a[i * 4 + 1], a[i * 4 + 2])); hs.sort((x, y) => x - y);
+  const licht = Math.max(1, Math.min(4, 170 / (hs[Math.floor(hs.length * .93)] || 170)));
   // Erst glätten, dann vergleichen: das Rauschen hebt sich auf, dünne Spitzen bleiben
-  const D = new Float32Array(n), sh = new Uint8Array(n), st = W * 4;
+  const D = new Float32Array(n), roh = new Float32Array(n), sh = new Uint8Array(n), st = W * 4;
   const gl = (d, k) => (4 * d[k] + 2 * (d[k - 4] + d[k + 4] + d[k - st] + d[k + st]) + d[k - st - 4] + d[k - st + 4] + d[k + st - 4] + d[k + st + 4]) / 16;
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-    const i = y * W + x, k = i * 4;
-    let m = 0, mi = 9, ma = 0, hl = 0, auf = -99;
+    const i = y * W + x, k = i * 4, st4 = zy[y] * zx[x];
+    if (!(a[k + 3] && b[k + 3] && a[k - 1] && b[k - 1] && a[k + 7] && b[k + 7] && a[k + 3 - st] && b[k + 3 - st] && a[k + 3 + st] && b[k + 3 + st])) continue;
+    let m = 0, kn = 0, mi = 9, ma = 0, hl = 0, auf = -99;
     for (let c = 0; c < 3; c++) {
-      const p = Math.min(255, gl(a, k + c) * g[c]), q = gl(b, k + c), d = q - p; if (Math.abs(d) > m) m = Math.abs(d); if (d > auf) auf = d; if (p > hl) hl = p;
+      const p = Math.min(255, gl(a, k + c) * g[c] * st4 * licht), q = Math.min(255, gl(b, k + c) * licht), d = q - p; kn = Math.max(kn, Math.abs(a[k + 4 + c] - a[k - 4 + c]) + Math.abs(a[k + st + c] - a[k - st + c])); if (Math.abs(d) > m) m = Math.abs(d); if (d > auf) auf = d; if (p > hl) hl = p;
       const r = (q + 4) / (p + 4); if (r < mi) mi = r; if (r > ma) ma = r;
     }
-    D[i] = m;
+    roh[i] = m; D[i] = Math.max(0, m - kante * kn * licht * .5);   // an scharfen Kanten bleibt beim Wackeln immer ein Rest
     // Schatten: alle Farben gleichmäßig dunkler. Auf Schwarz reicht "dunkler", die Farbe sagt dort nichts.
     sh[i] = (ma < .97 && mi > .3 && ma - mi < .1 && ma / mi < 1.16) || (hl < 60 && auf < -1) ? 1 : 0;
   }
-  const pr = []; for (let i = 0; i < n; i += sch) pr.push(D[i]); pr.sort((x, y) => x - y);
-  const rausch = pr[pr.length >> 1];
-  return { D, sh, rausch, W, H, schwelle: Math.max(10, rausch * 4.5), gain: g };
+  const pr = []; for (let i = 0; i < n; i += sch) if (a[i * 4 + 3] && b[i * 4 + 3]) pr.push(roh[i]); pr.sort((x, y) => x - y);
+  const rausch = pr[pr.length >> 1] || 0;
+  return { D, sh, rausch, W, H, schwelle: Math.max(10, rausch * 4.5), gain: g, licht };
 }
 
 /* ---------- Dartspitze ---------- */
@@ -341,7 +427,7 @@ function findeDart(alt, neu, H, kam, leer) {
   };
   const zugedeckt = (x, y) => { const i = Math.round(y) * W + Math.round(x); return belegt && x >= 1 && y >= 1 && x < W - 1 && y < Hh - 1 && belegt[i]; };
   // Dunkler Dart auf schwarzem Feld ist fast unsichtbar: eine Lücke sagt dort wenig aus
-  const dunkel = (x, y) => { const i = (Math.round(y) * W + Math.round(x)) * 4; return x >= 1 && y >= 1 && x < W - 1 && y < Hh - 1 && Math.max(alt.data[i], alt.data[i + 1], alt.data[i + 2]) < 62; };
+  const dunkel = (x, y) => { const i = (Math.round(y) * W + Math.round(x)) * 4; return x >= 1 && y >= 1 && x < W - 1 && y < Hh - 1 && Math.max(alt.data[i], alt.data[i + 1], alt.data[i + 2]) * u.licht < 62; };
   const tief = Math.max(9, T * .55);
   // 1) Kandidaten-Linien: viel veränderte Fläche auf einem schmalen Streifen
   const linien = [];
@@ -452,22 +538,40 @@ function dehne(m, W, H, r) {
 // holeKlein() und holeGross() liefern Bilder desselben Ausschnitts. H: Board->großer Ausschnitt.
 class Ablauf {
   constructor(o) { Object.assign(this, o); this.neuStart(); }
-  neuStart() { this.leer = null; this.ref = null; this.refK = null; this.vorK = null; this.still = 0; this.darts = 0; this.zieht = false; this.gemeldet = 0; this.warten = 0; }
+  neuStart() { this.leer = null; this.ref = null; this.refK = null; this.vorK = null; this.still = 0; this.darts = 0; this.zieht = false; this.gemeldet = 0; this.warten = 0; this.p = null; this.refS = this.refGS = null; this.unruhe = 0; }
   // Anteil veränderter Pixel (kleines Bild)
-  anteil(a, b) { const u = unterschied(a, b), t = Math.max(18, u.rausch * 5); let n = 0; for (let i = 0; i < u.D.length; i++) if (u.D[i] > t) n++; return n / u.D.length; }
+  anteil(a, b) { const u = unterschied(a, b, .9), t = Math.max(18, u.rausch * 5); let n = 0; for (let i = 0; i < u.D.length; i++) if (u.D[i] > t) n++; return n / u.D.length; }
   async tick() {
-    const k = this.holeKlein(); if (!k) return;
-    if (this.vorK && this.anteil(this.vorK, k) > .0006) { this.still = 0; } else this.still++;
-    this.vorK = k;
-    if (this.still < 3) { if (this.still === 0) this.status('bewegung'); return; }
-    if (!this.ref) { const b = await this.holeGross(); if (!b) return; this.leer = this.ref = b; this.refK = this.leerK = k; this.status('bereit'); return; }
+    let k = this.holeKlein(); if (!k) return;
+    const gegen = this.refS || this.vorS, ks = grauStufen(k), dk = gegen && deckung(gegen, ks, this.p);
+    if (dk) { if (this.refS) this.p = dk.p; k = lege(k, dk.p); } else this.p = null;
+    const ruhig = this.vorK && this.anteil(this.vorK, k) <= .0012;
+    if (ruhig) { this.still++; this.unruhe = 0; } else { this.still = 0; this.unruhe++; }
+    this.vorK = k; if (!this.refS) { this.vorS = ks; }
+    if (this.still < 2 && !(this.unruhe > 14 && this.ref && this.anteil(this.refK, k) < .04)) { if (this.still === 0) this.status('bewegung'); return; }
+    if (!this.ref) { const b = await this.gross(); if (!b) return; this.leer = this.ref = b; this.refK = this.leerK = this.holeKlein() || k; this.refS = grauStufen(this.refK); this.refGS = grauStufen(b); this.p = null; this.status('bereit'); return; }
     const a = this.anteil(this.refK, k);
     if (a < .0007) {
       // Licht ändert sich langsam: Vergleichsbild in Ruhe ab und zu erneuern
-      if (this.still % 150 === 149 && !this.zieht) { const b = await this.holeGross(); if (b) { this.ref = b; this.refK = k; if (!this.darts) { this.leer = b; this.leerK = k; } } } this.status(this.zieht ? 'ziehen' : this.darts >= 3 ? 'voll' : 'bereit'); return; }
+      if (this.still % 150 === 149 && !this.zieht) { const b = await this.gross(); if (b) { this.ref = b; this.refK = k; if (!this.darts) { this.leer = b; this.leerK = k; } } } this.status(this.zieht ? 'ziehen' : this.darts >= 3 ? 'voll' : 'bereit'); return; }
     if (this.warten > 0) { this.warten--; return; }
-    const neu = await this.holeGross(); if (!neu) return;
+    const neu = await this.gross(); if (!neu) return;
     this.pruefe(neu, k, a);
+  }
+  // Großes Bild, auf das erste Vergleichsbild gelegt. So gilt H weiter, auch wenn das Handy etwas wandert.
+  // Mehrere Aufnahmen werden einzeln ausgerichtet und dann gemittelt: weniger Rauschen, trotzdem scharf.
+  async gross() {
+    let s = null, c = null, erst = null, S = this.refGS, p = this.p;
+    for (let j = 0; j < 3; j++) {
+      const b = await this.holeGross(j); if (!b) break;
+      const st = S ? grauStufen(b) : null, d = S && deckung(S, st, p, b.width > 700 ? 1 : 0), D = (d ? lege(b, d.p) : b).data;
+      if (!S) { S = grauStufen(b); p = null; } else if (d) p = d.p;
+      if (!erst) { erst = b; s = new Uint16Array(D.length); c = new Uint8Array(D.length >> 2); }
+      for (let i = 0, k = 0; i < c.length; i++, k += 4) if (D[k + 3]) { s[k] += D[k]; s[k + 1] += D[k + 1]; s[k + 2] += D[k + 2]; c[i]++; }
+    }
+    if (!erst) return null;
+    const D = new Uint8ClampedArray(s.length); for (let i = 0, k = 0; i < c.length; i++, k += 4) if (c[i]) { D[k] = s[k] / c[i]; D[k + 1] = s[k + 1] / c[i]; D[k + 2] = s[k + 2] / c[i]; D[k + 3] = 255; }
+    return { width: erst.width, height: erst.height, data: D };
   }
   pruefe(neu, k, a) {
     const merke = () => { this.ref = neu; this.refK = k; this.gemeldet = 0; };
@@ -496,5 +600,5 @@ class Ablauf {
   }
 }
 
-root.Erkennung = { FELDER, R, ANKER, polar, homographie, mal, inv, wende, ausAnkern, zuAnkern, werte, drahtAbstand, findeBoard, verfeinere, passung, kamera, unterschied, findeDart, verkleinere, Ablauf };
+root.Erkennung = { FELDER, R, ANKER, polar, homographie, mal, inv, wende, ausAnkern, zuAnkern, werte, drahtAbstand, findeBoard, verfeinere, passung, belegt, kamera, unterschied, findeDart, verkleinere, grauStufen, deckung, lege, Ablauf };
 })(typeof window !== 'undefined' ? window : globalThis);

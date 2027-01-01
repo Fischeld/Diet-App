@@ -8,7 +8,9 @@ Live: https://fischeld.github.io/Diet-App/dart/ · Steeldart, 301/501/Training, 
   - `Ablauf`: still / Bewegung / neuer Dart / Darts gezogen / Kamera verrutscht.
 - `app.js`: Kamera, Einrichten, Spielregeln, Korrektur. localStorage `darts.v1`.
 - Ansager: `stimme.bin` enthält alle Ansagen als einzelne MP3 hintereinander, `stimme.json` Name → [Start, Länge] in Bytes. Englisch wie im Profi-Darts: `n57` ruhig, `e140` begeistert, dazu Sprüche. Was wann kommt, steht in `ansage`, `ansageDran` und `gewonnen`. ElevenLabs, eigene Stimme „DARTS Caller Tief“, Modell Eleven v4.
-- Korrektur: Tipp auf einen Wurf oder die Scheibe. Oben die wahrscheinlichsten Nachbarfelder (`nachbarn`), darunter ein Board mit breiten Ringen (`BREIT`). Leeres ＋ trägt einen übersehenen Dart nach.
+- Ablauf der Seiten: Start Game → Players/Game → Kamera (Play) → Spiel. „Ohne Kamera“ spielt mit Zahlenfeld.
+- Korrektur: Tipp auf einen Wurf oder die Scheibe. Oben die drei Darts, darunter die wahrscheinlichsten Nachbarfelder (`nachbarn`), dann Single/Double/Triple und die Zahl. ＋ trägt einen übersehenen Dart nach (das Kamerabild landet dann bei den Fehlerbildern).
+- Wackeln: `deckung` legt jedes Bild auf das erste Vergleichsbild (Verschieben, Drehen, Zoom), `unterschied` gleicht flackernde Lichtstreifen und dunkle Räume aus. Ohne das reicht 1 Pixel Wackeln, und kein Wurf wird erkannt. Immer mit `stress.js` prüfen (Projektdateien darts/simulator).
 - Kamera: 26 bis 54° schräg zum Board. Frontal ist die Spitze verdeckt, flacher werden die Felder zu schmal.
 - „Fehlerbilder teilen“ auf der Startseite: korrigierte Würfe als Vorher/Nachher-Bild mit Koordinaten, zum Verbessern der Erkennung.
 
