@@ -15,18 +15,24 @@
 </head>
 <body>
 <video id="video" playsinline muted autoplay hidden></video>
+<video id="fern" playsinline muted autoplay hidden></video>
 <canvas id="spur" hidden></canvas>
 
 <section id="start" class="seite">
   <div class="logo"><img src="icon-512.png" alt="" width="150" height="150"><h1>Darts</h1></div>
-  <button class="haupt" id="startGame">Start Game</button>
+  <p class="hinweis" id="meldung" role="status" hidden></p>
+  <button class="haupt" id="fortsetzen" hidden></button>
+  <button class="modus rot" id="lokal"><b>Local Party</b><span>Ein Board, abwechselnd je 3 Darts</span></button>
+  <button class="modus gruen" id="online1"><b>Online Party</b><span>Jeder zu Hause am eigenen Board, live verbunden</span></button>
+  <button class="modus" id="solo"><b>Solo</b><span>Alleine spielen</span></button>
   <label class="schalter"><input type="checkbox" id="stimme"> Ansager</label>
   <button class="leise" id="teilen" hidden></button>
-  <p class="tipp">Version 7</p>
+  <p class="tipp">Version 8</p>
 </section>
 
 <section id="aufbau" class="formular" hidden>
-  <div class="kopf"><button class="rund" id="aZurueck" aria-label="Zurück">‹</button><h2>Players</h2></div>
+  <div class="kopf"><button class="rund" id="aZurueck" aria-label="Zurück">‹</button><h2 id="aTitel"></h2></div>
+  <p class="tipp links0" id="aTipp">Jeder wirft 3 Darts. Nach dem Rausziehen ist automatisch der Nächste dran.</p>
   <div class="karte" id="spieler"></div>
   <p class="tipp tastInfo" hidden></p>
   <h2>Game</h2>
@@ -35,6 +41,27 @@
     <div class="zeile" id="ausgang"></div>
   </div>
   <button class="haupt" id="los">Weiter zur Kamera</button>
+</section>
+
+<section id="online" class="formular" hidden>
+  <div class="kopf"><button class="rund" id="oZurueck" aria-label="Zurück">‹</button><h2 id="oTitel"></h2></div>
+  <div class="karte"><div class="sp" id="oName"></div><p class="tipp tastInfo" hidden></p></div>
+  <div id="oNeu"><button class="haupt" id="oErstellen">Create Party</button><p class="tipp oder">oder mit Code beitreten</p></div>
+  <div class="karte">
+    <div class="sp"><label class="feld"><input type="text" id="oCode" placeholder="Code" maxlength="200" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Party-Code"></label><button class="breit" id="oEinfuegen">Einsetzen</button></div>
+    <p class="tipp" id="oFehler" role="alert" hidden>Das ist kein gültiger Party-Code</p>
+    <button class="haupt zwei" id="oBeitreten">Join Party</button>
+  </div>
+</section>
+
+<section id="lobby" class="formular" hidden>
+  <div class="kopf"><button class="rund" id="lZurueck" aria-label="Party verlassen">‹</button><h2>Online Party</h2></div>
+  <div class="karte mitte"><span class="tipp">Code</span><div id="lCode"></div><button class="haupt zwei" id="lEinladen">Einladung schicken</button><p class="tipp" id="lHinweis">Der Link öffnet die Party direkt. Wer die App am Home-Bildschirm hat, kann dort den Code eingeben.</p></div>
+  <div class="karte" id="lLeute"></div>
+  <p class="tipp" id="lNetz" role="status"></p>
+  <div class="karte" id="lSpiel"><div class="zeile" id="lModus"></div><div class="zeile" id="lAusgang"></div></div>
+  <p class="hinweis" id="lInfo" hidden></p>
+  <button class="haupt" id="lKamera">Weiter zur Kamera</button>
 </section>
 
 <section id="einrichten" class="seite" hidden>
@@ -49,7 +76,7 @@
 <section id="spiel" class="seite" hidden>
   <div class="links">
     <div class="kopf"><button class="rund" id="sEnde" aria-label="Spiel beenden">‹</button><div id="status" role="status"></div><button class="rund" id="sKamera" aria-label="Kamera neu einrichten">◎</button></div>
-    <div class="stand"><div><button id="name" aria-label="Spieler umbenennen"></button><div id="rest"></div></div><div id="klein" role="button" aria-label="Ansicht wechseln"><div id="echt"></div></div></div>
+    <div class="stand"><div><button id="name" aria-label="Spieler umbenennen"></button><div id="rest"></div></div><div id="klein" role="button" aria-label="Ansicht wechseln"><div id="echt"><img id="fernFoto" alt="Foto vom Board" hidden><span id="echtText"></span></div></div></div>
     <div id="wuerfe"></div>
     <div id="tafel"></div>
   </div>
@@ -59,6 +86,8 @@
     <div class="zeile"><button class="klein" id="sZurueck">↶ Undo</button><button class="klein" id="sDaneben">Miss</button><button class="klein stark" id="sWeiter">Next</button></div>
   </div>
 </section>
+
+<div id="banner" hidden></div>
 
 <section id="korrektur" class="seite" hidden>
   <div class="kSeite">
@@ -88,6 +117,7 @@
 </section>
 
 <script src="erkennung.js"></script>
+<script src="netz.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

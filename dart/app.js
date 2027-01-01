@@ -5,13 +5,14 @@ const sicher = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt
 
 /* ---------- Gespeichertes ---------- */
 const KEY = 'darts.v1';
-let einst = { modus: 501, doppel: true, namen: [''], ansage: true, echtGross: false };
+let einst = { modus: 501, doppel: true, namen: ['', ''], ich: null, geraet: '', ansage: true, echtGross: false };
 try { Object.assign(einst, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* kaputt: Standard */ }
+if (einst.ich === null) einst.ich = einst.namen[0] || '';
 const merken = () => { try { localStorage.setItem(KEY, JSON.stringify(einst)); } catch (e) { /* voll/privat */ } };
 
 function zeige(id) {
-  for (const s of ['start', 'aufbau', 'einrichten', 'spiel', 'sieg']) $(s).hidden = s !== id;
-  $('korrektur').hidden = $('namen').hidden = true; fest(id !== 'aufbau'); ordne();
+  for (const s of ['start', 'aufbau', 'online', 'lobby', 'einrichten', 'spiel', 'sieg']) $(s).hidden = s !== id;
+  $('korrektur').hidden = $('namen').hidden = true; fest(!['aufbau', 'online', 'lobby'].includes(id)); ordne();
 }
 
 const fest = an => { document.documentElement.classList.toggle('fest', an); scrollTo(0, 0); };
@@ -21,26 +22,35 @@ function startseite() {
   $('stimme').checked = einst.ansage;
   $('teilen').hidden = !fehlerbilder.length;
   $('teilen').textContent = `${fehlerbilder.length} Fehlerbild${fehlerbilder.length === 1 ? '' : 'er'} teilen`;
-  zeige('start');
+  const p = gemerkt(); $('fortsetzen').hidden = !p; if (p) $('fortsetzen').textContent = 'Online Party fortsetzen';
+  $('meldung').hidden = true; zeige('start');
 }
-$('startGame').onclick = () => aufbau();
+let art = 'solo';                              // solo | lokal | online
+$('solo').onclick = () => { art = 'solo'; aufbau(); };
+$('lokal').onclick = () => { art = 'lokal'; while (einst.namen.length < 2) einst.namen.push(''); aufbau(); };
+$('online1').onclick = () => onlineSeite('');
 $('aZurueck').onclick = () => startseite();
-function aufbau() {
+function spielwahl(modus, ausgang, neu) {
   const wahl = (box, liste, wert, setze) => {
     box.innerHTML = '';
     for (const [w, t] of liste) {
       const b = document.createElement('button'); b.className = 'wahl'; b.textContent = t; b.setAttribute('aria-pressed', w === wert);
-      b.onclick = () => { setze(w); merken(); aufbau(); }; box.append(b);
+      b.onclick = () => { setze(w); merken(); neu(); }; box.append(b);
     }
   };
-  wahl($('modus'), [[301, '301'], [501, '501'], [0, 'Training']], einst.modus, w => einst.modus = w);
-  wahl($('ausgang'), [[true, 'Double Out'], [false, 'Single Out']], einst.doppel, w => einst.doppel = w);
-  $('ausgang').hidden = !einst.modus;
+  wahl(modus, [[301, '301'], [501, '501'], [0, 'Training']], einst.modus, w => einst.modus = w);
+  wahl(ausgang, [[true, 'Double Out'], [false, 'Single Out']], einst.doppel, w => einst.doppel = w);
+  ausgang.hidden = !einst.modus;
+}
+function aufbau() {
+  const lokal = art === 'lokal'; spielwahl($('modus'), $('ausgang'), aufbau);
+  $('aTitel').textContent = lokal ? 'Local Party' : 'Solo'; $('aTipp').hidden = !lokal;
   const box = $('spieler'); box.innerHTML = '';
+  if (!lokal) { const z = document.createElement('div'); z.className = 'sp'; z.append(namensfeld(0, true)); box.append(z); return zeige('aufbau'); }
   einst.namen.forEach((n, i) => {
     const z = document.createElement('div'); z.className = 'sp';
     z.append(namensfeld(i));
-    if (einst.namen.length > 1) { const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Spieler entfernen'); x.onclick = () => { einst.namen.splice(i, 1); merken(); aufbau(); }; z.append(x); }
+    if (einst.namen.length > 2) { const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Spieler entfernen'); x.onclick = () => { einst.namen.splice(i, 1); merken(); aufbau(); }; z.append(x); }
     box.append(z);
   });
   if (einst.namen.length < 4) { const b = document.createElement('button'); b.className = 'dazu'; b.textContent = '＋ Add Player'; b.onclick = () => { einst.namen.push(''); merken(); aufbau(); }; box.append(b); }
@@ -60,11 +70,12 @@ async function kameraAn() {
     alert(e.name === 'NotAllowedError' ? 'Die Kamera ist gesperrt. Erlaube sie in den Einstellungen für diese Seite und tippe dann noch einmal.' : 'Die Kamera lässt sich nicht öffnen. Schließe andere Apps, die sie benutzen, und tippe noch einmal.');
     return false;
   }
+  if (netz) netz.kamera(strom.getVideoTracks()[0]);
   video.hidden = false; video.srcObject = strom; await video.play().catch(() => {});
   for (let i = 0; i < 60 && !video.videoWidth; i++) await warte(50);
   return !!video.videoWidth;
 }
-function kameraAus() { if (strom) strom.getTracks().forEach(t => t.stop()); strom = null; video.srcObject = null; video.hidden = true; }
+function kameraAus() { if (netz) netz.kamera(null); if (strom) strom.getTracks().forEach(t => t.stop()); strom = null; video.srcObject = null; video.hidden = true; }
 async function wachBleiben() { try { wach = await navigator.wakeLock.request('screen'); } catch (e) { /* nicht unterstützt */ } }
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden || !strom) return;
@@ -180,7 +191,7 @@ async function erkennungAn() {
     holeKlein: () => { const b = bild(aus, aus.kw, aus.kh); if (b) lebt(b); return b; },
     holeGross: async j => { if (j) await warte(40); return bild(aus, aus.gw, aus.gh); },
     status: s => { kStatus = s; zeigeStatus(); },
-    wurf: (d, b) => wurf({ name: d.name, feld: d.feld, mal: d.mal, punkte: d.punkte, x: d.x, y: d.y, unsicher: d.draht < 2 || b.e.guete < 1.3 || !!b.e.geraten }, b),
+    wurf: (d, b) => darf() && wurf({ name: d.name, feld: d.feld, mal: d.mal, punkte: d.punkte, x: d.x, y: d.y, unsicher: d.draht < 2 || b.e.guete < 1.3 || !!b.e.geraten }, b),
     verworfen: b => merkeFehler(b, null, null),
     leerGeraeumt: () => { if (!$('korrektur').hidden) kWeiter = true; else if (S && $('sieg').hidden && S.wurf.length) naechster(); },
     verschoben: () => {
@@ -206,32 +217,48 @@ async function erkennungAn() {
 let kStatus = '', verrutscht = false, fehlerText = '';
 // Kleine Zeile unter der Scheibe: was die Erkennung gerade macht
 function zeigeDiag() {
-  if (!ab || !S) return; const d = takte.length > 2 ? (takte.length - 1) / (takte[takte.length - 1] - takte[0]) * 1000 : 0;
+  if (!ab || !S || !darf()) return; const d = takte.length > 2 ? (takte.length - 1) / (takte[takte.length - 1] - takte[0]) * 1000 : 0;
   const t = fehlerText ? 'Fehler: ' + fehlerText : steht > 8 ? 'Kamera steht still, starte neu' : !ab.ref ? 'Merke mir das leere Board …' : (kStatus === 'bewegung' ? 'Bewegung im Bild' : kStatus === 'weg' ? 'Board nicht gefunden' : kStatus === 'verdeckt' ? 'Board verdeckt' : ab.zieht ? 'Warte, bis alle Darts weg sind' : 'Schaue aufs Board') + (ab.grund ? ' · zuletzt: ' + ab.grund : '');
   const z = `${t} (${d.toFixed(0)}/s)`; if ($('diag').textContent !== z) $('diag').textContent = z;
 }
-/* Echtes und virtuelles Board: eins groß, eins klein */
+/* Echtes und virtuelles Board: eins groß, eins klein. Online zeigt „echt“ immer das Board, an dem gerade geworfen wird. */
+// Legt ein laufendes Video so über das Rechteck r, dass das Board darin formatfüllend liegt
+function legeVideo(v, l, r, rund) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let w = 0; w < 360; w += 15) { const p = E.wende(l.H, ...E.polar(232, w)); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+  const s = Math.min(r.width / (x1 - x0), r.height / (y1 - y0)), L = r.left + r.width / 2 - (x0 + x1) / 2 * s, T = r.top + r.height / 2 - (y0 + y1) / 2 * s, w = l.W * s, h = l.Hh * s, c = v => Math.max(0, v).toFixed(1) + 'px';
+  Object.assign(v.style, { left: L + 'px', top: T + 'px', width: w + 'px', height: h + 'px', clipPath: `inset(${c(r.top - T)} ${c(L + w - r.right)} ${c(T + h - r.bottom)} ${c(r.left - L)} round ${rund}px)` });
+  return { s, L, T };
+}
 function ordne() {
-  const da = !!(ab && lage && aus && !$('spiel').hidden), g = da && einst.echtGross;
+  const sp = !$('spiel').hidden, ich = !!(sp && ab && lage && aus), fremd = !!(sp && netz && S && (!meinZug() || !ich)), da = ich || fremd, g = da && einst.echtGross;
   $('klein').hidden = $('tausch').hidden = !da; if (!da) $('diag').textContent = '';
-  const G = $('gross'), K = $('klein'), e = $('echt'), b = $('brett');
+  const G = $('gross'), K = $('klein'), e = $('echt'), b = $('brett'), P = netz && netz.partner, fl = fremd && P && P.lage, lebend = !!(fl && netz.laeuft);
   if (g && e.parentNode !== G) { G.append(e); K.append(b); } else if (!g && b.parentNode !== G) { G.append(b); K.append(e); }
   $('tausch').textContent = g ? '⇄ Virtuell groß' : '⇄ Echtes Board groß';
-  video.classList.toggle('imSpiel', da); $('spur').hidden = !da;
-  if (!da) { video.removeAttribute('style'); $('spur').removeAttribute('style'); return; }
-  const r = e.getBoundingClientRect(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-  for (let w = 0; w < 360; w += 15) { const p = E.wende(lage.H, ...E.polar(232, w)); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
-  const s = Math.min(r.width / (x1 - x0), r.height / (y1 - y0)), L = r.left + r.width / 2 - (x0 + x1) / 2 * s, T = r.top + r.height / 2 - (y0 + y1) / 2 * s, w = lage.W * s, h = lage.Hh * s, c = v => Math.max(0, v).toFixed(1) + 'px';
-  Object.assign(video.style, { left: L + 'px', top: T + 'px', width: w + 'px', height: h + 'px', clipPath: `inset(${c(r.top - T)} ${c(L + w - r.right)} ${c(T + h - r.bottom)} ${c(r.left - L)} round 14px)` });
+  video.classList.toggle('imSpiel', ich); video.classList.toggle('pip', ich && fremd);
+  fern.hidden = !lebend; if (lebend && fern.paused) fern.play().catch(() => {});
+  $('fernFoto').hidden = !(fremd && !lebend && foto); $('echtText').textContent = !fremd || lebend || foto ? '' : !netz.da ? 'Keine Verbindung' : P && P.bereit && !P.lage ? 'Spielt ohne Kamera' : 'Bild kommt …';
+  $('spur').hidden = !(fremd ? lebend : da);
+  if (!ich) video.removeAttribute('style');
+  if (!da) { $('spur').removeAttribute('style'); return; }
+  const r = e.getBoundingClientRect(); let o = null, H = null;
+  if (ich && fremd) { const n = Math.max(46, r.width * (g ? .24 : .36)); legeVideo(video, lage, { left: r.right - n - 4, top: r.bottom - n - 4, right: r.right - 4, bottom: r.bottom - 4, width: n, height: n }, 10); }
+  if (fremd) { if (lebend) { o = legeVideo(fern, P.lage, r, 14); H = P.lage.H; } } else { o = legeVideo(video, lage, r, 14); H = lage.H; }
+  if (!o) return;
   const q = $('spur'), d = devicePixelRatio || 1, x = q.getContext('2d'); Object.assign(q.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
   q.width = r.width * d; q.height = r.height * d; x.scale(d, d); x.font = '800 15px system-ui'; x.lineWidth = 2.5;
-  S.wurf.forEach(v => { if (v.x === undefined) return; const p = E.wende(lage.H, v.x, v.y), X = L + p[0] * s - r.left, Y = T + p[1] * s - r.top; x.strokeStyle = '#ffc53d'; x.beginPath(); x.arc(X, Y, g ? 9 : 5, 0, 7); x.stroke(); if (g) { x.strokeStyle = '#000'; x.lineWidth = 4; x.strokeText(kurz(v.name), X + 13, Y + 5); x.lineWidth = 2.5; x.fillStyle = '#ffc53d'; x.fillText(kurz(v.name), X + 13, Y + 5); } });
+  S.wurf.forEach(v => { if (v.x === undefined) return; const p = E.wende(H, v.x, v.y), X = o.L + p[0] * o.s - r.left, Y = o.T + p[1] * o.s - r.top; x.strokeStyle = '#ffc53d'; x.beginPath(); x.arc(X, Y, g ? 9 : 5, 0, 7); x.stroke(); if (g) { x.strokeStyle = '#000'; x.lineWidth = 4; x.strokeText(kurz(v.name), X + 13, Y + 5); x.lineWidth = 2.5; x.fillStyle = '#ffc53d'; x.fillText(kurz(v.name), X + 13, Y + 5); } });
 }
 addEventListener('resize', () => ordne());
 function zeigeStatus() {
   const e = $('status'); let t, k = '';
   const voll = S && (S.wurf.length >= 3 || S.bust), wirf = `Wirf Dart ${S ? Math.min(3, S.wurf.length + 1) : 1}`;
-  if (!ab) { t = voll ? 'Fertig, tipp auf Next' : S ? `Dart ${S.wurf.length + 1} eintragen` : ''; k = voll ? 'ziehen' : 'gut'; }
+  if (S && !darf()) {
+    const n = S.sp[S.dran].name; t = !netz.da ? `${n} ist weg, warte …` : voll ? `${n} zieht die Darts` : `${n} wirft Dart ${Math.min(3, S.wurf.length + 1)}`; k = netz.da ? 'fremd' : 'achtung';
+    $('diag').textContent = !netz.da ? 'Der Spielstand bleibt gespeichert' : netz.laeuft ? 'Live verbunden' : !netz.partner.lage ? 'Verbunden' : netz.versuche > 1 || !window.RTCPeerConnection ? 'Verbunden. Livebild kommt nicht durch, ich zeige Fotos' : 'Verbunden, Livebild kommt …';
+  }
+  else if (!ab) { t = voll ? 'Fertig, tipp auf Next' : S ? `Dart ${S.wurf.length + 1} eintragen` : ''; k = voll ? 'ziehen' : 'gut'; }
   else if (verrutscht) { t = 'Kamera neu eingestellt. Darts ziehen, dann „Next“'; k = 'achtung'; }
   else if (kStatus === 'weg') { t = 'Board nicht im Bild'; k = 'achtung'; }
   else if (voll || kStatus === 'ziehen' || kStatus === 'voll') { t = 'Darts ziehen'; k = 'ziehen'; }
@@ -243,12 +270,18 @@ function zeigeStatus() {
 }
 
 /* ---------- Spiel ---------- */
-let S = null, verlauf = [], bilder = [], fehlerbilder = [];
+let beginnt = 0, S = null, verlauf = [], bilder = [], fehlerbilder = [];
+const namen = () => art === 'lokal' ? einst.namen : art === 'online' && netz ? (netz.rolle ? [netz.partner && netz.partner.name || '', einst.ich] : [einst.ich, netz.partner && netz.partner.name || '']) : [einst.ich];
 function neuesSpiel() {
-  kStatus = '';
-  S = { sp: einst.namen.map((n, i) => ({ name: n.trim() || 'Player ' + (i + 1), rest: einst.modus, summe: 0, darts: 0 })), dran: 0, wurf: [], bust: false, modus: einst.modus, doppel: einst.doppel };
+  kStatus = ''; const m = netz && S ? S : einst;   // Revanche online: gleiches Spiel, egal wer tippt
+  S = { sp: namen().map((n, i) => ({ name: n.trim() || 'Player ' + (i + 1), rest: m.modus, summe: 0, darts: 0, ...(netz ? { wer: i } : {}) })), dran: netz ? beginnt : 0, wurf: [], bust: false, modus: m.modus, doppel: m.doppel, start: beginnt };
   verlauf = []; bilder = []; zeichne();
   sag([S.modus ? 'los' : 'training']);
+}
+// Großer Name, wenn der Nächste dran ist
+let bUhr = 0;
+function banner() {
+  if (S.sp.length < 2) return; const b = $('banner'); b.textContent = netz ? meinZug() ? 'Du bist dran' : S.sp[S.dran].name : S.sp[S.dran].name; b.hidden = true; void b.offsetWidth; b.hidden = false; clearTimeout(bUhr); bUhr = setTimeout(() => b.hidden = true, 1700);
 }
 const schnapp = () => { verlauf.push(JSON.stringify(S)); if (verlauf.length > 200) verlauf.shift(); };
 // Zählt die aktuelle Aufnahme durch: Rest, Überworfen, Gewonnen
@@ -263,7 +296,7 @@ function rechne() {
   return { rest: bust ? p.rest : rest, bust, aus, n, punkte: S.wurf.reduce((s, w) => s + w.punkte, 0) };
 }
 function wurf(w, b) {
-  if (!S || !$('sieg').hidden || (verrutscht && !w.hand) || S.wurf.length >= 3 || S.bust) return;
+  if (!S || !darf() || !$('sieg').hidden || (verrutscht && !w.hand) || S.wurf.length >= 3 || S.bust) return;
   schnapp(); S.wurf.push(w); bilder[S.wurf.length - 1] = b || null;
   const r = rechne(); S.bust = r.bust; zeichne();
   // Steckt gar kein Dart (alle daneben), gibt es nichts zu ziehen: von selbst weiter
@@ -274,9 +307,10 @@ function wurf(w, b) {
   ansage(r);
 }
 function naechster() {
+  if (!darf()) return;
   schnapp(); const p = S.sp[S.dran], r = rechne();
   p.rest = r.rest; p.summe += r.bust ? 0 : r.punkte; p.darts += Math.max(r.n, 3); S.dran = (S.dran + 1) % S.sp.length; S.wurf = []; S.bust = false; bilder = []; zeichne();
-  ansageDran(r.bust);
+  ansageDran(r.bust); banner();
 }
 function gewonnen() {
   const p = S.sp[S.dran], r = rechne(), d = p.darts + r.n;
@@ -285,28 +319,31 @@ function gewonnen() {
   zeige('sieg');
 }
 function zeichne() {
-  const p = S.sp[S.dran], r = rechne();
+  teile(); const p = S.sp[S.dran], r = rechne(), zu = !darf();
   $('name').textContent = S.bust ? p.name + ' · Bust' : p.name; $('sWeiter').textContent = S.sp.length > 1 ? 'Next Player' : 'Next'; 
   $('rest').textContent = S.modus ? r.rest : r.punkte; $('rest').className = S.bust ? 'bust' : '';
   const z = $('wuerfe'); z.innerHTML = '';
   for (let i = 0; i < 3; i++) {
     const w = S.wurf[i], b = document.createElement('button'); b.className = 'wurf' + (w ? w.unsicher ? ' unsicher' : '' : ' frei');
-    if (w) { b.innerHTML = `${sicher(kurz(w.name))}<small>${w.unsicher ? 'stimmt das?' : w.punkte}</small>`; b.setAttribute('aria-label', w.name + ' ändern'); b.onclick = () => korrigiere(i); }
-    else { b.textContent = '＋'; b.setAttribute('aria-label', 'Dart von Hand eintragen'); b.disabled = i > S.wurf.length || S.bust; b.onclick = () => korrigiere(i); }
+    if (w) { b.innerHTML = `${sicher(kurz(w.name))}<small>${w.unsicher ? 'stimmt das?' : w.punkte}</small>`; b.disabled = zu; b.setAttribute('aria-label', w.name + ' ändern'); b.onclick = () => korrigiere(i); }
+    else { b.textContent = '＋'; b.setAttribute('aria-label', 'Dart von Hand eintragen'); b.disabled = zu || i > S.wurf.length || S.bust; b.onclick = () => korrigiere(i); }
     z.append(b);
   }
   $('tafel').innerHTML = S.sp.length < 2 && S.modus ? '' : S.sp.map((q, i) => `<div class="${i === S.dran ? 'dran' : ''}"><span>${sicher(q.name)}</span><span>${S.modus ? (i === S.dran ? r.rest : q.rest) : q.darts ? 'Ø ' + (q.summe / q.darts * 3).toFixed(1).replace('.', ',') : '–'}</span></div>`).join('');
+  $('sDaneben').disabled = $('sWeiter').disabled = zu; $('sZurueck').disabled = !darfZurueck();
   $('brett').innerHTML = brett(S.wurf); zeigeStatus(); ordne();
 }
 $('sDaneben').onclick = () => wurf({ name: 'Daneben', feld: 0, mal: 0, punkte: 0 });
-$('sZurueck').onclick = () => { if (!verlauf.length) return; const n = S.sp.map(q => q.name), d = S.sp.length; S = JSON.parse(verlauf.pop()); if (S.sp.length === d) S.sp.forEach((q, i) => q.name = n[i]); bilder = []; still(); zeichne(); };
+const darfZurueck = () => verlauf.length > 0 && (!netz || JSON.parse(verlauf[verlauf.length - 1]).sp[JSON.parse(verlauf[verlauf.length - 1]).dran].wer === netz.rolle);
+$('sZurueck').onclick = () => { if (!darfZurueck()) return; const n = S.sp.map(q => q.name), d = S.sp.length; S = JSON.parse(verlauf.pop()); if (S.sp.length === d) S.sp.forEach((q, i) => q.name = n[i]); bilder = []; still(); zeichne(); };
 $('sWeiter').onclick = () => {
+  if (!darf()) return;
   if (S.wurf.length) naechster();
   // Stecken noch Darts, auf das leere Board warten. Nochmal tippen heißt: Board ist leer.
   if (ab) { if (ab.darts && !ab.zieht && !verrutscht) ab.zieht = true; else ab.neuStart(); }
   verrutscht = false; kStatus = ab && ab.zieht ? 'ziehen' : ''; zeigeStatus();
 };
-$('sEnde').onclick = e => { if (e && S && $('sieg').hidden && verlauf.length && !confirm('Spiel beenden?')) return; still(); ab = null; sLauf++; S = null; kameraAus(); startseite(); };
+$('sEnde').onclick = e => { if (e && S && $('sieg').hidden && (netz || verlauf.length) && !confirm(netz ? 'Party für beide beenden?' : 'Spiel beenden?')) return; still(); partyEnde(true); ab = null; sLauf++; S = null; kameraAus(); startseite(); };
 // Danach läuft die Erkennung, oder man trägt ohne Kamera von Hand ein
 function spielen(wie) {
   verrutscht = false; zeige('spiel');
@@ -314,7 +351,7 @@ function spielen(wie) {
   zeichne();
 }
 $('sKamera').onclick = async () => { sLauf++; const w = await einrichten(); if (w) spielen(w); else if (lage && ab) spielen(true); else spielen('ohne'); };
-$('nochmal').onclick = () => { S.sp.push(S.sp.shift()); einst.namen.push(einst.namen.shift()); merken(); neuesSpiel(); zeige('spiel'); if (ab && ab.darts) ab.zieht = true; };
+$('nochmal').onclick = () => { if (netz) { beginnt = 1 - S.start; neuesSpiel(); zeige('spiel'); zeichne(); banner(); return; } if (art === 'lokal') { einst.namen.push(einst.namen.shift()); merken(); } neuesSpiel(); zeige('spiel'); if (ab && ab.darts) ab.zieht = true; };
 $('sSieg0').onclick = () => $('sEnde').onclick();
 $('klein').onclick = $('tausch').onclick = () => { einst.echtGross = !einst.echtGross; merken(); ordne(); };
 $('los').onclick = async () => { tonAn(); const w = await einrichten(); if (w) { neuesSpiel(); spielen(w); } else { kameraAus(); aufbau(); } };
@@ -322,10 +359,10 @@ $('los').onclick = async () => { tonAn(); const w = await einrichten(); if (w) {
 /* ---------- Umbenennen ---------- */
 // Normales Textfeld mit der Handy-Tastatur. Das <label> gibt jeden Tipp auf die Zeile ans Feld weiter.
 // Nie außerhalb eines Tipps fokussieren: auf dem iPhone ist das Feld dann markiert, die Tastatur bleibt aber zu.
-function namensfeld(i) {
-  const l = document.createElement('label'), e = document.createElement('input'); l.className = 'feld'; l.innerHTML = `<b>${i + 1}</b>`; l.append(e);
-  e.type = 'text'; e.value = einst.namen[i]; e.placeholder = 'Player ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('autocapitalize', 'words'); e.setAttribute('enterkeyhint', 'done'); e.setAttribute('aria-label', 'Name Player ' + (i + 1));
-  e.oninput = () => { einst.namen[i] = e.value; merken(); tast.e++; if (S) S.sp[i].name = e.value.trim() || 'Player ' + (i + 1); };
+function namensfeld(i, ich) {          // ich: der eigene Name (Solo, Online), sonst Spieler i der lokalen Party
+  const l = document.createElement('label'), e = document.createElement('input'); l.className = 'feld'; l.innerHTML = ich ? '' : `<b>${i + 1}</b>`; l.append(e);
+  e.type = 'text'; e.value = ich ? einst.ich : einst.namen[i]; e.placeholder = ich ? 'Dein Name' : 'Player ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('autocapitalize', 'words'); e.setAttribute('enterkeyhint', 'done'); e.setAttribute('aria-label', 'Name Player ' + (i + 1));
+  e.oninput = () => { if (ich) einst.ich = e.value; else einst.namen[i] = e.value; merken(); tast.e++; if (S) S.sp[i].name = e.value.trim() || 'Player ' + (i + 1); };
   e.onkeydown = k => { if (k.key === 'Enter') e.blur(); };
   e.onfocus = () => tast.f++; e.onblur = () => tast.b++;
   return l;
@@ -338,16 +375,16 @@ document.addEventListener('touchend', ev => {
   // Feld ist schon markiert, aber die Tastatur ist zu: einmal neu fokussieren
   if (e === document.activeElement && zu() && Date.now() - tast.kick > 1500) { tast.kick = Date.now(); e.blur(); e.focus(); }
   const n = tast.e;
-  setTimeout(() => { for (const q of document.querySelectorAll('.tastInfo')) { q.hidden = !zu() || tast.e > n; q.textContent = `Tastatur geht nicht auf? Schick mir ein Foto von diesem Code: V7 T${tast.t} C${tast.c} F${tast.f} B${tast.b} A${document.activeElement === e ? 1 : 0} H${Math.round(v ? v.height : 0)}/${innerHeight} ${navigator.standalone ? 'App' : 'Web'} ${(navigator.userAgent.match(/Version\/[\d.]+/) || ['?'])[0]}`; } }, 1500);
+  setTimeout(() => { for (const q of document.querySelectorAll('.tastInfo')) { q.hidden = !zu() || tast.e > n; q.textContent = `Tastatur geht nicht auf? Schick mir ein Foto von diesem Code: V8 T${tast.t} C${tast.c} F${tast.f} B${tast.b} A${document.activeElement === e ? 1 : 0} H${Math.round(v ? v.height : 0)}/${innerHeight} ${navigator.standalone ? 'App' : 'Web'} ${(navigator.userAgent.match(/Version\/[\d.]+/) || ['?'])[0]}`; } }, 1500);
 }, true);
 document.addEventListener('click', ev => { if (ev.target.closest && ev.target.closest('.feld')) tast.c++; }, true);
 function umbenennen() {
   const box = $('nListe'); box.innerHTML = '';
-  S.sp.forEach((q, i) => { const z = document.createElement('div'); z.className = 'sp'; z.append(namensfeld(i)); box.append(z); });
+  S.sp.forEach((q, i) => { if (netz && i !== netz.rolle) return; const z = document.createElement('div'); z.className = 'sp'; z.append(namensfeld(i, art !== 'lokal')); box.append(z); });
   $('spiel').hidden = true; $('namen').hidden = false; fest(false); ordne();
 }
 $('name').onclick = $('tafel').onclick = umbenennen;
-$('nFertig').onclick = () => { document.activeElement.blur(); $('namen').hidden = true; $('spiel').hidden = false; fest(true); zeichne(); };
+$('nFertig').onclick = () => { document.activeElement.blur(); $('namen').hidden = true; $('spiel').hidden = false; fest(true); if (netz) { namenHolen(); netz.lebenszeichen(true); } zeichne(); };
 
 /* ---------- Korrektur ---------- */
 let kIdx = 0, kNeu = false, kWeiter = false;   // kWeiter: Darts wurden gezogen, während man noch ausbessert
@@ -361,6 +398,7 @@ function nachbarn(w) {
   return [...L.values()].filter(Boolean);
 }
 function korrigiere(i) {
+  if (!darf()) return;
   if ($('korrektur').hidden) kWeiter = false;
   kIdx = i; const w = S.wurf[i]; kNeu = !w; kMal = w && w.mal && w.feld !== 25 ? w.mal : 1;
   const dr = $('kDarts'); dr.innerHTML = '';
@@ -402,7 +440,7 @@ function setze(neu) {
   kSchluss();
 }
 // Tipp auf die Scheibe im Spiel: letzten Dart ausbessern
-$('gross').onclick = () => korrigiere(ab ? Math.max(0, S.wurf.length - 1) : Math.min(2, S.wurf.length));
+$('gross').onclick = () => !darf() ? $('klein').onclick() : korrigiere(ab ? Math.max(0, S.wurf.length - 1) : Math.min(2, S.wurf.length));
 $('kDaneben').onclick = () => setze({ name: 'Daneben', feld: 0, mal: 0, punkte: 0 });
 $('kWeg').onclick = () => setze(null);
 $('kZu').onclick = kSchluss;
@@ -501,5 +539,97 @@ function ansageDran(bust) {
   else if (bust && S.sp.length > 1) sag(['wechsel'], true);
 }
 
+/* ---------- Online-Party (Verbindung: netz.js) ---------- */
+// Der Spielstand S ist auf beiden Handys gleich. Ändern darf ihn nur, wer dran ist; jede Änderung geht als Ganzes an den anderen.
+const PKEY = 'darts.party', fern = $('fern');
+let netz = null, bereit = false, foto = '', fotoZeit = 0, zuletztS = '';
+const meinZug = () => !!S && S.sp[S.dran].wer === netz.rolle;
+const darf = () => !netz || meinZug();
+function gemerkt() { try { const p = JSON.parse(localStorage.getItem(PKEY)); return p && Date.now() - p.zeit < 6 * 3600e3 ? p : null; } catch (e) { return null; } }
+function merkeParty() { if (netz) try { localStorage.setItem(PKEY, JSON.stringify({ code: netz.code, rolle: netz.rolle, partnerGeraet: netz.partnerGeraet, stand: netz.stand, zeit: Date.now() })); } catch (e) { /* privat */ } }
+function onlineSeite(code) {
+  const n = $('oName'); n.innerHTML = ''; n.append(namensfeld(0, true)); $('oCode').value = code ? Netz.zeigCode(code) : ''; $('oFehler').hidden = true;
+  $('oNeu').hidden = !!code; $('oTitel').textContent = code ? 'Einladung' : 'Online Party'; zeige('online');
+}
+$('oZurueck').onclick = () => startseite();
+$('oErstellen').onclick = () => { einst.geraet = einst.geraet || Netz.zufall(12); merken(); party({ code: Netz.neuerCode(), rolle: 0 }); };
+$('oBeitreten').onclick = () => {
+  const c = Netz.liesCode($('oCode').value), g = gemerkt(); if (!c) { $('oFehler').hidden = false; return; }
+  party(g && g.code === c ? g : { code: c, rolle: 1 });
+};
+$('oCode').oninput = () => $('oFehler').hidden = true;
+$('oEinfuegen').onclick = async () => { try { const t = await navigator.clipboard.readText(), c = Netz.liesCode(t); if (c) $('oCode').value = Netz.zeigCode(c); $('oFehler').hidden = !!c; } catch (e) { $('oFehler').hidden = false; } };
+$('fortsetzen').onclick = () => { const g = gemerkt(); if (g) party(g); else startseite(); };
+function party(o) {
+  if (!window.crypto || !crypto.subtle) return alert('Dieser Browser kann keine verschlüsselte Verbindung aufbauen.');
+  tonAn(); partyEnde(true); art = 'online'; einst.geraet = einst.geraet || Netz.zufall(12); merken(); bereit = false; foto = ''; S = null; verlauf = []; beginnt = 0;
+  netz = new Netz.Party({
+    ...o, geraet: einst.geraet,
+    ich: () => ({ name: einst.ich.trim(), bereit: !!bereit, modus: einst.modus, doppel: einst.doppel, lage: bereit === true && strom && lage ? { H: lage.H.map(v => +v.toPrecision(7)), W: lage.W, Hh: lage.Hh } : null }),
+    an: { aendern: partyNeu, stand: standDa, foto: d => { foto = d; $('fernFoto').src = 'data:image/jpeg;base64,' + d; ordne(); }, video: s => { fern.srcObject = s; fern.play().catch(() => {}); ordne(); }, ende: w => { const n = anderer(); partyEnde(false); still(); ab = null; sLauf++; eLauf++; S = null; kameraAus(); startseite(); $('meldung').textContent = w === 'voll' ? 'In dieser Party sind schon zwei Spieler' : n + ' hat die Party beendet'; $('meldung').hidden = false; } }
+  });
+  if (netz.stand.d) uebernimm(netz.stand.d);
+  merkeParty(); lobby();
+}
+const anderer = () => netz && netz.partner && netz.partner.name || (netz && netz.rolle ? 'Player 1' : 'Player 2');
+function partyEnde(sagen) { if (!netz) return; const n = netz; netz = null; n.ende(sagen); fern.srcObject = null; fern.hidden = true; foto = ''; bereit = false; zuletztS = ''; try { localStorage.removeItem(PKEY); } catch (e) { /* egal */ } }
+function lobby() {
+  const P = netz.partner, da = netz.da, gast = netz.rolle === 1, ja = bereit, er = da && P.bereit;
+  $('lCode').textContent = Netz.zeigCode(netz.code); $('lEinladen').hidden = $('lHinweis').hidden = da;
+  const z = (n, t, k) => `<div class="mit"><i class="${k}"></i><b>${sicher(n)}</b><span>${t}</span></div>`;
+  $('lLeute').innerHTML = z(einst.ich.trim() || 'Du', ja ? 'Bereit' : 'Kamera fehlt noch', ja ? 'an' : 'halb') + z(P ? anderer() : gast ? 'Gastgeber' : 'Dein Gegner', !P ? 'Noch nicht da' : !da ? 'Verbindung weg, suche …' : P.bereit ? 'Bereit' : 'Kamera fehlt noch', er ? 'an' : da ? 'halb' : '');
+  const v = netz.vermittler; $('lNetz').textContent = da && P.v !== Netz.VERSION ? 'Ihr habt verschiedene Versionen. Schließt die App beide ganz und öffnet sie neu.' : da ? netz.direkt ? 'Direkt verbunden, Livebild möglich' : 'Verbunden, Livebild wird aufgebaut …' : v ? `Warte auf den anderen … (Vermittler ${v} von ${Netz.BROKER.length})` : navigator.onLine === false ? 'Du bist offline' : 'Verbinde …';
+  $('lSpiel').hidden = gast || !!S; if (!gast && !S) spielwahl($('lModus'), $('lAusgang'), () => { netz.lebenszeichen(true); lobby(); });
+  $('lInfo').hidden = !(gast && da && !S); if (gast && P) $('lInfo').textContent = P.modus ? `${P.modus} · ${P.doppel ? 'Double Out' : 'Single Out'}` : 'Training';
+  $('lKamera').disabled = !!ja; $('lKamera').textContent = ja ? `Warte auf ${P ? anderer() : 'deinen Gegner'} …` : 'Weiter zur Kamera';
+  if ($('lobby').hidden) zeige('lobby');
+}
+$('lZurueck').onclick = () => { if ((netz.partner || S) && !confirm('Party für beide beenden?')) return; partyEnde(true); S = null; kameraAus(); startseite(); };
+$('lEinladen').onclick = async () => {
+  const url = location.href.split(/[#?]/)[0] + '#party=' + netz.code, t = 'Komm in meine Darts Party: ';
+  try { if (navigator.share) return await navigator.share({ text: t + url }); } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); $('lEinladen').textContent = 'Link kopiert ✓'; setTimeout(() => $('lEinladen').textContent = 'Einladung schicken', 1800); } catch (e) { alert(url); }
+};
+$('lKamera').onclick = async () => { tonAn(); const w = await einrichten(); if (!netz) return; if (!w) { kameraAus(); return lobby(); } bereit = w; if (w === 'ohne') { kameraAus(); lage = null; } netz.lebenszeichen(true); lobby(); beginne(); };
+function beginne() {
+  if (!netz || !bereit || $('lobby').hidden) return;
+  if (!S) { if (netz.rolle || !netz.da || !netz.partner.bereit) return; neuesSpiel(); banner(); }
+  spielen(bereit); if (rechne().aus) gewonnen();
+}
+function namenHolen() { if (!S || !netz) return; const P = netz.partner; S.sp.forEach((q, i) => { const n = i === netz.rolle ? einst.ich.trim() : P ? P.name : q.name; q.name = n || 'Player ' + (i + 1); }); }
+function partyNeu() {                          // Partner oder Verbindung hat sich geändert
+  if (!netz) return; merkeParty();
+  if (!$('lobby').hidden) { lobby(); beginne(); }
+  if (S && !$('spiel').hidden) { const n = S.sp.map(q => q.name).join(); namenHolen(); if (n !== S.sp.map(q => q.name).join()) zeichne(); else { zeigeStatus(); ordne(); } fotoSchicken(); }
+}
+// Namen gehören nicht zum geteilten Stand: jeder meldet seinen eigenen
+const ohneNamen = () => JSON.stringify(S, (k, v) => k === 'name' && typeof v === 'string' && !v.match(/^(Daneben|Bull|Bullseye|[DT]?\d+)$/) ? undefined : v);
+function teile() { if (!netz || !S) return; const t = ohneNamen(); if (t === zuletztS) return; zuletztS = t; netz.setze({ S, V: verlauf.slice(-5) }); merkeParty(); fotoSchicken(true); }
+function uebernimm(d) { S = d.S; verlauf = d.V || []; bilder = []; namenHolen(); zuletztS = ohneNamen(); }
+function standDa(d) {                          // der andere hat etwas eingetragen
+  const alt = S, war = alt && meinZug(); uebernimm(d); merkeParty();
+  if (!meinZug()) { $('korrektur').hidden = true; kWeiter = false; }
+  // Stecken vom Üben noch Darts im eigenen Board, erst ziehen lassen
+  else if (!war && ab && ab.darts && !ab.zieht) { ab.zieht = true; kStatus = 'ziehen'; }
+  if (!$('lobby').hidden) { beginne(); if (!alt) sag([S.modus ? 'los' : 'training']); if (!alt && !$('spiel').hidden) banner(); return; }
+  const r = rechne(), neuSpiel = alt && !verlauf.length && !S.wurf.length && !$('sieg').hidden;
+  if (neuSpiel) { zeige('spiel'); sag([S.modus ? 'los' : 'training']); banner(); }
+  if ($('spiel').hidden) return;
+  zeichne(); if (r.aus) return gewonnen();
+  if (!alt || neuSpiel) return;
+  if (alt.dran !== S.dran) { ansageDran(alt.bust); banner(); }
+  else if (S.wurf.length > alt.wurf.length) ansage(r);
+}
+// Ersatz fürs Livebild: der andere meldet, dass kein Video ankommt, dann gibt es nach jedem Wurf ein Foto vom Board
+const fc = document.createElement('canvas');
+function fotoSchicken(wurf) {
+  if (!netz || !netz.da || !netz.partner.foto || netz.partner.v !== Netz.VERSION || bereit !== true || !lage || !video.videoWidth || $('spiel').hidden || !meinZug()) return;
+  const n = Date.now(); if (n - fotoZeit < (wurf ? 1200 : 7000)) return; fotoZeit = n;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let w = 0; w < 360; w += 15) { const p = E.wende(lage.H, ...E.polar(232, w)); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+  const s = 400 / Math.max(x1 - x0, y1 - y0); fc.width = (x1 - x0) * s; fc.height = (y1 - y0) * s; fc.getContext('2d').drawImage(video, x0, y0, x1 - x0, y1 - y0, 0, 0, fc.width, fc.height);
+  netz.sende({ t: 'foto', d: fc.toDataURL('image/jpeg', .55).split(',')[1] });
+}
+
 startseite();
+{ const c = Netz.liesCode(location.hash.startsWith('#party=') ? location.hash : ''); if (c) { history.replaceState(null, '', location.pathname + location.search); onlineSeite(c); } }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
