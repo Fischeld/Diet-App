@@ -31,10 +31,6 @@ python3 tools/builddb.py /tmp/atde.jsonl db
 ## Deploy
 Push auf `main` → GitHub Pages. In `sw.js` die Cache-Version (`diaet-vNN`) bei jeder Änderung hochzählen.
 
-## Umgezogen: `battle/` und `sport/`
-Beide Apps werden im Repo [Fischeld/apps](https://github.com/Fischeld/apps) gepflegt. Änderungen nur dort machen.
+## Umgezogen: `battle/`, `dart/` und `sport/`
+Diese Apps werden im Repo [Fischeld/apps](https://github.com/Fischeld/apps) gepflegt (`dart/` heißt dort `darts/`). Änderungen nur dort machen.
 Die Ordner hier müssen bleiben, weil alte Home-Bildschirm-Symbole und Einladungslinks darauf zeigen. Ihr `sw.js` holt alle Dateien aus `fischeld.github.io/apps/…`, so läuft auch unter der alten Adresse immer die neueste Version, mit den alten Daten. Ist die neue Adresse nicht erreichbar, erscheint der letzte gespeicherte Stand.
-
-## Darts mit Kamera (`dart/`)
-
-Eigene App im Unterordner, siehe `dart/README.md`. Live: https://fischeld.github.io/Diet-App/dart/ · Cache `darts-vN`.
