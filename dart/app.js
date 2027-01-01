@@ -5,13 +5,13 @@ const sicher = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt
 
 /* ---------- Gespeichertes ---------- */
 const KEY = 'darts.v1';
-let einst = { modus: 501, doppel: true, namen: [''], ansage: true };
+let einst = { modus: 501, doppel: true, namen: [''], ansage: true, echtGross: false };
 try { Object.assign(einst, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* kaputt: Standard */ }
 const merken = () => { try { localStorage.setItem(KEY, JSON.stringify(einst)); } catch (e) { /* voll/privat */ } };
 
 function zeige(id) {
   for (const s of ['start', 'aufbau', 'einrichten', 'spiel', 'sieg']) $(s).hidden = s !== id;
-  $('korrektur').hidden = $('namen').hidden = true; fest(id !== 'aufbau');
+  $('korrektur').hidden = $('namen').hidden = true; fest(id !== 'aufbau'); ordne();
 }
 
 const fest = an => { document.documentElement.classList.toggle('fest', an); scrollTo(0, 0); };
@@ -165,20 +165,30 @@ function setzeLage(H) {
   ab.H = E.mal([f, 0, -x0 * f, 0, f, -y0 * f, 0, 0, 1], H);
   ab.kam = { proj: (x, y, h) => { const p = km.proj(x, y, h); return [(p[0] - x0) * f, (p[1] - y0) * f]; } };
 }
+// Echte Kamerabilder rauschen immer. Ist ein Bild haargenau wie das vorige, steht die Kamera: neu anstoßen.
+let summe = 0, steht = 0, takte = [];
+function lebt(b) {
+  let s = 0; for (let i = 0; i < b.data.length; i += 52) s = (s * 31 + b.data[i]) | 0;
+  steht = s === summe ? steht + 1 : 0; summe = s;
+  takte.push(performance.now()); if (takte.length > 12) takte.shift();
+  if (steht === 15) video.play().catch(() => {});
+  if (steht === 45) { kameraAus(); kameraAn().then(() => ordne()); steht = 0; }
+}
 async function erkennungAn() {
   const nr = ++sLauf;
   ab = new E.Ablauf({
-    holeKlein: () => { const b = bild(aus, aus.kw, aus.kh); if (b) { const c = $('kamera'); if (c.width !== b.width || c.height !== b.height) { c.width = b.width; c.height = b.height; } c.getContext('2d').putImageData(b, 0, 0); } return b; },
+    holeKlein: () => { const b = bild(aus, aus.kw, aus.kh); if (b) lebt(b); return b; },
     holeGross: async j => { if (j) await warte(40); return bild(aus, aus.gw, aus.gh); },
     status: s => { kStatus = s; zeigeStatus(); },
-    wurf: (d, b) => wurf({ name: d.name, feld: d.feld, mal: d.mal, punkte: d.punkte, x: d.x, y: d.y, unsicher: d.draht < 2 || b.e.guete < 1.3 }, b),
+    wurf: (d, b) => wurf({ name: d.name, feld: d.feld, mal: d.mal, punkte: d.punkte, x: d.x, y: d.y, unsicher: d.draht < 2 || b.e.guete < 1.3 || !!b.e.geraten }, b),
+    verworfen: b => merkeFehler(b, null, null),
     leerGeraeumt: () => { if (!$('korrektur').hidden) kWeiter = true; else if (S && $('sieg').hidden && S.wurf.length) naechster(); },
     verschoben: () => {
       const b = bild(), f = b && E.findeBoard(b);
       if (!f) return;                          // jemand steht davor: einfach warten
       const weit = Math.max(...E.zuAnkern(f.H).map((p, i) => { const q = E.zuAnkern(lage.H)[i]; return Math.hypot(p[0] - q[0], p[1] - q[1]); }));
       verrutscht = ab.darts > 0 || (S && S.wurf.length > 0);
-      if (weit > 1) setzeLage(f.H);
+      if (weit > 1) { setzeLage(f.H); ordne(); }
       ab.neuStart(); zeigeStatus();
     }
   });
@@ -186,13 +196,38 @@ async function erkennungAn() {
   while (nr === sLauf) {
     if (video.videoWidth && (video.videoWidth !== lage.W || video.videoHeight !== lage.Hh)) {   // Handy gedreht
       const b = bild(), f = E.findeBoard(b);
-      if (f) { lage = { H: f.H, W: b.width, Hh: b.height }; setzeLage(f.H); ab.neuStart(); } else { kStatus = 'weg'; zeigeStatus(); await warte(500); continue; }
+      if (f) { lage = { H: f.H, W: b.width, Hh: b.height }; setzeLage(f.H); ab.neuStart(); ordne(); } else { kStatus = 'weg'; zeigeStatus(); await warte(500); continue; }
     }
-    try { await ab.tick(); } catch (e) { console.error(e); }
+    try { await ab.tick(); fehlerText = ''; } catch (e) { console.error(e); fehlerText = String(e.message || e).slice(0, 70); }
+    zeigeDiag();
     await warte(ab.still > 12 ? 200 : 90);   // in Ruhe seltener schauen, schont den Akku
   }
 }
-let kStatus = '', verrutscht = false;
+let kStatus = '', verrutscht = false, fehlerText = '';
+// Kleine Zeile unter der Scheibe: was die Erkennung gerade macht
+function zeigeDiag() {
+  if (!ab || !S) return; const d = takte.length > 2 ? (takte.length - 1) / (takte[takte.length - 1] - takte[0]) * 1000 : 0;
+  const t = fehlerText ? 'Fehler: ' + fehlerText : steht > 8 ? 'Kamera steht still, starte neu' : !ab.ref ? 'Merke mir das leere Board …' : (kStatus === 'bewegung' ? 'Bewegung im Bild' : kStatus === 'weg' ? 'Board nicht gefunden' : kStatus === 'verdeckt' ? 'Board verdeckt' : ab.zieht ? 'Warte, bis alle Darts weg sind' : 'Schaue aufs Board') + (ab.grund ? ' · zuletzt: ' + ab.grund : '');
+  const z = `${t} (${d.toFixed(0)}/s)`; if ($('diag').textContent !== z) $('diag').textContent = z;
+}
+/* Echtes und virtuelles Board: eins groß, eins klein */
+function ordne() {
+  const da = !!(ab && lage && aus && !$('spiel').hidden), g = da && einst.echtGross;
+  $('klein').hidden = $('tausch').hidden = !da; if (!da) $('diag').textContent = '';
+  const G = $('gross'), K = $('klein'), e = $('echt'), b = $('brett');
+  if (g && e.parentNode !== G) { G.append(e); K.append(b); } else if (!g && b.parentNode !== G) { G.append(b); K.append(e); }
+  $('tausch').textContent = g ? '⇄ Virtuell groß' : '⇄ Echtes Board groß';
+  video.classList.toggle('imSpiel', da); $('spur').hidden = !da;
+  if (!da) { video.removeAttribute('style'); $('spur').removeAttribute('style'); return; }
+  const r = e.getBoundingClientRect(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let w = 0; w < 360; w += 15) { const p = E.wende(lage.H, ...E.polar(232, w)); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+  const s = Math.min(r.width / (x1 - x0), r.height / (y1 - y0)), L = r.left + r.width / 2 - (x0 + x1) / 2 * s, T = r.top + r.height / 2 - (y0 + y1) / 2 * s, w = lage.W * s, h = lage.Hh * s, c = v => Math.max(0, v).toFixed(1) + 'px';
+  Object.assign(video.style, { left: L + 'px', top: T + 'px', width: w + 'px', height: h + 'px', clipPath: `inset(${c(r.top - T)} ${c(L + w - r.right)} ${c(T + h - r.bottom)} ${c(r.left - L)} round 14px)` });
+  const q = $('spur'), d = devicePixelRatio || 1, x = q.getContext('2d'); Object.assign(q.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  q.width = r.width * d; q.height = r.height * d; x.scale(d, d); x.font = '800 15px system-ui'; x.lineWidth = 2.5;
+  S.wurf.forEach(v => { if (v.x === undefined) return; const p = E.wende(lage.H, v.x, v.y), X = L + p[0] * s - r.left, Y = T + p[1] * s - r.top; x.strokeStyle = '#ffc53d'; x.beginPath(); x.arc(X, Y, g ? 9 : 5, 0, 7); x.stroke(); if (g) { x.strokeStyle = '#000'; x.lineWidth = 4; x.strokeText(kurz(v.name), X + 13, Y + 5); x.lineWidth = 2.5; x.fillStyle = '#ffc53d'; x.fillText(kurz(v.name), X + 13, Y + 5); } });
+}
+addEventListener('resize', () => ordne());
 function zeigeStatus() {
   const e = $('status'); let t, k = '';
   const voll = S && (S.wurf.length >= 3 || S.bust), wirf = `Wirf Dart ${S ? Math.min(3, S.wurf.length + 1) : 1}`;
@@ -261,7 +296,7 @@ function zeichne() {
     z.append(b);
   }
   $('tafel').innerHTML = S.sp.length < 2 && S.modus ? '' : S.sp.map((q, i) => `<div class="${i === S.dran ? 'dran' : ''}"><span>${sicher(q.name)}</span><span>${S.modus ? (i === S.dran ? r.rest : q.rest) : q.darts ? 'Ø ' + (q.summe / q.darts * 3).toFixed(1).replace('.', ',') : '–'}</span></div>`).join('');
-  $('brett').innerHTML = brett(S.wurf); zeigeStatus();
+  $('brett').innerHTML = brett(S.wurf); zeigeStatus(); ordne();
 }
 $('sDaneben').onclick = () => wurf({ name: 'Daneben', feld: 0, mal: 0, punkte: 0 });
 $('sZurueck').onclick = () => { if (!verlauf.length) return; const n = S.sp.map(q => q.name), d = S.sp.length; S = JSON.parse(verlauf.pop()); if (S.sp.length === d) S.sp.forEach((q, i) => q.name = n[i]); bilder = []; still(); zeichne(); };
@@ -274,14 +309,14 @@ $('sWeiter').onclick = () => {
 $('sEnde').onclick = e => { if (e && S && $('sieg').hidden && verlauf.length && !confirm('Spiel beenden?')) return; still(); ab = null; sLauf++; S = null; kameraAus(); startseite(); };
 // Danach läuft die Erkennung, oder man trägt ohne Kamera von Hand ein
 function spielen(wie) {
-  verrutscht = false; $('kamera').classList.remove('gross'); $('kamera').hidden = wie === 'ohne'; zeige('spiel');
+  verrutscht = false; zeige('spiel');
   if (wie === 'ohne') { sLauf++; ab = null; lage = null; kameraAus(); } else erkennungAn();
   zeichne();
 }
 $('sKamera').onclick = async () => { sLauf++; const w = await einrichten(); if (w) spielen(w); else if (lage && ab) spielen(true); else spielen('ohne'); };
 $('nochmal').onclick = () => { S.sp.push(S.sp.shift()); einst.namen.push(einst.namen.shift()); merken(); neuesSpiel(); zeige('spiel'); if (ab && ab.darts) ab.zieht = true; };
 $('sSieg0').onclick = () => $('sEnde').onclick();
-$('kamera').onclick = () => $('kamera').classList.toggle('gross');
+$('klein').onclick = $('tausch').onclick = () => { einst.echtGross = !einst.echtGross; merken(); ordne(); };
 $('los').onclick = async () => { tonAn(); const w = await einrichten(); if (w) { neuesSpiel(); spielen(w); } else { kameraAus(); aufbau(); } };
 
 /* ---------- Umbenennen ---------- */
@@ -303,13 +338,13 @@ document.addEventListener('touchend', ev => {
   // Feld ist schon markiert, aber die Tastatur ist zu: einmal neu fokussieren
   if (e === document.activeElement && zu() && Date.now() - tast.kick > 1500) { tast.kick = Date.now(); e.blur(); e.focus(); }
   const n = tast.e;
-  setTimeout(() => { for (const q of document.querySelectorAll('.tastInfo')) { q.hidden = !zu() || tast.e > n; q.textContent = `Tastatur geht nicht auf? Schick mir ein Foto von diesem Code: V6 T${tast.t} C${tast.c} F${tast.f} B${tast.b} A${document.activeElement === e ? 1 : 0} H${Math.round(v ? v.height : 0)}/${innerHeight} ${navigator.standalone ? 'App' : 'Web'} ${(navigator.userAgent.match(/Version\/[\d.]+/) || ['?'])[0]}`; } }, 1500);
+  setTimeout(() => { for (const q of document.querySelectorAll('.tastInfo')) { q.hidden = !zu() || tast.e > n; q.textContent = `Tastatur geht nicht auf? Schick mir ein Foto von diesem Code: V7 T${tast.t} C${tast.c} F${tast.f} B${tast.b} A${document.activeElement === e ? 1 : 0} H${Math.round(v ? v.height : 0)}/${innerHeight} ${navigator.standalone ? 'App' : 'Web'} ${(navigator.userAgent.match(/Version\/[\d.]+/) || ['?'])[0]}`; } }, 1500);
 }, true);
 document.addEventListener('click', ev => { if (ev.target.closest && ev.target.closest('.feld')) tast.c++; }, true);
 function umbenennen() {
   const box = $('nListe'); box.innerHTML = '';
   S.sp.forEach((q, i) => { const z = document.createElement('div'); z.className = 'sp'; z.append(namensfeld(i)); box.append(z); });
-  $('spiel').hidden = true; $('namen').hidden = false; fest(false);
+  $('spiel').hidden = true; $('namen').hidden = false; fest(false); ordne();
 }
 $('name').onclick = $('tafel').onclick = umbenennen;
 $('nFertig').onclick = () => { document.activeElement.blur(); $('namen').hidden = true; $('spiel').hidden = false; fest(true); zeichne(); };
@@ -367,7 +402,7 @@ function setze(neu) {
   kSchluss();
 }
 // Tipp auf die Scheibe im Spiel: letzten Dart ausbessern
-$('brett').onclick = () => korrigiere(ab ? Math.max(0, S.wurf.length - 1) : Math.min(2, S.wurf.length));
+$('gross').onclick = () => korrigiere(ab ? Math.max(0, S.wurf.length - 1) : Math.min(2, S.wurf.length));
 $('kDaneben').onclick = () => setze({ name: 'Daneben', feld: 0, mal: 0, punkte: 0 });
 $('kWeg').onclick = () => setze(null);
 $('kZu').onclick = kSchluss;

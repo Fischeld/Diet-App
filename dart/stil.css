@@ -61,7 +61,18 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 #status.achtung { background:#5a1d1e; color:#ffd7d7; }
 #name::after { content:' ✎'; font-size:.75em; opacity:.6; }
 #name { position:relative; z-index:1; flex:none; min-height:40px; padding:0 16px; font-size:22px; font-weight:700; color:var(--g); }
-#rest { font-size:min(38vw,23vh); line-height:.95; font-weight:900; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+.stand { display:flex; align-items:center; gap:12px; width:100%; max-width:520px; }
+.stand > div:first-child { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; }
+#klein { flex:none; width:min(36vw,20vh); height:min(36vw,20vh); border-radius:16px; border:2px solid var(--l); cursor:pointer; overflow:hidden; }
+#gross { flex:1; min-height:0; display:flex; cursor:pointer; }
+#echt { width:100%; height:100%; background:#000; border-radius:14px; }
+#unterBrett { display:flex; align-items:center; gap:10px; }
+#diag { flex:1; min-width:0; font-size:13px; line-height:1.25; color:var(--g); }
+#tausch { flex:none; min-height:40px; padding:0 14px; border-radius:12px; background:var(--k); border:1px solid var(--l); font-weight:700; font-size:15px; }
+/* Im Spiel liegt das laufende Kamerabild über dem Platz #echt. Es muss wirklich sichtbar sein, sonst kann iOS es einfrieren. */
+#video.imSpiel { inset:auto; z-index:2; pointer-events:none; object-fit:fill; background:none; max-width:none; }
+#spur { position:fixed; z-index:3; pointer-events:none; }
+#rest { font-size:min(25vw,19vh); line-height:.95; font-weight:900; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
 #rest.bust { color:var(--rot); }
 #wuerfe { display:flex; gap:8px; width:100%; max-width:520px; }
 .wurf { flex:1; min-height:66px; border-radius:16px; background:var(--k); font-size:26px; font-weight:850; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.1; }
@@ -75,13 +86,11 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 #tafel div span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #tafel div.dran { background:var(--k); color:var(--t); }
 .rechts { position:relative; flex:1; min-height:0; min-width:0; display:flex; flex-direction:column; gap:10px; }
-#brett { flex:1; min-height:0; display:flex; justify-content:center; }
+#brett { width:100%; height:100%; min-height:0; display:flex; justify-content:center; }
 #brett svg { width:100%; height:100%; }
 #brett svg .neu { animation:treffer .45s ease-out 3; }
 @keyframes treffer { 50% { fill:#fff; } }
 #korrektur { z-index:5; }
-#kamera { position:absolute; left:0; bottom:60px; width:76px; height:76px; object-fit:cover; border-radius:14px; border:2px solid var(--l); cursor:pointer; }
-#kamera.gross { inset:0 0 60px 0; width:100%; height:calc(100% - 60px); object-fit:contain; background:#000; }
 .kSeite,.kFeld { display:flex; flex-direction:column; gap:10px; min-height:0; }
 .kFeld { flex:1; }
 #kDarts,#kWahl,#kMal { display:flex; gap:8px; }
@@ -106,7 +115,8 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
   #spiel { flex-direction:row; }
   .links { flex:1.1; }
   .rechts { flex:1; }
-  #rest { font-size:min(24vw,40vh); }
+  #rest { font-size:min(15vw,34vh); }
+  #klein { width:min(18vw,38vh); height:min(18vw,38vh); }
   #start { max-width:640px; }
   #korrektur { flex-direction:row; gap:16px; }
   .kSeite { flex:.8; }

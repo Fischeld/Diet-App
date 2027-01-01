@@ -15,13 +15,14 @@
 </head>
 <body>
 <video id="video" playsinline muted autoplay hidden></video>
+<canvas id="spur" hidden></canvas>
 
 <section id="start" class="seite">
   <div class="logo"><img src="icon-512.png" alt="" width="150" height="150"><h1>Darts</h1></div>
   <button class="haupt" id="startGame">Start Game</button>
   <label class="schalter"><input type="checkbox" id="stimme"> Ansager</label>
   <button class="leise" id="teilen" hidden></button>
-  <p class="tipp">Version 6</p>
+  <p class="tipp">Version 7</p>
 </section>
 
 <section id="aufbau" class="formular" hidden>
@@ -48,14 +49,13 @@
 <section id="spiel" class="seite" hidden>
   <div class="links">
     <div class="kopf"><button class="rund" id="sEnde" aria-label="Spiel beenden">‹</button><div id="status" role="status"></div><button class="rund" id="sKamera" aria-label="Kamera neu einrichten">◎</button></div>
-    <button id="name" aria-label="Spieler umbenennen"></button>
-    <div id="rest"></div>
+    <div class="stand"><div><button id="name" aria-label="Spieler umbenennen"></button><div id="rest"></div></div><div id="klein" role="button" aria-label="Ansicht wechseln"><div id="echt"></div></div></div>
     <div id="wuerfe"></div>
     <div id="tafel"></div>
   </div>
   <div class="rechts">
-    <div id="brett"></div>
-    <canvas id="kamera" role="button" aria-label="Kamerabild größer oder kleiner"></canvas>
+    <div id="gross"><div id="brett"></div></div>
+    <div id="unterBrett"><span id="diag"></span><button id="tausch">⇄ Echtes Board groß</button></div>
     <div class="zeile"><button class="klein" id="sZurueck">↶ Undo</button><button class="klein" id="sDaneben">Miss</button><button class="klein stark" id="sWeiter">Next</button></div>
   </div>
 </section>

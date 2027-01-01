@@ -1,5 +1,5 @@
 // Service Worker: offline-fähig, "Network first" (online immer neueste Version).
-const CACHE = 'darts-v6';
+const CACHE = 'darts-v7';
 const FILES = ['./', 'index.html', 'stil.css', 'app.js', 'erkennung.js', 'manifest.json', 'stimme.json', 'stimme.bin', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
