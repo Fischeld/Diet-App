@@ -1,6 +1,6 @@
 # Diät
 
-Web-App: https://fischeld.github.io/Diet-App/
+Live: https://fischeld.github.io/Diet-App/
 
 Kalorien tracken mit Lebensmittel-Datenbank, Barcode-Scanner und Sport-Gegenrechnung. Statische PWA ohne Build-Schritt, Daten nur lokal (localStorage `diaet.v1`).
 
@@ -31,13 +31,9 @@ python3 tools/builddb.py /tmp/atde.jsonl db
 ## Deploy
 Push auf `main` → GitHub Pages. In `sw.js` die Cache-Version (`diaet-vNN`) bei jeder Änderung hochzählen.
 
-## Battle: Schlaf vs. Rauchen (`battle/`)
-
-Eigene kleine App im Unterordner: Elias (Schlaf) gegen Paul (Zigaretten), Tag/Woche/Monat/Jahr. Tabs: Heute, Battles (Verlauf), Rang (Rang nach Tagessiegen, 16 Medaillen).
-Live: https://fischeld.github.io/Diet-App/battle/ · eigener Service Worker (`battle/sw.js`, Cache `battle-vN` hochzählen).
-
-- Rechnung (seit 2026-12-19, fairer für Paul): Schlaf ideal 7:15–8:00 h, jede Stunde Abweichung (drüber oder drunter) −15 %; Zigaretten steigend: 1. −5 %, jede weitere 0,5 % mehr (5 Zig. = −30 %); Snus-Zähler, 1 Snus = 0,65 Zigaretten. Elias trägt Einschlaf- und Aufwachzeit ein; Einschlafen nach Mitternacht −2 %/Std. (max. −10 %).
-- Sync: Datei `battle.json` in einem privaten Repo (z.B. `Fischeld/battle-data`) über die GitHub-API, Fine-grained-Token mit „Contents: Read and write“ nur für dieses Repo. Jeder schreibt nur seine eigenen Werte. Einladungslink (`#join=…`) in den Einstellungen.
+## Umgezogen: `battle/` und `sport/`
+Beide Apps werden im Repo [Fischeld/apps](https://github.com/Fischeld/apps) gepflegt. Änderungen nur dort machen.
+Die Ordner hier müssen bleiben, weil alte Home-Bildschirm-Symbole und Einladungslinks darauf zeigen. Ihr `sw.js` holt alle Dateien aus `fischeld.github.io/apps/…`, so läuft auch unter der alten Adresse immer die neueste Version, mit den alten Daten. Ist die neue Adresse nicht erreichbar, erscheint der letzte gespeicherte Stand.
 
 ## Darts mit Kamera (`dart/`)
 
