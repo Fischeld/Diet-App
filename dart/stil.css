@@ -17,17 +17,25 @@ button:focus-visible, input:focus-visible { outline:3px solid var(--gelb); outli
 .rund { width:46px; height:46px; flex:none; border-radius:50%; background:var(--k); font-size:24px; line-height:1; }
 .hinweis { font-size:20px; font-weight:750; text-align:center; }
 
-#start { overflow-y:auto; max-width:520px; margin:0 auto; justify-content:safe center; box-shadow:0 0 0 100vmax var(--bg); }
-#los { position:sticky; bottom:0; flex:none; }
+#start,#aufbau { overflow-y:auto; max-width:520px; margin:0 auto; justify-content:safe center; box-shadow:0 0 0 100vmax var(--bg); }
+#startGame,#los { flex:none; }
+#startGame { min-height:84px; font-size:28px; }
+#los { position:sticky; bottom:0; }
+#aufbau > * { flex:none; }
+.logo { display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:22px; }
+.logo img { border-radius:34px; }
+h2 { font-size:24px; font-weight:850; }
 .tipp { color:var(--g); text-align:center; text-wrap:balance; }
 h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 .karte { background:var(--k); border-radius:20px; padding:12px; display:flex; flex-direction:column; gap:10px; }
 .wahl { min-height:54px; border-radius:12px; font-weight:800; font-size:19px; color:var(--g); background:var(--bg); }
 .wahl[aria-pressed=true] { background:var(--gruen); color:#fff; }
-.sp { display:flex; gap:8px; }
+.sp { display:flex; gap:10px; align-items:center; }
+.sp b { width:26px; text-align:center; color:var(--g); font-size:19px; }
+.sp button { min-height:52px; }
 .sp input { flex:1; min-width:0; font:inherit; font-size:19px; font-weight:650; color:var(--t); background:var(--bg); border:0; border-radius:12px; padding:0 14px; min-height:52px; user-select:text; -webkit-user-select:text; }
 .sp button { width:52px; border-radius:12px; background:var(--bg); color:var(--g); font-size:22px; }
-.dazu { min-height:46px; color:var(--g); font-weight:650; }
+.dazu { min-height:54px; font-weight:800; font-size:19px; color:#7ff0b0; border:2px dashed #2c6b49; border-radius:12px; }
 .schalter { display:flex; gap:10px; align-items:center; justify-content:center; color:var(--g); min-height:44px; }
 .schalter input { width:22px; height:22px; accent-color:var(--gruen); }
 
@@ -60,19 +68,31 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 #tafel div { flex:1; padding:8px 10px; border-radius:12px; color:var(--g); display:flex; justify-content:space-between; gap:6px; font-weight:650; min-width:0; }
 #tafel div span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #tafel div.dran { background:var(--k); color:var(--t); }
-.rechts { flex:1; min-height:0; min-width:0; display:flex; flex-direction:column; gap:10px; }
-#brett,#kBrett { flex:1; min-height:0; display:flex; justify-content:center; }
-#brett svg,#kBrett svg { width:100%; height:100%; }
+.rechts { position:relative; flex:1; min-height:0; min-width:0; display:flex; flex-direction:column; gap:10px; }
+#brett { flex:1; min-height:0; display:flex; justify-content:center; }
+#brett svg { width:100%; height:100%; }
 #brett svg .neu { animation:treffer .45s ease-out 3; }
 @keyframes treffer { 50% { fill:#fff; } }
 #korrektur,#namen { z-index:5; }
 #namen { overflow-y:auto; }
 #namen > * { width:100%; max-width:520px; margin:0 auto; flex:none; }
-#kText b { color:var(--gelb); }
-.kSeite { display:flex; flex-direction:column; gap:12px; }
-#kWahl { display:flex; gap:8px; }
-#kWahl button { flex:1; min-height:64px; border-radius:16px; background:var(--gruen); color:#fff; font-size:24px; font-weight:850; }
-#kBrett svg { touch-action:none; }
+#kamera { position:absolute; left:0; bottom:60px; width:76px; height:76px; object-fit:cover; border-radius:14px; border:2px solid var(--l); cursor:pointer; }
+#kamera.gross { inset:0 0 60px 0; width:100%; height:calc(100% - 60px); object-fit:contain; background:#000; }
+.kSeite,.kFeld { display:flex; flex-direction:column; gap:10px; min-height:0; }
+.kFeld { flex:1; }
+#kDarts,#kWahl,#kMal { display:flex; gap:8px; }
+#kDarts button { flex:1; min-height:66px; border-radius:16px; background:var(--k); font-size:25px; font-weight:850; line-height:1.15; }
+#kDarts small { display:block; font-size:13px; font-weight:600; color:var(--g); }
+#kDarts button[aria-pressed=true] { box-shadow:inset 0 0 0 3px var(--gelb); }
+#kDarts button:disabled,#kWeg:disabled { opacity:.35; }
+#kVor .tipp { text-align:left; margin-bottom:4px; }
+#kWahl button { flex:1; min-height:58px; border-radius:14px; background:var(--gruen); color:#fff; font-size:22px; font-weight:850; }
+#kMal button { flex:1; min-height:50px; border-radius:14px; background:var(--k); color:var(--g); font-weight:800; font-size:19px; }
+#kMal button[aria-pressed=true] { background:var(--t); color:#111; }
+#kZahlen { flex:1; display:grid; grid-template-columns:repeat(5,1fr); grid-auto-rows:1fr; gap:7px; max-height:360px; }
+#kZahlen button { min-height:44px; border-radius:12px; background:var(--k); font-size:22px; font-weight:800; }
+#kZahlen .akt { background:var(--gelb); color:#111; }
+.kFeld .klein { font-size:19px; font-weight:800; }
 #sieg { z-index:6; align-items:center; justify-content:center; text-align:center; }
 #sGewinner { font-size:min(16vw,84px); font-weight:900; letter-spacing:-.03em; line-height:1; }
 #sInfo { color:var(--g); font-size:20px; margin-bottom:20px; }
@@ -83,11 +103,15 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
   .rechts { flex:1; }
   #rest { font-size:min(24vw,40vh); }
   #start { max-width:640px; }
-  #korrektur { display:grid; grid-template-columns:1fr 1.15fr; grid-template-rows:1fr auto; gap:10px 16px; }
-  #korrektur .kSeite { justify-content:center; }
-  #korrektur .zeile { grid-column:1; }
-  #kBrett { grid-column:2; grid-row:1 / 3; }
+  #korrektur { flex-direction:row; gap:16px; }
+  .kSeite { flex:.8; }
+  .kFuss { margin-top:auto; }
+  #kZahlen { gap:5px; }
+  #kZahlen button { min-height:0; }
   #kWahl { flex-wrap:wrap; }
-  #kWahl button { flex:1 0 30%; }
+  #kWahl button { flex:1 0 28%; min-height:50px; }
+  #los { position:static; }
+  .logo { flex-direction:row; margin-bottom:6px; }
+  .logo img { width:90px; height:90px; border-radius:22px; }
   .unten { margin:0 0 0 auto; max-width:300px; }
 }

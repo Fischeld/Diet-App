@@ -17,24 +17,29 @@
 <video id="video" playsinline muted autoplay></video>
 
 <section id="start" class="seite">
-  <h1>Darts</h1>
+  <div class="logo"><img src="icon-512.png" alt="" width="150" height="150"><h1>Darts</h1></div>
+  <button class="haupt" id="startGame">Start Game</button>
+  <label class="schalter"><input type="checkbox" id="stimme"> Ansager</label>
+  <button class="leise" id="teilen" hidden></button>
+</section>
+
+<section id="aufbau" class="seite" hidden>
+  <div class="kopf"><button class="rund" id="aZurueck" aria-label="Zurück">‹</button><h2>Players</h2></div>
+  <div class="karte" id="spieler"></div>
+  <h2>Game</h2>
   <div class="karte">
     <div class="zeile" id="modus"></div>
     <div class="zeile" id="ausgang"></div>
   </div>
-  <div class="karte" id="spieler"></div>
-  <button class="haupt" id="los">Kamera an</button>
-  <p class="tipp">Handy schräg neben das Board stellen, etwa 1 m weg, Bildschirm zu dir.</p>
-  <button class="leise" id="teilen" hidden></button>
-  <label class="schalter"><input type="checkbox" id="stimme"> Ansager</label>
+  <button class="haupt" id="los">Weiter zur Kamera</button>
 </section>
 
 <section id="einrichten" class="seite" hidden>
   <canvas id="overlay"></canvas>
   <div class="oben"><button class="rund" id="eZurueck" aria-label="Zurück">‹</button><div class="hinweis" id="eText" role="status"></div></div>
   <div class="unten">
-    <div class="zeile"><button class="klein" id="eHand">Selbst einstellen</button><button class="klein" id="eDreh" hidden>Drehen ↻</button><button class="klein" id="eAuto" hidden>Automatisch</button></div>
-    <button class="haupt" id="ePasst" disabled>Passt</button>
+    <div class="zeile"><button class="klein" id="eHand">Selbst einstellen</button><button class="klein" id="eDreh" hidden>Drehen ↻</button><button class="klein" id="eAuto" hidden>Automatisch</button><button class="klein" id="eOhne">Ohne Kamera</button></div>
+    <button class="haupt" id="ePasst" disabled>Play</button>
   </div>
 </section>
 
@@ -48,21 +53,26 @@
   </div>
   <div class="rechts">
     <div id="brett"></div>
-    <div class="zeile"><button class="klein" id="sZurueck">↶ Zurück</button><button class="klein" id="sDaneben">Daneben</button><button class="klein stark" id="sWeiter">Weiter</button></div>
+    <canvas id="kamera" role="button" aria-label="Kamerabild größer oder kleiner"></canvas>
+    <div class="zeile"><button class="klein" id="sZurueck">↶ Undo</button><button class="klein" id="sDaneben">Miss</button><button class="klein stark" id="sWeiter">Next</button></div>
   </div>
 </section>
 
 <section id="korrektur" class="seite" hidden>
   <div class="kSeite">
-    <div class="hinweis" id="kText"></div>
-    <div id="kWahl"></div>
+    <div id="kDarts"></div>
+    <div id="kVor"><div class="tipp">Meintest du?</div><div id="kWahl"></div></div>
+    <div class="zeile kFuss"><button class="klein" id="kWeg">Löschen</button><button class="klein stark" id="kZu">Fertig</button></div>
   </div>
-  <div id="kBrett"></div>
-  <div class="zeile"><button class="klein" id="kWeg">Zählt nicht</button><button class="klein" id="kDaneben">Daneben</button><button class="klein stark" id="kZu">Abbrechen</button></div>
+  <div class="kFeld">
+    <div id="kMal"></div>
+    <div id="kZahlen"></div>
+    <div class="zeile"><button class="klein" id="kDaneben">Miss</button><button class="klein" id="k25">25</button><button class="klein" id="k50">Bull 50</button></div>
+  </div>
 </section>
 
 <section id="namen" class="seite" hidden>
-  <div class="hinweis">Namen</div>
+  <div class="hinweis">Players</div>
   <div class="karte" id="nListe"></div>
   <button class="haupt" id="nFertig">Fertig</button>
 </section>
@@ -70,8 +80,8 @@
 <section id="sieg" class="seite" hidden>
   <div id="sGewinner"></div>
   <div id="sInfo"></div>
-  <button class="haupt" id="nochmal">Nochmal</button>
-  <button class="leise" id="sSieg0">Zurück zum Start</button>
+  <button class="haupt" id="nochmal">Play again</button>
+  <button class="leise" id="sSieg0">Home</button>
 </section>
 
 <script src="erkennung.js"></script>

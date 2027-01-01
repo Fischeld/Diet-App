@@ -10,35 +10,40 @@ try { Object.assign(einst, JSON.parse(localStorage.getItem(KEY)) || {}); } catch
 const merken = () => { try { localStorage.setItem(KEY, JSON.stringify(einst)); } catch (e) { /* voll/privat */ } };
 
 function zeige(id) {
-  for (const s of ['start', 'einrichten', 'spiel', 'sieg']) $(s).hidden = s !== id;
+  for (const s of ['start', 'aufbau', 'einrichten', 'spiel', 'sieg']) $(s).hidden = s !== id;
   $('korrektur').hidden = $('namen').hidden = true;
 }
 
 /* ---------- Startseite ---------- */
 function startseite() {
-  const wahl = (box, liste, wert, setze) => {
-    box.innerHTML = '';
-    for (const [w, t] of liste) {
-      const b = document.createElement('button'); b.className = 'wahl'; b.textContent = t; b.setAttribute('aria-pressed', w === wert);
-      b.onclick = () => { setze(w); merken(); startseite(); }; box.append(b);
-    }
-  };
-  wahl($('modus'), [[301, '301'], [501, '501'], [0, 'Training']], einst.modus, w => einst.modus = w);
-  wahl($('ausgang'), [[true, 'Doppel raus'], [false, 'Einfach raus']], einst.doppel, w => einst.doppel = w);
-  $('ausgang').hidden = !einst.modus;
-  const box = $('spieler'); box.innerHTML = '';
-  einst.namen.forEach((n, i) => {
-    const z = document.createElement('div'); z.className = 'sp';
-    const e = document.createElement('input'); e.value = n; e.placeholder = 'Spieler ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.setAttribute('aria-label', 'Name Spieler ' + (i + 1));
-    e.oninput = () => { einst.namen[i] = e.value; merken(); }; z.append(e);
-    if (einst.namen.length > 1) { const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Spieler entfernen'); x.onclick = () => { einst.namen.splice(i, 1); merken(); startseite(); }; z.append(x); }
-    box.append(z);
-  });
-  if (einst.namen.length < 4) { const b = document.createElement('button'); b.className = 'dazu'; b.textContent = '＋ Mitspieler'; b.onclick = () => { einst.namen.push(''); merken(); startseite(); }; box.append(b); }
   $('stimme').checked = einst.ansage;
   $('teilen').hidden = !fehlerbilder.length;
   $('teilen').textContent = `${fehlerbilder.length} Fehlerbild${fehlerbilder.length === 1 ? '' : 'er'} teilen`;
   zeige('start');
+}
+$('startGame').onclick = () => { tonAn(); aufbau(); };
+$('aZurueck').onclick = () => startseite();
+function aufbau() {
+  const wahl = (box, liste, wert, setze) => {
+    box.innerHTML = '';
+    for (const [w, t] of liste) {
+      const b = document.createElement('button'); b.className = 'wahl'; b.textContent = t; b.setAttribute('aria-pressed', w === wert);
+      b.onclick = () => { setze(w); merken(); aufbau(); }; box.append(b);
+    }
+  };
+  wahl($('modus'), [[301, '301'], [501, '501'], [0, 'Training']], einst.modus, w => einst.modus = w);
+  wahl($('ausgang'), [[true, 'Double Out'], [false, 'Single Out']], einst.doppel, w => einst.doppel = w);
+  $('ausgang').hidden = !einst.modus;
+  const box = $('spieler'); box.innerHTML = '';
+  einst.namen.forEach((n, i) => {
+    const z = document.createElement('div'); z.className = 'sp'; z.innerHTML = `<b>${i + 1}</b>`;
+    const e = document.createElement('input'); e.value = n; e.placeholder = 'Player ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.setAttribute('aria-label', 'Name Player ' + (i + 1));
+    e.oninput = () => { einst.namen[i] = e.value; merken(); }; z.append(e);
+    if (einst.namen.length > 1) { const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Spieler entfernen'); x.onclick = () => { einst.namen.splice(i, 1); merken(); aufbau(); }; z.append(x); }
+    box.append(z);
+  });
+  if (einst.namen.length < 4) { const b = document.createElement('button'); b.className = 'dazu'; b.textContent = '＋ Add Player'; b.onclick = () => { einst.namen.push(''); merken(); aufbau(); $('spieler').querySelector('.sp:last-of-type input').focus(); }; box.append(b); }
+  zeige('aufbau');
 }
 $('stimme').onchange = e => { einst.ansage = e.target.checked; merken(); tonAn(); if (einst.ansage) sag(['e180a1']); else still(); };
 
@@ -61,7 +66,7 @@ async function kameraAn() {
 function kameraAus() { if (strom) strom.getTracks().forEach(t => t.stop()); strom = null; video.srcObject = null; }
 async function wachBleiben() { try { wach = await navigator.wakeLock.request('screen'); } catch (e) { /* nicht unterstützt */ } }
 document.addEventListener('visibilitychange', async () => {
-  if (document.hidden || $('start').hidden === false) return;
+  if (document.hidden || !strom) return;
   wachBleiben(); await kameraAn();
 });
 const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
@@ -77,7 +82,7 @@ function bild(a, w, h) {                       // a: Ausschnitt im Video, w×h: 
 let lage = null;                               // { H, W, Hh } Board(mm) -> Video(px)
 let eLauf = 0, hand = null, zug = -1, eFertig = null;
 async function einrichten() {
-  if (!await kameraAn()) return false;
+  if (!await kameraAn()) return confirm('Ohne Kamera spielen und die Würfe selbst eintippen?') ? 'ohne' : false;
   wachBleiben();
   zeige('einrichten'); lage = null; handModus(false);
   const nr = ++eLauf; let leer = 0;
@@ -88,7 +93,7 @@ async function einrichten() {
         const b = bild(), f = b && E.findeBoard(b);
         if (nr !== eLauf) return;
         if (!hand) {
-          if (f) { lage = { H: f.H, W: b.width, Hh: b.height }; leer = 0; beurteile(); }
+          if (f) { lage = { H: f.H, W: b.width, Hh: b.height }; leer = 0; beurteile(E.belegt(b, f.H)); }
           else if (++leer > 2) { lage = null; eText('Ganzes Board ins Bild, Licht an'); }
         }
       }
@@ -98,10 +103,10 @@ async function einrichten() {
   return new Promise(r => eFertig = r);
 }
 const eText = t => { if ($('eText').textContent !== t) $('eText').textContent = t; };
-function beurteile() {
+function beurteile(voll) {
   const k = E.kamera(lage.H, lage.W, lage.Hh), m = E.wende(lage.H, 0, 0), r = E.wende(lage.H, 170, 0), u = E.wende(lage.H, 0, 170);
   const gross = Math.max(Math.hypot(r[0] - m[0], r[1] - m[1]), Math.hypot(u[0] - m[0], u[1] - m[1]));
-  eText(k.winkel < 26 ? 'Gefunden. Stell das Handy weiter zur Seite' : k.winkel > 54 ? 'Gefunden. Stell das Handy weiter nach vorne' : gross < 190 ? 'Gefunden. Geh näher ran' : 'Board gefunden ✓');
+  eText(voll > .025 ? 'Stecken noch Darts? Erst rausziehen' : k.winkel < 26 ? 'Gefunden. Stell das Handy weiter zur Seite' : k.winkel > 54 ? 'Gefunden. Stell das Handy weiter nach vorne' : gross < 190 ? 'Gefunden. Geh näher ran' : 'Board gefunden ✓');
 }
 function handModus(an) {
   const W = video.videoWidth, H = video.videoHeight, r = Math.min(W, H) * .33;
@@ -144,6 +149,7 @@ $('eAuto').onclick = () => { handModus(false); lage = null; eText('Board suchen 
 $('eDreh').onclick = () => { const w = 18 * Math.PI / 180, c = Math.cos(w), s = Math.sin(w); lage.H = E.mal(lage.H, [c, -s, 0, s, c, 0, 0, 0, 1]); hand = E.zuAnkern(lage.H); male(); };
 $('ePasst').onclick = () => { if (!lage) return; eLauf++; eFertig(true); };
 $('eZurueck').onclick = () => { eLauf++; eFertig(false); };
+$('eOhne').onclick = () => { eLauf++; eFertig('ohne'); };
 
 /* ---------- Erkennung im Spiel ---------- */
 let ab = null, aus = null, sLauf = 0;
@@ -161,14 +167,8 @@ function setzeLage(H) {
 async function erkennungAn() {
   const nr = ++sLauf;
   ab = new E.Ablauf({
-    holeKlein: () => bild(aus, aus.kw, aus.kh),
-    holeGross: async () => {                  // Mittel aus 3 Bildern gegen Rauschen
-      const a = bild(aus, aus.gw, aus.gh); if (!a) return null;
-      const s = new Uint16Array(a.data.length); let n = 0;
-      for (let i = 0; i < 3; i++) { const b = i ? bild(aus, aus.gw, aus.gh) : a; if (b) { for (let k = 0; k < s.length; k++) s[k] += b.data[k]; n++; } if (i < 2) await warte(45); }
-      for (let k = 0; k < s.length; k++) a.data[k] = s[k] / n;
-      return a;
-    },
+    holeKlein: () => { const b = bild(aus, aus.kw, aus.kh); if (b) { const c = $('kamera'); if (c.width !== b.width || c.height !== b.height) { c.width = b.width; c.height = b.height; } c.getContext('2d').putImageData(b, 0, 0); } return b; },
+    holeGross: async j => { if (j) await warte(40); return bild(aus, aus.gw, aus.gh); },
     status: s => { kStatus = s; zeigeStatus(); },
     wurf: (d, b) => wurf({ name: d.name, feld: d.feld, mal: d.mal, punkte: d.punkte, x: d.x, y: d.y, unsicher: d.draht < 2 || b.e.guete < 1.3 }, b),
     leerGeraeumt: () => { if (!$('korrektur').hidden) kWeiter = true; else if (S && $('sieg').hidden && S.wurf.length) naechster(); },
@@ -188,18 +188,20 @@ async function erkennungAn() {
       if (f) { lage = { H: f.H, W: b.width, Hh: b.height }; setzeLage(f.H); ab.neuStart(); } else { kStatus = 'weg'; zeigeStatus(); await warte(500); continue; }
     }
     try { await ab.tick(); } catch (e) { console.error(e); }
-    await warte(90);
+    await warte(ab.still > 12 ? 200 : 90);   // in Ruhe seltener schauen, schont den Akku
   }
 }
 let kStatus = '', verrutscht = false;
 function zeigeStatus() {
   const e = $('status'); let t, k = '';
-  const voll = S && (S.wurf.length >= 3 || S.bust);
-  if (verrutscht) { t = 'Kamera neu eingestellt. Darts ziehen, dann „Weiter“'; k = 'achtung'; }
+  const voll = S && (S.wurf.length >= 3 || S.bust), wirf = `Wirf Dart ${S ? Math.min(3, S.wurf.length + 1) : 1}`;
+  if (!ab) { t = voll ? 'Fertig, tipp auf Next' : S ? `Dart ${S.wurf.length + 1} eintragen` : ''; k = voll ? 'ziehen' : 'gut'; }
+  else if (verrutscht) { t = 'Kamera neu eingestellt. Darts ziehen, dann „Next“'; k = 'achtung'; }
   else if (kStatus === 'weg') { t = 'Board nicht im Bild'; k = 'achtung'; }
   else if (voll || kStatus === 'ziehen' || kStatus === 'voll') { t = 'Darts ziehen'; k = 'ziehen'; }
   else if (kStatus === 'verdeckt') { t = 'Board verdeckt'; k = 'achtung'; }
-  else if (kStatus === 'bereit') { t = 'Wirf!'; k = 'gut'; }
+  else if (kStatus === 'bewegung' && ab.unruhe > 14) { t = 'Bild wackelt, Handy fest hinstellen'; k = 'achtung'; }
+  else if (kStatus === 'bereit' || (kStatus === 'bewegung' && ab.ref)) { t = wirf; k = 'gut'; }
   else { t = '…'; }
   if (e.textContent !== t) e.textContent = t; e.className = k;
 }
@@ -207,7 +209,8 @@ function zeigeStatus() {
 /* ---------- Spiel ---------- */
 let S = null, verlauf = [], bilder = [], fehlerbilder = [];
 function neuesSpiel() {
-  S = { sp: einst.namen.map((n, i) => ({ name: n.trim() || 'Spieler ' + (i + 1), rest: einst.modus, summe: 0, darts: 0 })), dran: 0, wurf: [], bust: false, modus: einst.modus, doppel: einst.doppel };
+  kStatus = '';
+  S = { sp: einst.namen.map((n, i) => ({ name: n.trim() || 'Player ' + (i + 1), rest: einst.modus, summe: 0, darts: 0 })), dran: 0, wurf: [], bust: false, modus: einst.modus, doppel: einst.doppel };
   verlauf = []; bilder = []; zeichne();
   sag([S.modus ? 'los' : 'training']);
 }
@@ -241,13 +244,13 @@ function naechster() {
 }
 function gewonnen() {
   const p = S.sp[S.dran], r = rechne(), d = p.darts + r.n;
-  $('sGewinner').textContent = p.name + ' gewinnt!'; $('sInfo').textContent = `${d} Darts · Schnitt ${((p.summe + r.punkte) / d * 3).toFixed(1).replace('.', ',')}`;
+  $('sGewinner').textContent = p.name + ' wins!'; $('sInfo').textContent = `${d} Darts · Schnitt ${((p.summe + r.punkte) / d * 3).toFixed(1).replace('.', ',')}`;
   if (einst.ansage && stimme) sag([S.modus && r.punkte >= 100 ? eins('siegHoch1', 'siegHoch2') : eins('sieg1', 'sieg2')]); else ton('sieg');
   zeige('sieg');
 }
 function zeichne() {
   const p = S.sp[S.dran], r = rechne();
-  $('name').textContent = S.bust ? p.name + ' · überworfen' : p.name; 
+  $('name').textContent = S.bust ? p.name + ' · Bust' : p.name; $('sWeiter').textContent = S.sp.length > 1 ? 'Next Player' : 'Next'; 
   $('rest').textContent = S.modus ? r.rest : r.punkte; $('rest').className = S.bust ? 'bust' : '';
   const z = $('wuerfe'); z.innerHTML = '';
   for (let i = 0; i < 3; i++) {
@@ -257,7 +260,7 @@ function zeichne() {
     z.append(b);
   }
   $('tafel').innerHTML = S.sp.length < 2 && S.modus ? '' : S.sp.map((q, i) => `<div class="${i === S.dran ? 'dran' : ''}"><span>${sicher(q.name)}</span><span>${S.modus ? (i === S.dran ? r.rest : q.rest) : q.darts ? 'Ø ' + (q.summe / q.darts * 3).toFixed(1).replace('.', ',') : '–'}</span></div>`).join('');
-  $('brett').innerHTML = brett(S.wurf, true); zeigeStatus();
+  $('brett').innerHTML = brett(S.wurf); zeigeStatus();
 }
 $('sDaneben').onclick = () => wurf({ name: 'Daneben', feld: 0, mal: 0, punkte: 0 });
 $('sZurueck').onclick = () => { if (!verlauf.length) return; const n = S.sp.map(q => q.name), d = S.sp.length; S = JSON.parse(verlauf.pop()); if (S.sp.length === d) S.sp.forEach((q, i) => q.name = n[i]); bilder = []; still(); zeichne(); };
@@ -267,19 +270,26 @@ $('sWeiter').onclick = () => {
   if (ab) { if (ab.darts && !ab.zieht && !verrutscht) ab.zieht = true; else ab.neuStart(); }
   verrutscht = false; kStatus = ab && ab.zieht ? 'ziehen' : ''; zeigeStatus();
 };
-$('sEnde').onclick = () => { still(); sLauf++; S = null; kameraAus(); startseite(); };
-$('sKamera').onclick = async () => { sLauf++; if (await einrichten()) { verrutscht = false; zeige('spiel'); zeichne(); erkennungAn(); } else { zeige('spiel'); if (lage) erkennungAn(); else $('sEnde').onclick(); } };
+$('sEnde').onclick = e => { if (e && S && $('sieg').hidden && verlauf.length && !confirm('Spiel beenden?')) return; still(); ab = null; sLauf++; S = null; kameraAus(); startseite(); };
+// Danach läuft die Erkennung, oder man trägt ohne Kamera von Hand ein
+function spielen(wie) {
+  verrutscht = false; $('kamera').classList.remove('gross'); $('kamera').hidden = wie === 'ohne'; zeige('spiel');
+  if (wie === 'ohne') { sLauf++; ab = null; lage = null; kameraAus(); } else erkennungAn();
+  zeichne();
+}
+$('sKamera').onclick = async () => { sLauf++; const w = await einrichten(); if (w) spielen(w); else if (lage && ab) spielen(true); else spielen('ohne'); };
 $('nochmal').onclick = () => { S.sp.push(S.sp.shift()); einst.namen.push(einst.namen.shift()); merken(); neuesSpiel(); zeige('spiel'); if (ab && ab.darts) ab.zieht = true; };
 $('sSieg0').onclick = () => $('sEnde').onclick();
-$('los').onclick = async () => { tonAn(); if (await einrichten()) { neuesSpiel(); verrutscht = false; zeige('spiel'); erkennungAn(); } else { kameraAus(); startseite(); } };
+$('kamera').onclick = () => $('kamera').classList.toggle('gross');
+$('los').onclick = async () => { tonAn(); const w = await einrichten(); if (w) { neuesSpiel(); spielen(w); } else { kameraAus(); aufbau(); } };
 
 /* ---------- Umbenennen ---------- */
 function umbenennen() {
   const box = $('nListe'); box.innerHTML = '';
   S.sp.forEach((q, i) => {
     const z = document.createElement('div'), e = document.createElement('input'); z.className = 'sp';
-    e.value = einst.namen[i]; e.placeholder = 'Spieler ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.setAttribute('aria-label', 'Name Spieler ' + (i + 1));
-    e.oninput = () => { einst.namen[i] = e.value; q.name = e.value.trim() || 'Spieler ' + (i + 1); merken(); };
+    e.value = einst.namen[i]; e.placeholder = 'Player ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.setAttribute('aria-label', 'Name Player ' + (i + 1));
+    e.oninput = () => { einst.namen[i] = e.value; q.name = e.value.trim() || 'Player ' + (i + 1); merken(); };
     e.onkeydown = k => { if (k.key === 'Enter') $('nFertig').click(); };
     z.append(e); box.append(z);
   });
@@ -300,16 +310,39 @@ function nachbarn(w) {
   return [...L.values()].filter(Boolean);
 }
 function korrigiere(i) {
-  kIdx = i; const w = S.wurf[i]; kNeu = !w; kWeiter = false;
-  $('kText').innerHTML = w ? `Statt <b>${sicher(kurz(w.name))}</b> war es:` : `Dart ${i + 1} eintragen`;
+  if ($('korrektur').hidden) kWeiter = false;
+  kIdx = i; const w = S.wurf[i]; kNeu = !w; kMal = w && w.mal && w.feld !== 25 ? w.mal : 1;
+  const dr = $('kDarts'); dr.innerHTML = '';
+  for (let d = 0; d < 3; d++) { const q = S.wurf[d], x = document.createElement('button'); x.innerHTML = `<small>Dart ${d + 1}</small>${q ? sicher(kurz(q.name)) : '＋'}`; x.setAttribute('aria-pressed', d === i); x.disabled = d > S.wurf.length || (d === S.wurf.length && S.bust); x.onclick = () => korrigiere(d); dr.append(x); }
   const box = $('kWahl'); box.innerHTML = '';
   for (const n of nachbarn(w)) { const b = document.createElement('button'); b.textContent = kurz(n.name); b.onclick = () => setze(n); box.append(b); }
-  box.hidden = !box.children.length; $('kWeg').hidden = !w;
-  $('kBrett').innerHTML = brett([w], false, BREIT); $('korrektur').hidden = false;
+  $('kVor').hidden = !box.children.length; $('kWeg').disabled = !w;
+  feld(); $('korrektur').hidden = false;
 }
+let kMal = 1;
+const MAL = { 1: ['', 'Single'], 2: ['D', 'Double'], 3: ['T', 'Triple'] };
+// Zahlenfeld: erst Single/Double/Triple, dann die Zahl. Ein Tipp auf die Zahl ist fertig.
+function feld() {
+  const m = $('kMal'), z = $('kZahlen'), akt = S.wurf[kIdx]; m.innerHTML = z.innerHTML = '';
+  for (const k of [1, 2, 3]) { const b = document.createElement('button'); b.textContent = MAL[k][1]; b.setAttribute('aria-pressed', k === kMal); b.onclick = () => { kMal = k; feld(); }; m.append(b); }
+  for (let f = 1; f <= 20; f++) {
+    const b = document.createElement('button'), n = MAL[kMal][0] + f; b.textContent = n; if (akt && akt.name === n) b.className = 'akt';
+    b.onclick = () => { const [x, y] = E.polar({ 1: 135, 2: 166, 3: 103 }[kMal], E.FELDER.indexOf(f) * 18); setze({ name: n, feld: f, mal: kMal, punkte: f * kMal, x, y }); };
+    z.append(b);
+  }
+}
+$('k25').onclick = () => setze({ name: 'Bull', feld: 25, mal: 1, punkte: 25, x: 0, y: 11 });
+$('k50').onclick = () => setze({ name: 'Bullseye', feld: 25, mal: 2, punkte: 50, x: 0, y: 0 });
 function setze(neu) {
   const alt = S.wurf[kIdx], b = bilder[kIdx];
-  if (kNeu || !alt) { if (neu) wurf({ ...neu, hand: true }); return kSchluss(); }
+  if (kNeu || !alt) { 
+    // Die Kamera hat diesen Dart verpasst: Bild dazu merken
+    if (neu && kNeu && ab && ab.ref && aus) { const b = bild(aus, aus.gw, aus.gh); if (b && b.width === ab.ref.width && b.height === ab.ref.height) merkeFehler({ alt: ab.ref, neu: b }, null, neu); }
+    if (neu) wurf({ ...neu, hand: true });
+    // Ohne Kamera bleibt das Feld offen, bis alle drei Darts eingetragen sind
+    if (!ab && $('sieg').hidden && S.wurf.length < 3 && !S.bust) return korrigiere(S.wurf.length);
+    return kSchluss();
+  }
   schnapp();
   if (b && !alt.hand) merkeFehler(b, alt, neu);
   if (neu) S.wurf[kIdx] = { ...neu, hand: true }; else { S.wurf.splice(kIdx, 1); bilder.splice(kIdx, 1); }
@@ -317,12 +350,8 @@ function setze(neu) {
   if (r.aus) gewonnen(); else if (r.bust || S.wurf.length === 3) ansage(r);
   kSchluss();
 }
-$('kBrett').onclick = e => {
-  const s = $('kBrett').querySelector('svg'), m = s.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m), d = Math.hypot(p.x, p.y) || 1, f = BREIT.echt(d) / d, x = p.x * f, y = p.y * f, w = E.werte(x, y);
-  setze({ name: w.name, feld: w.feld, mal: w.mal, punkte: w.punkte, x, y });
-};
 // Tipp auf die Scheibe im Spiel: letzten Dart ausbessern
-$('brett').onclick = () => korrigiere(Math.max(0, S.wurf.length - 1));
+$('brett').onclick = () => korrigiere(ab ? Math.max(0, S.wurf.length - 1) : Math.min(2, S.wurf.length));
 $('kDaneben').onclick = () => setze({ name: 'Daneben', feld: 0, mal: 0, punkte: 0 });
 $('kWeg').onclick = () => setze(null);
 $('kZu').onclick = kSchluss;
@@ -330,7 +359,7 @@ $('kZu').onclick = kSchluss;
 function merkeFehler(b, alt, neu) {
   const c = document.createElement('canvas'), w = b.alt.width, h = b.alt.height; c.width = w * 2; c.height = h;
   const g = c.getContext('2d'), n = [alt, neu].map(d => d ? `${d.name}${d.x !== undefined ? ` ${d.x.toFixed(0)},${d.y.toFixed(0)}` : ''}` : 'kein Dart').join(' statt ');
-  g.putImageData(b.alt, 0, 0); g.putImageData(b.neu, w, 0);
+  [b.alt, b.neu].forEach((q, i) => g.putImageData(new ImageData(q.data, w, h), i * w, 0));
   const H = ab.H.map(v => +v.toPrecision(7)).join(' ');
   c.toBlob(q => { if (!q) return; fehlerbilder.push(new File([q], `dart-${fehlerbilder.length + 1}.jpg`, { type: 'image/jpeg' })); fehlertexte.push(`${n} | ${H}`); if (fehlerbilder.length > 12) { fehlerbilder.shift(); fehlertexte.shift(); } }, 'image/jpeg', .93);
 }
@@ -342,33 +371,27 @@ $('teilen').onclick = async () => {
 };
 
 /* ---------- Board-Grafik ---------- */
-// Zwei Maßstäbe: ECHT wie das Board, BREIT mit dicken Ringen zum Antippen. Stützpunkte: echter Radius -> gezeichneter Radius
-const massstab = K => {
-  const um = (v, a, b) => { let i = 1; while (i < K.length - 1 && v > K[i][a]) i++; const p = K[i - 1], q = K[i]; return p[b] + (v - p[a]) * (q[b] - p[b]) / (q[a] - p[a]); };
-  return { bild: r => um(r, 0, 1), echt: r => um(r, 1, 0) };
-};
-const ECHT = massstab([[0, 0], [225, 225]]), BREIT = massstab([[0, 0], [6.35, 17], [15.9, 38], [99, 82], [107, 114], [162, 146], [170, 180], [225, 225]]);
 function ring(a, b, s, fuell, k = '') { const P = [[b, s * 18 - 9], [b, s * 18 + 9], [a, s * 18 + 9], [a, s * 18 - 9]].map(p => E.polar(...p).map(v => v.toFixed(1)).join(' ')); return `<path d="M${P[0]}A${b} ${b} 0 0 1 ${P[1]}L${P[2]}A${a} ${a} 0 0 0 ${P[3]}Z" fill="${fuell}"${k}/>`; }
-function grund(m) {
-  const [b1, b2, t0, t1, d0, d1] = [6.35, 15.9, 99, 107, 162, 170].map(m.bild);
+const RINGE = [6.35, 15.9, 99, 107, 162, 170];
+const grund = (() => {
+  const [b1, b2, t0, t1, d0, d1] = RINGE;
   let t = '<circle r="222" fill="#14171c"/>';
   E.FELDER.forEach((f, s) => { const d = s % 2 === 0, [x, y] = E.polar((d1 + 222) / 2 - 2, s * 18), bunt = d ? '#d23a3c' : '#1f9159'; t += ring(b2, d1, s, d ? '#20242a' : '#d9cba6') + ring(t0, t1, s, bunt) + ring(d0, d1, s, bunt) + `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#c9ced6" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">${f}</text>`; });
   return t + `<circle r="${b2}" fill="#1f9159"/><circle r="${b1}" fill="#d23a3c"/>`;
-}
-const grundEcht = grund(ECHT), grundBreit = grund(BREIT);
-function leuchte(w, m, k) {                    // das getroffene Feld hervorheben
+})();
+function leuchte(w, k) {                    // das getroffene Feld hervorheben
   if (!w.feld) return '';
-  const g = [6.35, 15.9, 99, 107, 162, 170].map(m.bild), r = Math.hypot(w.x || 0, w.y || 0);
+  const g = RINGE, r = Math.hypot(w.x || 0, w.y || 0);
   if (w.feld === 25) return `<circle r="${w.mal === 2 ? g[0] : g[1]}" fill="#ffc53d"${k}/>`;
   const s = E.FELDER.indexOf(w.feld), [a, b] = w.mal === 3 ? [g[2], g[3]] : w.mal === 2 ? [g[4], g[5]] : r > 103 ? [g[3], g[4]] : [g[1], g[2]];
   return ring(a, b, s, '#ffc53d', k);
 }
-function brett(W, schild, m = ECHT) {
+function brett(W) {
   const da = W.filter(Boolean), l = da[da.length - 1];
-  return `<svg viewBox="-224 -224 448 448" role="img" aria-label="${l ? 'Zuletzt ' + sicher(l.name) : 'Dartboard'}">${m === ECHT ? grundEcht : grundBreit}` +
-    da.map(w => leuchte(w, m, w === l ? ' class="neu"' : ' opacity=".5"')).join('') +
-    da.map(w => { if (w.x === undefined) return ''; const r = Math.hypot(w.x, w.y) || 1, f = Math.min(216, m.bild(r)) / r; return `<circle cx="${(w.x * f).toFixed(1)}" cy="${(w.y * f).toFixed(1)}" r="${w === l ? 8 : 6}" fill="#fff" stroke="#000" stroke-width="2.5"/>`; }).join('') +
-    (schild && l ? `<text x="-222" y="-180" fill="#ffc53d" font-size="54" font-weight="900" letter-spacing="-2">${sicher(kurz(l.name))}</text>` : '') + '</svg>';
+  return `<svg viewBox="-224 -224 448 448" role="img" aria-label="${l ? 'Zuletzt ' + sicher(l.name) : 'Dartboard'}">${grund}` +
+    da.map(w => leuchte(w, w === l ? ' class="neu"' : ' opacity=".5"')).join('') +
+    da.map(w => { if (w.x === undefined) return ''; const r = Math.hypot(w.x, w.y) || 1, f = Math.min(216, r) / r; return `<circle cx="${(w.x * f).toFixed(1)}" cy="${(w.y * f).toFixed(1)}" r="${w === l ? 8 : 6}" fill="#fff" stroke="#000" stroke-width="2.5"/>`; }).join('') +
+    (l ? `<text x="-222" y="-180" fill="#ffc53d" font-size="54" font-weight="900" letter-spacing="-2">${sicher(kurz(l.name))}</text>` : '') + '</svg>';
 }
 
 /* ---------- Ton ---------- */
