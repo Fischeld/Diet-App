@@ -365,6 +365,20 @@ function unterschied(alt, neu, kante = .2) {
     return aus;
   };
   const zy = streif(H, W, (l, q) => l * W + q), zx = streif(W, H, (l, q) => q * W + l, zy);
+  // Weiche Schatten (jemand bewegt sich vor der Lampe) ändern große Flächen gleichmäßig, ein Dart ist schmal.
+  // Die örtliche Helligkeit im Umkreis von rund 5 cm wird deshalb angeglichen.
+  const G = Math.max(2, Math.round(W / 110)), gw = Math.ceil(W / G), gh = Math.ceil(H / G), ia = new Float64Array((gw + 1) * (gh + 1)), ib = new Float64Array((gw + 1) * (gh + 1)), feld = new Float32Array(gw * gh), rr = Math.max(3, Math.round(gw / 14));
+  for (let y = 0; y < gh; y++) { let sa = 0, sb = 0; for (let x = 0; x < gw; x++) {
+    const px = Math.min(W - 1, x * G + (G >> 1)), py = Math.min(H - 1, y * G + (G >> 1)), k = (py * W + px) * 4;
+    if (a[k + 3] && b[k + 3]) { sa += (a[k] * g[0] + a[k + 1] * g[1] + a[k + 2] * g[2]) * zy[py] * zx[px] + 6; sb += b[k] + b[k + 1] + b[k + 2] + 6; }
+    const i = (y + 1) * (gw + 1) + x + 1; ia[i] = ia[i - gw - 1] + sa; ib[i] = ib[i - gw - 1] + sb;
+  } }
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+    const x0 = Math.max(0, x - rr), x1 = Math.min(gw, x + rr + 1), y0 = Math.max(0, y - rr), y1 = Math.min(gh, y + rr + 1), s = I => I[y1 * (gw + 1) + x1] - I[y0 * (gw + 1) + x1] - I[y1 * (gw + 1) + x0] + I[y0 * (gw + 1) + x0], A = s(ia);
+    feld[y * gw + x] = A > 0 ? Math.max(.4, Math.min(2, s(ib) / A)) : 1;
+  }
+  // Gleichmäßiges Licht: nichts angleichen, sonst verfälscht der Dart selbst seine Umgebung
+  { const q = Array.from(feld).sort((x, y) => x - y); if (q[Math.floor(q.length * .05)] > .93 && q[Math.floor(q.length * .95)] < 1.07) feld.fill(1); }
   // Dunkles Zimmer: rechnerisch aufhellen, sonst gehen dunkle Darts unter
   const hs = []; for (let i = 0; i < n; i += sch) if (a[i * 4 + 3]) hs.push(Math.max(a[i * 4], a[i * 4 + 1], a[i * 4 + 2])); hs.sort((x, y) => x - y);
   const licht = Math.max(1, Math.min(4, 170 / (hs[Math.floor(hs.length * .93)] || 170)));
@@ -372,7 +386,7 @@ function unterschied(alt, neu, kante = .2) {
   const D = new Float32Array(n), roh = new Float32Array(n), sh = new Uint8Array(n), st = W * 4;
   const gl = (d, k) => (4 * d[k] + 2 * (d[k - 4] + d[k + 4] + d[k - st] + d[k + st]) + d[k - st - 4] + d[k - st + 4] + d[k + st - 4] + d[k + st + 4]) / 16;
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-    const i = y * W + x, k = i * 4, st4 = zy[y] * zx[x];
+    const i = y * W + x, k = i * 4, fx4 = Math.min(gw - 1.001, Math.max(0, x / G - .5)), fy4 = Math.min(gh - 1.001, Math.max(0, y / G - .5)), xi = fx4 | 0, yi = fy4 | 0, xf = fx4 - xi, yf = fy4 - yi, fi = yi * gw + xi, st4 = zy[y] * zx[x] * ((feld[fi] * (1 - xf) + feld[fi + 1] * xf) * (1 - yf) + (feld[fi + gw] * (1 - xf) + feld[fi + gw + 1] * xf) * yf);
     if (!(a[k + 3] && b[k + 3] && a[k - 1] && b[k - 1] && a[k + 7] && b[k + 7] && a[k + 3 - st] && b[k + 3 - st] && a[k + 3 + st] && b[k + 3 + st])) continue;
     let m = 0, kn = 0, mi = 9, ma = 0, hl = 0, auf = -99;
     for (let c = 0; c < 3; c++) {
@@ -391,7 +405,8 @@ function unterschied(alt, neu, kante = .2) {
 /* ---------- Dartspitze ---------- */
 // alt/neu: Bildausschnitte vor/nach dem Wurf, H: Board->Ausschnitt, kam: kamera(H,...) 
 // leer: Board ohne Darts (optional), damit Verdeckung durch frühere Darts erkannt wird
-function findeDart(alt, neu, H, kam, leer) {
+// zwang: lieber ein unsicherer Treffer als keiner (wenn sich sicher etwas Dartgroßes geändert hat)
+function findeDart(alt, neu, H, kam, leer, zwang) {
   const u = unterschied(alt, neu), { D, sh, W, H: Hh } = u, Hi = inv(H), T = u.schwelle;
   const m0 = wende(H, 0, 0), m1 = wende(H, 100, 0), m2 = wende(H, 0, 100);
   const pxmm = Math.sqrt(Math.abs((m1[0] - m0[0]) * (m2[1] - m0[1]) - (m1[1] - m0[1]) * (m2[0] - m0[0]))) / 100;
@@ -405,7 +420,7 @@ function findeDart(alt, neu, H, kam, leer) {
   for (let i = 0; i < maske.length; i++) if (maske[i] && g.lab[i]) masse.set(g.lab[i], (masse.get(g.lab[i]) || 0) + (sh[i] ? .3 : 1) * Math.min(D[i], 80));
   const info = { flaeche: mm2, pxmm, rausch: u.rausch, u };
   let haupt = null; for (const q of g.liste) { q.m = masse.get(q.id) || 0; if (!haupt || q.m > haupt.m) haupt = q; }
-  if (!haupt || haupt.m < 60 * pxmm * pxmm * 25) return { ...info, dart: null };
+  if (!haupt || haupt.m < (zwang ? 30 : 60) * pxmm * pxmm * 25) return { ...info, dart: null };
   // Hier stecken schon Darts: Lücken in der neuen Linie sind dort normal
   let belegt = null;
   if (leer && leer !== alt) { const v = unterschied(leer, alt); belegt = new Uint8Array(W * Hh); for (let i = 0; i < belegt.length; i++) if (v.D[i] > v.schwelle && !v.sh[i]) belegt[i] = 1; }
@@ -492,7 +507,7 @@ function findeDart(alt, neu, H, kam, leer) {
       if (s > best.s) best = { s, grad: l.grad, ux, uy, qx, qy, t, lg };
     }
   }
-  if (best.s < .35) return { ...info, dart: null, guete: best.s };
+  if (best.s < (zwang ? -1 : .35)) return { ...info, dart: null, guete: best.s };
   let dx = best.ux, dy = best.uy, px = best.qx, py = best.qy;
   const t0 = best.t - best.lg, tMax = best.t + 22 * pxmm, tMin = best.t - 25 * pxmm;
   const halb = 2.6 * pxmm + 1;
@@ -524,7 +539,7 @@ function findeDart(alt, neu, H, kam, leer) {
   // linie: Verlauf des Darts auf die Board-Ebene übertragen. Zwei Kameras -> Schnittpunkt ihrer Linien = Spitze.
   const linie = wende(Hi, px + dx * (L.ende - 20 * pxmm), py + dy * (L.ende - 20 * pxmm));
   const achse = [[px + dx * L.t0, py + dy * L.t0], spitze];
-  if (laenge < 18) return { ...info, dart: null, laenge };
+  if (laenge < (zwang ? 8 : 18)) return { ...info, dart: null, laenge };
   return { ...info, laenge, guete: best.s, dart: { x: bo[0], y: bo[1], linie, bild: spitze, achse, ...werte(bo[0], bo[1]), draht: drahtAbstand(bo[0], bo[1]) } };
 }
 function dehne(m, W, H, r) {
@@ -536,20 +551,31 @@ function dehne(m, W, H, r) {
 
 /* ---------- Ablauf: still / Bewegung / Wurf / Darts gezogen ---------- */
 // holeKlein() und holeGross() liefern Bilder desselben Ausschnitts. H: Board->großer Ausschnitt.
+function mitte(L) {
+  const n = L.length; if (n < 3) return L[n - 1];
+  const a = L[0].data, D = new Uint8ClampedArray(a.length), v = [0, 0, 0, 0, 0];
+  for (let i = 0; i < a.length; i++) { for (let j = 0; j < n; j++) { const x = L[j].data[i]; let q = j; while (q && v[q - 1] > x) { v[q] = v[q - 1]; q--; } v[q] = x; } D[i] = v[n >> 1]; }
+  return { width: L[0].width, height: L[0].height, data: D };
+}
 class Ablauf {
   constructor(o) { Object.assign(this, o); this.neuStart(); }
-  neuStart() { this.leer = null; this.ref = null; this.refK = null; this.vorK = null; this.still = 0; this.darts = 0; this.zieht = false; this.gemeldet = 0; this.warten = 0; this.p = null; this.refS = this.refGS = null; this.unruhe = 0; }
+  neuStart() { this.leer = null; this.ref = null; this.refK = null; this.vorK = null; this.still = 0; this.darts = 0; this.zieht = false; this.gemeldet = 0; this.warten = 0; this.p = null; this.refS = this.refGS = null; this.unruhe = 0; this.puffer = []; this.reihe = []; this.versuch = 0; this.grund = ''; }
   // Anteil veränderter Pixel (kleines Bild)
   anteil(a, b) { const u = unterschied(a, b, .9), t = Math.max(18, u.rausch * 5); let n = 0; for (let i = 0; i < u.D.length; i++) if (u.D[i] > t) n++; return n / u.D.length; }
   async tick() {
     let k = this.holeKlein(); if (!k) return;
     const gegen = this.refS || this.vorS, ks = grauStufen(k), dk = gegen && deckung(gegen, ks, this.p);
     if (dk) { if (this.refS) this.p = dk.p; k = lege(k, dk.p); } else this.p = null;
-    const ruhig = this.vorK && this.anteil(this.vorK, k) <= .0012;
+    // Mittleres Bild der letzten 3: was nur kurz vorbeihuscht (Hand, Schatten), verschwindet darin
+    if (!this.refS && gegen && !dk) this.puffer = [];
+    this.puffer.push(k); if (this.puffer.length > 3) this.puffer.shift();
+    k = mitte(this.puffer); this.reihe.push(k); if (this.reihe.length > 2) this.reihe.shift();
+    this.vorK = this.reihe[0];
+    const ruhig = this.reihe.length > 1 && this.anteil(this.vorK, k) <= .0012;
     if (ruhig) { this.still++; this.unruhe = 0; } else { this.still = 0; this.unruhe++; }
-    this.vorK = k; if (!this.refS) { this.vorS = ks; }
+    if (!this.refS && !this.vorS) this.vorS = ks;
     if (this.still < 2 && !(this.unruhe > 14 && this.ref && this.anteil(this.refK, k) < .04)) { if (this.still === 0) this.status('bewegung'); return; }
-    if (!this.ref) { const b = await this.gross(); if (!b) return; this.leer = this.ref = b; this.refK = this.leerK = this.holeKlein() || k; this.refS = grauStufen(this.refK); this.refGS = grauStufen(b); this.p = null; this.status('bereit'); return; }
+    if (!this.ref) { const b = await this.gross(); if (!b) return; this.leer = this.ref = b; this.refK = this.leerK = this.holeKlein() || k; this.puffer = []; this.reihe = []; this.still = 0; this.refS = grauStufen(this.refK); this.refGS = grauStufen(b); this.p = null; this.status('bereit'); return; }
     const a = this.anteil(this.refK, k);
     if (a < .0007) {
       // Licht ändert sich langsam: Vergleichsbild in Ruhe ab und zu erneuern
@@ -576,7 +602,7 @@ class Ablauf {
   pruefe(neu, k, a) {
     const merke = () => { this.ref = neu; this.refK = k; this.gemeldet = 0; };
     // Zu viel auf einmal anders: jemand steht davor, oder die Kamera ist verrutscht
-    const zuViel = () => { this.status('verdeckt'); this.warten = 3; if (++this.gemeldet % 8 === 0) this.verschoben(); };
+    const zuViel = () => { this.grund = 'Zu viel auf einmal anders'; this.status('verdeckt'); this.warten = 3; if (++this.gemeldet % 8 === 0) this.verschoben(); };
     // Alle Darts weg? Dann sieht das Board wieder aus wie leer.
     if (this.darts > 0 || this.zieht) {
       const l = this.anteil(this.leerK, k);
@@ -590,12 +616,15 @@ class Ablauf {
       if (nach < vor * .5) { merke(); this.zieht = true; this.status('ziehen'); return; }
     }
     if (this.zieht) { merke(); return; }
-    const e = findeDart(this.ref, neu, this.H, this.kam, this.leer);
+    let e = findeDart(this.ref, neu, this.H, this.kam, this.leer);
+    // Etwas Dartgroßes ist neu, passt aber nicht gut zum Modell: noch zweimal schauen, dann trotzdem eintragen
+    if (!e.dart && e.flaeche < 9000 && ++this.versuch < 3) { this.grund = 'Änderung gesehen, schaue genauer'; this.warten = 1; return; }
+    if (!e.dart && e.flaeche < 9000) { e = findeDart(this.ref, neu, this.H, this.kam, this.leer, true); if (e.dart) e.geraten = true; }
+    this.versuch = 0;
     if (e.dart && e.flaeche < 16000) {
-      const alt = this.ref; merke();
+      const alt = this.ref; merke(); this.grund = e.geraten ? 'Pfeil geraten' : 'Pfeil erkannt';
       if (this.darts < 3) { this.darts++; this.wurf(e.dart, { alt, neu, e }); }
-    } else if (e.flaeche < 16000 && !(e.guete >= 0)) merke();       // Kleinigkeit, kein Dart
-    else if (e.flaeche < 4000) merke();
+    } else if (e.flaeche < 9000) { this.grund = 'Änderung zu klein für einen Pfeil'; if (this.verworfen) this.verworfen({ alt: this.ref, neu }); merke(); }
     else zuViel();
   }
 }
