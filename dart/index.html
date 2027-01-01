@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Darts">
+<title>Darts</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<video id="video" playsinline muted autoplay></video>
+
+<section id="start" class="seite">
+  <h1>Darts</h1>
+  <div class="karte">
+    <div class="zeile" id="modus"></div>
+    <div class="zeile" id="ausgang"></div>
+  </div>
+  <div class="karte" id="spieler"></div>
+  <button class="haupt" id="los">Kamera an</button>
+  <p class="tipp">Handy schräg neben das Board stellen, etwa 1 m weg, Bildschirm zu dir.</p>
+  <button class="leise" id="teilen" hidden></button>
+  <label class="schalter"><input type="checkbox" id="stimme"> Punkte laut ansagen</label>
+</section>
+
+<section id="einrichten" class="seite" hidden>
+  <canvas id="overlay"></canvas>
+  <div class="oben"><button class="rund" id="eZurueck" aria-label="Zurück">‹</button><div class="hinweis" id="eText" role="status"></div></div>
+  <div class="unten">
+    <div class="zeile"><button class="klein" id="eHand">Selbst einstellen</button><button class="klein" id="eDreh" hidden>Drehen ↻</button><button class="klein" id="eAuto" hidden>Automatisch</button></div>
+    <button class="haupt" id="ePasst" disabled>Passt</button>
+  </div>
+</section>
+
+<section id="spiel" class="seite" hidden>
+  <div class="links">
+    <div class="kopf"><button class="rund" id="sEnde" aria-label="Spiel beenden">‹</button><div id="status" role="status"></div><button class="rund" id="sKamera" aria-label="Kamera neu einrichten">◎</button></div>
+    <div id="name"></div>
+    <div id="rest"></div>
+    <div id="wuerfe"></div>
+    <div id="tafel"></div>
+  </div>
+  <div class="rechts">
+    <div id="brett"></div>
+    <div class="zeile"><button class="klein" id="sZurueck">↶ Zurück</button><button class="klein" id="sDaneben">Daneben</button><button class="klein stark" id="sWeiter">Weiter</button></div>
+  </div>
+</section>
+
+<section id="korrektur" class="seite" hidden>
+  <div class="hinweis" id="kText">Wo steckt der Dart?</div>
+  <div id="kBrett"></div>
+  <div class="zeile"><button class="klein" id="kWeg">Zählt nicht</button><button class="klein" id="kDaneben">Daneben</button><button class="klein stark" id="kZu">Abbrechen</button></div>
+</section>
+
+<section id="sieg" class="seite" hidden>
+  <div id="sGewinner"></div>
+  <div id="sInfo"></div>
+  <button class="haupt" id="nochmal">Nochmal</button>
+  <button class="leise" id="sSieg0">Zurück zum Start</button>
+</section>
+
+<script src="erkennung.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

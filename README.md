@@ -38,3 +38,7 @@ Live: https://fischeld.github.io/Diet-App/battle/ · eigener Service Worker (`ba
 
 - Rechnung (seit 2026-12-19, fairer für Paul): Schlaf ideal 7:15–8:00 h, jede Stunde Abweichung (drüber oder drunter) −15 %; Zigaretten steigend: 1. −5 %, jede weitere 0,5 % mehr (5 Zig. = −30 %); Snus-Zähler, 1 Snus = 0,65 Zigaretten. Elias trägt Einschlaf- und Aufwachzeit ein; Einschlafen nach Mitternacht −2 %/Std. (max. −10 %).
 - Sync: Datei `battle.json` in einem privaten Repo (z.B. `Fischeld/battle-data`) über die GitHub-API, Fine-grained-Token mit „Contents: Read and write“ nur für dieses Repo. Jeder schreibt nur seine eigenen Werte. Einladungslink (`#join=…`) in den Einstellungen.
+
+## Darts mit Kamera (`dart/`)
+
+Eigene App im Unterordner, siehe `dart/README.md`. Live: https://fischeld.github.io/Diet-App/dart/ · Cache `darts-vN`.
