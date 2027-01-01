@@ -5,13 +5,13 @@ const sicher = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt
 
 /* ---------- Gespeichertes ---------- */
 const KEY = 'darts.v1';
-let einst = { modus: 501, doppel: true, namen: [''], stimme: false };
+let einst = { modus: 501, doppel: true, namen: [''], ansage: true };
 try { Object.assign(einst, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* kaputt: Standard */ }
 const merken = () => { try { localStorage.setItem(KEY, JSON.stringify(einst)); } catch (e) { /* voll/privat */ } };
 
 function zeige(id) {
   for (const s of ['start', 'einrichten', 'spiel', 'sieg']) $(s).hidden = s !== id;
-  $('korrektur').hidden = true;
+  $('korrektur').hidden = $('namen').hidden = true;
 }
 
 /* ---------- Startseite ---------- */
@@ -35,12 +35,12 @@ function startseite() {
     box.append(z);
   });
   if (einst.namen.length < 4) { const b = document.createElement('button'); b.className = 'dazu'; b.textContent = '＋ Mitspieler'; b.onclick = () => { einst.namen.push(''); merken(); startseite(); }; box.append(b); }
-  $('stimme').checked = einst.stimme;
+  $('stimme').checked = einst.ansage;
   $('teilen').hidden = !fehlerbilder.length;
   $('teilen').textContent = `${fehlerbilder.length} Fehlerbild${fehlerbilder.length === 1 ? '' : 'er'} teilen`;
   zeige('start');
 }
-$('stimme').onchange = e => { einst.stimme = e.target.checked; merken(); if (einst.stimme) sprich('Darts'); };
+$('stimme').onchange = e => { einst.ansage = e.target.checked; merken(); tonAn(); if (einst.ansage) sag(['e180a1']); else still(); };
 
 /* ---------- Kamera ---------- */
 const video = $('video');
@@ -171,7 +171,7 @@ async function erkennungAn() {
     },
     status: s => { kStatus = s; zeigeStatus(); },
     wurf: (d, b) => wurf({ name: d.name, feld: d.feld, mal: d.mal, punkte: d.punkte, x: d.x, y: d.y, unsicher: d.draht < 2 || b.e.guete < 1.3 }, b),
-    leerGeraeumt: () => { if (S && $('sieg').hidden && S.wurf.length) naechster(); },
+    leerGeraeumt: () => { if (!$('korrektur').hidden) kWeiter = true; else if (S && $('sieg').hidden && S.wurf.length) naechster(); },
     verschoben: () => {
       const b = bild(), f = b && E.findeBoard(b);
       if (!f) return;                          // jemand steht davor: einfach warten
@@ -209,6 +209,7 @@ let S = null, verlauf = [], bilder = [], fehlerbilder = [];
 function neuesSpiel() {
   S = { sp: einst.namen.map((n, i) => ({ name: n.trim() || 'Spieler ' + (i + 1), rest: einst.modus, summe: 0, darts: 0 })), dran: 0, wurf: [], bust: false, modus: einst.modus, doppel: einst.doppel };
   verlauf = []; bilder = []; zeichne();
+  sag([S.modus ? 'los' : 'training']);
 }
 const schnapp = () => { verlauf.push(JSON.stringify(S)); if (verlauf.length > 200) verlauf.shift(); };
 // Zählt die aktuelle Aufnahme durch: Rest, Überworfen, Gewonnen
@@ -223,68 +224,108 @@ function rechne() {
   return { rest: bust ? p.rest : rest, bust, aus, n, punkte: S.wurf.reduce((s, w) => s + w.punkte, 0) };
 }
 function wurf(w, b) {
-  if (!S || !$('sieg').hidden || verrutscht || S.wurf.length >= 3 || S.bust) return;
+  if (!S || !$('sieg').hidden || (verrutscht && !w.hand) || S.wurf.length >= 3 || S.bust) return;
   schnapp(); S.wurf.push(w); bilder[S.wurf.length - 1] = b || null;
   const r = rechne(); S.bust = r.bust; zeichne();
   // Steckt gar kein Dart (alle daneben), gibt es nichts zu ziehen: von selbst weiter
   if (S.wurf.length === 3 && !r.aus && ab && !ab.darts) { const n = verlauf.length; setTimeout(() => { if (S && verlauf.length === n && S.wurf.length === 3 && $('korrektur').hidden) naechster(); }, 2500); }
-  ton(r.bust ? 'bust' : w.mal === 3 || w.punkte >= 25 ? 'gut' : w.punkte ? 'treffer' : 'null');
   if (r.aus) return gewonnen();
-  if (r.bust) sprich('Überworfen'); else if (S.wurf.length === 3) sprich(String(r.punkte)); else sprich(w.punkte ? (w.mal === 3 ? 'Triple ' : w.mal === 2 && w.feld < 25 ? 'Doppel ' : '') + (w.feld === 25 ? w.name : w.feld) : 'Daneben');
+  if (!einst.ansage || !stimme) ton(r.bust ? 'bust' : w.mal === 3 || w.punkte >= 25 ? 'gut' : w.punkte ? 'treffer' : 'null');
+  else if (S.wurf.length < 3 && !r.bust) ton(w.punkte ? 'treffer' : 'null');
+  ansage(r);
 }
 function naechster() {
   schnapp(); const p = S.sp[S.dran], r = rechne();
   p.rest = r.rest; p.summe += r.bust ? 0 : r.punkte; p.darts += Math.max(r.n, 3); S.dran = (S.dran + 1) % S.sp.length; S.wurf = []; S.bust = false; bilder = []; zeichne();
+  ansageDran(r.bust);
 }
 function gewonnen() {
   const p = S.sp[S.dran], r = rechne(), d = p.darts + r.n;
   $('sGewinner').textContent = p.name + ' gewinnt!'; $('sInfo').textContent = `${d} Darts · Schnitt ${((p.summe + r.punkte) / d * 3).toFixed(1).replace('.', ',')}`;
-  ton('sieg'); sprich(p.name + ' gewinnt'); zeige('sieg');
+  if (einst.ansage && stimme) sag([S.modus && r.punkte >= 100 ? eins('siegHoch1', 'siegHoch2') : eins('sieg1', 'sieg2')]); else ton('sieg');
+  zeige('sieg');
 }
 function zeichne() {
   const p = S.sp[S.dran], r = rechne();
-  $('name').textContent = S.bust ? p.name + ' · überworfen' : p.name; $('name').hidden = S.sp.length === 1 && !S.bust;
+  $('name').textContent = S.bust ? p.name + ' · überworfen' : p.name; 
   $('rest').textContent = S.modus ? r.rest : r.punkte; $('rest').className = S.bust ? 'bust' : '';
   const z = $('wuerfe'); z.innerHTML = '';
   for (let i = 0; i < 3; i++) {
     const w = S.wurf[i], b = document.createElement('button'); b.className = 'wurf' + (w ? w.unsicher ? ' unsicher' : '' : ' frei');
-    if (w) { b.innerHTML = `${sicher(w.name === 'Daneben' ? '0' : w.name === 'Bullseye' ? '50' : w.name === 'Bull' ? '25' : w.name)}<small>${w.unsicher ? 'stimmt das?' : w.punkte}</small>`; b.setAttribute('aria-label', w.name + ' ändern'); b.onclick = () => korrigiere(i); }
-    else { b.textContent = '•'; b.disabled = true; }
+    if (w) { b.innerHTML = `${sicher(kurz(w.name))}<small>${w.unsicher ? 'stimmt das?' : w.punkte}</small>`; b.setAttribute('aria-label', w.name + ' ändern'); b.onclick = () => korrigiere(i); }
+    else { b.textContent = '＋'; b.setAttribute('aria-label', 'Dart von Hand eintragen'); b.disabled = i > S.wurf.length || S.bust; b.onclick = () => korrigiere(i); }
     z.append(b);
   }
   $('tafel').innerHTML = S.sp.length < 2 && S.modus ? '' : S.sp.map((q, i) => `<div class="${i === S.dran ? 'dran' : ''}"><span>${sicher(q.name)}</span><span>${S.modus ? (i === S.dran ? r.rest : q.rest) : q.darts ? 'Ø ' + (q.summe / q.darts * 3).toFixed(1).replace('.', ',') : '–'}</span></div>`).join('');
-  $('brett').innerHTML = brett(S.wurf); zeigeStatus();
+  $('brett').innerHTML = brett(S.wurf, true); zeigeStatus();
 }
 $('sDaneben').onclick = () => wurf({ name: 'Daneben', feld: 0, mal: 0, punkte: 0 });
-$('sZurueck').onclick = () => { if (!verlauf.length) return; S = JSON.parse(verlauf.pop()); bilder = []; zeichne(); };
+$('sZurueck').onclick = () => { if (!verlauf.length) return; const n = S.sp.map(q => q.name), d = S.sp.length; S = JSON.parse(verlauf.pop()); if (S.sp.length === d) S.sp.forEach((q, i) => q.name = n[i]); bilder = []; still(); zeichne(); };
 $('sWeiter').onclick = () => {
   if (S.wurf.length) naechster();
   // Stecken noch Darts, auf das leere Board warten. Nochmal tippen heißt: Board ist leer.
   if (ab) { if (ab.darts && !ab.zieht && !verrutscht) ab.zieht = true; else ab.neuStart(); }
   verrutscht = false; kStatus = ab && ab.zieht ? 'ziehen' : ''; zeigeStatus();
 };
-$('sEnde').onclick = () => { sLauf++; S = null; kameraAus(); startseite(); };
+$('sEnde').onclick = () => { still(); sLauf++; S = null; kameraAus(); startseite(); };
 $('sKamera').onclick = async () => { sLauf++; if (await einrichten()) { verrutscht = false; zeige('spiel'); zeichne(); erkennungAn(); } else { zeige('spiel'); if (lage) erkennungAn(); else $('sEnde').onclick(); } };
 $('nochmal').onclick = () => { S.sp.push(S.sp.shift()); einst.namen.push(einst.namen.shift()); merken(); neuesSpiel(); zeige('spiel'); if (ab && ab.darts) ab.zieht = true; };
 $('sSieg0').onclick = () => $('sEnde').onclick();
 $('los').onclick = async () => { tonAn(); if (await einrichten()) { neuesSpiel(); verrutscht = false; zeige('spiel'); erkennungAn(); } else { kameraAus(); startseite(); } };
 
+/* ---------- Umbenennen ---------- */
+function umbenennen() {
+  const box = $('nListe'); box.innerHTML = '';
+  S.sp.forEach((q, i) => {
+    const z = document.createElement('div'), e = document.createElement('input'); z.className = 'sp';
+    e.value = einst.namen[i]; e.placeholder = 'Spieler ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.setAttribute('aria-label', 'Name Spieler ' + (i + 1));
+    e.oninput = () => { einst.namen[i] = e.value; q.name = e.value.trim() || 'Spieler ' + (i + 1); merken(); };
+    e.onkeydown = k => { if (k.key === 'Enter') $('nFertig').click(); };
+    z.append(e); box.append(z);
+  });
+  $('namen').hidden = false;
+}
+$('name').onclick = $('tafel').onclick = umbenennen;
+$('nFertig').onclick = () => { document.activeElement.blur(); $('namen').hidden = true; zeichne(); };
+
 /* ---------- Korrektur ---------- */
-let kIdx = 0;
-function korrigiere(i) { kIdx = i; $('kBrett').innerHTML = brett([S.wurf[i]]); $('korrektur').hidden = false; }
+let kIdx = 0, kNeu = false, kWeiter = false;   // kWeiter: Darts wurden gezogen, während man noch ausbessert
+function kSchluss() { $('korrektur').hidden = true; if (kWeiter && S && $('sieg').hidden && S.wurf.length) naechster(); kWeiter = false; }
+const kurz = n => n === 'Daneben' ? '0' : n === 'Bullseye' ? '50' : n === 'Bull' ? '25' : n;
+// Was es wohl wirklich war: die Felder rund um die erkannte Stelle, das nächste zuerst
+function nachbarn(w) {
+  if (!w || w.x === undefined) return [];
+  const L = new Map([[w.name, null]]);
+  for (let r = 1; r < 45 && L.size < 6; r += 1.5) for (let a = 0; a < 360; a += 15) { const p = E.polar(r, a), x = w.x + p[0], y = w.y + p[1], q = E.werte(x, y); if (!L.has(q.name) && L.size < 6) L.set(q.name, { name: q.name, feld: q.feld, mal: q.mal, punkte: q.punkte, x, y }); }
+  return [...L.values()].filter(Boolean);
+}
+function korrigiere(i) {
+  kIdx = i; const w = S.wurf[i]; kNeu = !w; kWeiter = false;
+  $('kText').innerHTML = w ? `Statt <b>${sicher(kurz(w.name))}</b> war es:` : `Dart ${i + 1} eintragen`;
+  const box = $('kWahl'); box.innerHTML = '';
+  for (const n of nachbarn(w)) { const b = document.createElement('button'); b.textContent = kurz(n.name); b.onclick = () => setze(n); box.append(b); }
+  box.hidden = !box.children.length; $('kWeg').hidden = !w;
+  $('kBrett').innerHTML = brett([w], false, BREIT); $('korrektur').hidden = false;
+}
 function setze(neu) {
-  const alt = S.wurf[kIdx], b = bilder[kIdx]; schnapp();
-  if (b && alt && !alt.hand) merkeFehler(b, alt, neu);
+  const alt = S.wurf[kIdx], b = bilder[kIdx];
+  if (kNeu || !alt) { if (neu) wurf({ ...neu, hand: true }); return kSchluss(); }
+  schnapp();
+  if (b && !alt.hand) merkeFehler(b, alt, neu);
   if (neu) S.wurf[kIdx] = { ...neu, hand: true }; else { S.wurf.splice(kIdx, 1); bilder.splice(kIdx, 1); }
-  const r = rechne(); S.bust = r.bust; $('korrektur').hidden = true; zeichne(); if (r.aus) gewonnen();
+  const r = rechne(); S.bust = r.bust; zeichne(); still();
+  if (r.aus) gewonnen(); else if (r.bust || S.wurf.length === 3) ansage(r);
+  kSchluss();
 }
 $('kBrett').onclick = e => {
-  const s = $('kBrett').querySelector('svg'), m = s.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m), w = E.werte(p.x, p.y);
-  setze({ name: w.name, feld: w.feld, mal: w.mal, punkte: w.punkte, x: p.x, y: p.y });
+  const s = $('kBrett').querySelector('svg'), m = s.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m), d = Math.hypot(p.x, p.y) || 1, f = BREIT.echt(d) / d, x = p.x * f, y = p.y * f, w = E.werte(x, y);
+  setze({ name: w.name, feld: w.feld, mal: w.mal, punkte: w.punkte, x, y });
 };
+// Tipp auf die Scheibe im Spiel: letzten Dart ausbessern
+$('brett').onclick = () => korrigiere(Math.max(0, S.wurf.length - 1));
 $('kDaneben').onclick = () => setze({ name: 'Daneben', feld: 0, mal: 0, punkte: 0 });
 $('kWeg').onclick = () => setze(null);
-$('kZu').onclick = () => $('korrektur').hidden = true;
+$('kZu').onclick = kSchluss;
 // Falsch erkannte Würfe (vorher/nachher) zum Verbessern der Erkennung; bleiben auf dem Handy, bis man sie teilt
 function merkeFehler(b, alt, neu) {
   const c = document.createElement('canvas'), w = b.alt.width, h = b.alt.height; c.width = w * 2; c.height = h;
@@ -301,23 +342,90 @@ $('teilen').onclick = async () => {
 };
 
 /* ---------- Board-Grafik ---------- */
-const brettGrund = (() => {
-  const ring = (a, b, s, f) => { const P = [[b, s * 18 - 9], [b, s * 18 + 9], [a, s * 18 + 9], [a, s * 18 - 9]].map(p => E.polar(...p).map(v => v.toFixed(1)).join(' ')); return `<path d="M${P[0]}A${b} ${b} 0 0 1 ${P[1]}L${P[2]}A${a} ${a} 0 0 0 ${P[3]}Z" fill="${f}"/>`; };
+// Zwei Maßstäbe: ECHT wie das Board, BREIT mit dicken Ringen zum Antippen. Stützpunkte: echter Radius -> gezeichneter Radius
+const massstab = K => {
+  const um = (v, a, b) => { let i = 1; while (i < K.length - 1 && v > K[i][a]) i++; const p = K[i - 1], q = K[i]; return p[b] + (v - p[a]) * (q[b] - p[b]) / (q[a] - p[a]); };
+  return { bild: r => um(r, 0, 1), echt: r => um(r, 1, 0) };
+};
+const ECHT = massstab([[0, 0], [225, 225]]), BREIT = massstab([[0, 0], [6.35, 17], [15.9, 38], [99, 82], [107, 114], [162, 146], [170, 180], [225, 225]]);
+function ring(a, b, s, fuell, k = '') { const P = [[b, s * 18 - 9], [b, s * 18 + 9], [a, s * 18 + 9], [a, s * 18 - 9]].map(p => E.polar(...p).map(v => v.toFixed(1)).join(' ')); return `<path d="M${P[0]}A${b} ${b} 0 0 1 ${P[1]}L${P[2]}A${a} ${a} 0 0 0 ${P[3]}Z" fill="${fuell}"${k}/>`; }
+function grund(m) {
+  const [b1, b2, t0, t1, d0, d1] = [6.35, 15.9, 99, 107, 162, 170].map(m.bild);
   let t = '<circle r="222" fill="#14171c"/>';
-  E.FELDER.forEach((f, s) => { const d = s % 2 === 0, [x, y] = E.polar(194, s * 18); t += ring(15.9, 170, s, d ? '#20242a' : '#d9cba6') + ring(99, 107, s, d ? '#d23a3c' : '#1f9159') + ring(162, 170, s, d ? '#d23a3c' : '#1f9159') + `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#c9ced6" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">${f}</text>`; });
-  return t + '<circle r="15.9" fill="#1f9159"/><circle r="6.35" fill="#d23a3c"/>';
-})();
-const brett = W => `<svg viewBox="-224 -224 448 448" role="img" aria-label="Dartboard">${brettGrund}${W.map((w, i) => w && w.x !== undefined ? `<circle cx="${w.x.toFixed(1)}" cy="${w.y.toFixed(1)}" r="8" fill="#ffc53d" stroke="#000" stroke-width="2.5"/>` : '').join('')}</svg>`;
+  E.FELDER.forEach((f, s) => { const d = s % 2 === 0, [x, y] = E.polar((d1 + 222) / 2 - 2, s * 18), bunt = d ? '#d23a3c' : '#1f9159'; t += ring(b2, d1, s, d ? '#20242a' : '#d9cba6') + ring(t0, t1, s, bunt) + ring(d0, d1, s, bunt) + `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="#c9ced6" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">${f}</text>`; });
+  return t + `<circle r="${b2}" fill="#1f9159"/><circle r="${b1}" fill="#d23a3c"/>`;
+}
+const grundEcht = grund(ECHT), grundBreit = grund(BREIT);
+function leuchte(w, m, k) {                    // das getroffene Feld hervorheben
+  if (!w.feld) return '';
+  const g = [6.35, 15.9, 99, 107, 162, 170].map(m.bild), r = Math.hypot(w.x || 0, w.y || 0);
+  if (w.feld === 25) return `<circle r="${w.mal === 2 ? g[0] : g[1]}" fill="#ffc53d"${k}/>`;
+  const s = E.FELDER.indexOf(w.feld), [a, b] = w.mal === 3 ? [g[2], g[3]] : w.mal === 2 ? [g[4], g[5]] : r > 103 ? [g[3], g[4]] : [g[1], g[2]];
+  return ring(a, b, s, '#ffc53d', k);
+}
+function brett(W, schild, m = ECHT) {
+  const da = W.filter(Boolean), l = da[da.length - 1];
+  return `<svg viewBox="-224 -224 448 448" role="img" aria-label="${l ? 'Zuletzt ' + sicher(l.name) : 'Dartboard'}">${m === ECHT ? grundEcht : grundBreit}` +
+    da.map(w => leuchte(w, m, w === l ? ' class="neu"' : ' opacity=".5"')).join('') +
+    da.map(w => { if (w.x === undefined) return ''; const r = Math.hypot(w.x, w.y) || 1, f = Math.min(216, m.bild(r)) / r; return `<circle cx="${(w.x * f).toFixed(1)}" cy="${(w.y * f).toFixed(1)}" r="${w === l ? 8 : 6}" fill="#fff" stroke="#000" stroke-width="2.5"/>`; }).join('') +
+    (schild && l ? `<text x="-222" y="-180" fill="#ffc53d" font-size="54" font-weight="900" letter-spacing="-2">${sicher(kurz(l.name))}</text>` : '') + '</svg>';
+}
 
 /* ---------- Ton ---------- */
 let ac = null;
-function tonAn() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { /* ohne Ton */ } }
+function tonAn() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { /* ohne Ton */ } ladeStimme(); }
 function ton(a) {
   if (!ac) return; ac.resume();
   const N = { treffer: [[660, 0, .09]], gut: [[660, 0, .08], [990, .09, .14]], null: [[220, 0, .15]], bust: [[300, 0, .15], [200, .16, .3]], sieg: [[523, 0, .12], [659, .13, .12], [784, .26, .12], [1047, .39, .4]] }[a];
   for (const [f, t, d] of N) { const o = ac.createOscillator(), g = ac.createGain(), z = ac.currentTime + t; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, z); g.gain.exponentialRampToValueAtTime(.5, z + .01); g.gain.exponentialRampToValueAtTime(.0001, z + d); o.connect(g).connect(ac.destination); o.start(z); o.stop(z + d + .02); }
 }
-function sprich(t) { if (!einst.stimme || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'de-DE'; speechSynthesis.speak(u); }
+
+/* ---------- Ansager (ElevenLabs-Aufnahmen, stimme.bin = viele kleine MP3) ---------- */
+let stimme = null, laedt = null, reihe = Promise.resolve(), sNr = 0, quelle = null, letzte = '';
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* alt */ }
+function ladeStimme() {
+  return laedt = laedt || Promise.all([fetch('stimme.json').then(r => r.json()), fetch('stimme.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })]).then(([plan, bin]) => stimme = { plan, bin }).catch(() => { laedt = null; });
+}
+const eins = (...a) => { const b = a.filter(x => x !== letzte); return letzte = b[Math.floor(Math.random() * b.length)]; };
+function still() { sNr++; reihe = Promise.resolve(); if (quelle) { try { quelle.stop(); } catch (e) { /* schon aus */ } quelle = null; } }
+// Spielt Ansagen hintereinander. Neue Ansagen unterbrechen alte, außer mit danach=true.
+function sag(liste, danach) {
+  if (!einst.ansage || !ac) return;
+  if (!danach) still();
+  const nr = sNr;
+  reihe = reihe.then(async () => {
+    await ladeStimme(); if (!stimme) return;
+    for (const k of liste) {
+      const p = stimme.plan[k]; if (!p || nr !== sNr) continue;
+      const a = await new Promise((ok, f) => ac.decodeAudioData(stimme.bin.slice(p[0], p[0] + p[1]), ok, f)); if (nr !== sNr) return;
+      gesagt.push(k); if (gesagt.length > 30) gesagt.shift();
+      await new Promise(ok => { const q = quelle = ac.createBufferSource(); q.buffer = a; q.connect(ac.destination); q.onended = ok; q.start(); setTimeout(ok, a.duration * 1000 + 400); });
+    }
+  }).catch(() => {});
+}
+const gesagt = [];
+const machbar = n => n > 1 && n <= 170 && ![159, 162, 163, 165, 166, 168, 169].includes(n);
+function ansage(r) {
+  const W = S.wurf, w = W[W.length - 1], n = W.length;
+  if (r.bust) return sag(['bust']);
+  if (n === 3) {
+    const p = r.punkte;
+    if (!p) return sag(['null']);
+    if (p < 100) return sag(['n' + p]);
+    if (p === 180) return sag([eins('e180a1', 'e180a2', 'e180b1', 'e180b2'), eins('praechtig1', 'praechtig2', 'score1', 'score2', 'sensation1', 'sensation2')]);
+    return sag(['e' + p, ...(p >= 140 ? [eins('praechtig1', 'score2', 'sensation1', 'schoen', 'brillant')] : [])]);
+  }
+  const start = S.sp[S.dran].rest;
+  if (S.modus && n === 2 && start > 60 && (r.rest === 50 || (r.rest <= 40 && r.rest % 2 === 0))) return sag(['einDart']);
+  if (w.name === 'T20') return sag([n === 2 && W[0].name === 'T20' ? eins('gross1', 'gross2', 'zweiT20') : eins('t201', 't202')]);
+  if (w.name === 'Bullseye') return sag([eins('bull1', 'bull2')]);
+  if (['T19', 'T18', 'T17'].includes(w.name)) sag([w.name.toLowerCase()]);
+}
+function ansageDran(bust) {
+  const p = S.sp[S.dran];
+  if (S.modus && machbar(p.rest)) sag(['brauchst', 'n' + p.rest], true);
+  else if (bust && S.sp.length > 1) sag(['wechsel'], true);
+}
 
 startseite();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');

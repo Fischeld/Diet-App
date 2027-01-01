@@ -7,6 +7,8 @@ Live: https://fischeld.github.io/Diet-App/dart/ · Steeldart, 301/501/Training, 
   - `findeDart`: vergleicht vorher/nachher, trennt Schatten ab, prüft Linien gegen ein 3D-Modell eines Darts (150 mm) und sucht das vordere Ende. Ergebnis in mm auf dem Board plus `linie` (für später: zwei Kameras, Schnittpunkt der Linien = Spitze).
   - `Ablauf`: still / Bewegung / neuer Dart / Darts gezogen / Kamera verrutscht.
 - `app.js`: Kamera, Einrichten, Spielregeln, Korrektur. localStorage `darts.v1`.
+- Ansager: `stimme.bin` enthält alle Ansagen als einzelne MP3 hintereinander, `stimme.json` Name → [Start, Länge] in Bytes. Englisch wie im Profi-Darts: `n57` ruhig, `e140` begeistert, dazu Sprüche. Was wann kommt, steht in `ansage`, `ansageDran` und `gewonnen`. ElevenLabs, eigene Stimme „DARTS Caller Tief“, Modell Eleven v4.
+- Korrektur: Tipp auf einen Wurf oder die Scheibe. Oben die wahrscheinlichsten Nachbarfelder (`nachbarn`), darunter ein Board mit breiten Ringen (`BREIT`). Leeres ＋ trägt einen übersehenen Dart nach.
 - Kamera: 26 bis 54° schräg zum Board. Frontal ist die Spitze verdeckt, flacher werden die Felder zu schmal.
 - „Fehlerbilder teilen“ auf der Startseite: korrigierte Würfe als Vorher/Nachher-Bild mit Koordinaten, zum Verbessern der Erkennung.
 

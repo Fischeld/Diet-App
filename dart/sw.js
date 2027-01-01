@@ -1,6 +1,6 @@
 // Service Worker: offline-fähig, "Network first" (online immer neueste Version).
-const CACHE = 'darts-v1';
-const FILES = ['./', 'index.html', 'stil.css', 'app.js', 'erkennung.js', 'manifest.json', 'icon-180.png', 'icon-512.png'];
+const CACHE = 'darts-v2';
+const FILES = ['./', 'index.html', 'stil.css', 'app.js', 'erkennung.js', 'manifest.json', 'stimme.json', 'stimme.bin', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
