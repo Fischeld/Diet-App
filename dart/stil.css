@@ -24,8 +24,29 @@ button:focus-visible, input:focus-visible { outline:3px solid var(--gelb); outli
 html:not(.fest) { min-height:100%; }
 .formular { position:relative; z-index:5; max-width:520px; margin:0 auto; min-height:100vh; min-height:100lvh; background:var(--bg); display:flex; flex-direction:column; gap:14px; padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px); box-shadow:0 0 0 100vmax var(--bg); clip-path:inset(0 -100vmax); }
 #start { overflow-y:auto; max-width:520px; margin:0 auto; justify-content:safe center; box-shadow:0 0 0 100vmax var(--bg); }
-#startGame,#los { flex:none; }
-#startGame { min-height:84px; font-size:28px; }
+#los { flex:none; }
+#start > * { flex:none; }
+.modus { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; text-align:left; min-height:84px; padding:12px 20px; border-radius:20px; background:var(--k); }
+.modus b { font-size:25px; font-weight:850; }
+.modus span { font-size:15px; opacity:.85; }
+.modus.rot { background:#c62f32; }
+.modus.gruen { background:#157a49; }
+.haupt.zwei { background:var(--t); color:#111; min-height:56px; font-size:20px; }
+.links0 { text-align:left; }
+.oder { margin-top:14px; }
+.sp button.breit { width:auto; padding:0 14px; font-size:17px; font-weight:700; color:var(--t); }
+#oCode { letter-spacing:.06em; }
+#online > *,#lobby > * { flex:none; }
+.mitte { text-align:center; }
+#lCode { font-size:40px; font-weight:900; letter-spacing:.04em; user-select:text; -webkit-user-select:text; }
+.mit { display:flex; align-items:center; gap:12px; min-height:44px; }
+.mit b { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:19px; }
+.mit span { color:var(--g); }
+.mit i { width:14px; height:14px; border-radius:50%; background:var(--l); }
+.mit i.halb { background:var(--gelb); }
+.mit i.an { background:#2fd07f; }
+#banner { position:fixed; inset:0; z-index:4; display:flex; align-items:center; justify-content:center; text-align:center; pointer-events:none; background:#0b0d10d9; font-size:min(15vw,80px); font-weight:900; letter-spacing:-.03em; line-height:1; padding:20px; animation:weg 1.7s forwards; }
+@keyframes weg { 0% { opacity:0; } 12%,75% { opacity:1; } 100% { opacity:0; } }
 #aufbau > * { flex:none; }
 .logo { display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:22px; }
 .logo img { border-radius:34px; }
@@ -57,6 +78,8 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 .kopf { display:flex; width:100%; align-items:center; gap:10px; }
 #status { flex:1; text-align:center; font-weight:750; border-radius:23px; min-height:46px; display:flex; align-items:center; justify-content:center; padding:4px 12px; background:var(--k); }
 #status.gut { background:#123b27; color:#7ff0b0; }
+#status.fremd { background:#1d3350; color:#a9cdff; }
+.klein:disabled { opacity:.35; }
 #status.ziehen { background:var(--gelb); color:#1b1400; }
 #status.achtung { background:#5a1d1e; color:#ffd7d7; }
 #name::after { content:' ✎'; font-size:.75em; opacity:.6; }
@@ -65,12 +88,16 @@ h1 { font-size:46px; font-weight:900; letter-spacing:-.03em; }
 .stand > div:first-child { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; }
 #klein { flex:none; width:min(36vw,20vh); height:min(36vw,20vh); border-radius:16px; border:2px solid var(--l); cursor:pointer; overflow:hidden; }
 #gross { flex:1; min-height:0; display:flex; cursor:pointer; }
-#echt { width:100%; height:100%; background:#000; border-radius:14px; }
+#echt { position:relative; width:100%; height:100%; background:#000; border-radius:14px; display:flex; align-items:center; justify-content:center; }
+#fernFoto { width:100%; height:100%; object-fit:contain; border-radius:14px; }
+#echtText { color:var(--g); font-size:14px; text-align:center; padding:6px; }
 #unterBrett { display:flex; align-items:center; gap:10px; }
 #diag { flex:1; min-width:0; font-size:13px; line-height:1.25; color:var(--g); }
 #tausch { flex:none; min-height:40px; padding:0 14px; border-radius:12px; background:var(--k); border:1px solid var(--l); font-weight:700; font-size:15px; }
 /* Im Spiel liegt das laufende Kamerabild über dem Platz #echt. Es muss wirklich sichtbar sein, sonst kann iOS es einfrieren. */
-#video.imSpiel { inset:auto; z-index:2; pointer-events:none; object-fit:fill; background:none; max-width:none; }
+#fern { background:#000; }
+#video.imSpiel.pip { z-index:4; }
+#video.imSpiel,#fern { inset:auto; z-index:2; pointer-events:none; object-fit:fill; background:none; position:fixed; max-width:none; }
 #spur { position:fixed; z-index:3; pointer-events:none; }
 #rest { font-size:min(25vw,19vh); line-height:.95; font-weight:900; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
 #rest.bust { color:var(--rot); }
