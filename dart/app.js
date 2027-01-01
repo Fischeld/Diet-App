@@ -11,8 +11,10 @@ const merken = () => { try { localStorage.setItem(KEY, JSON.stringify(einst)); }
 
 function zeige(id) {
   for (const s of ['start', 'aufbau', 'einrichten', 'spiel', 'sieg']) $(s).hidden = s !== id;
-  $('korrektur').hidden = $('namen').hidden = true;
+  $('korrektur').hidden = $('namen').hidden = true; fest(id !== 'aufbau');
 }
+
+const fest = an => { document.documentElement.classList.toggle('fest', an); scrollTo(0, 0); };
 
 /* ---------- Startseite ---------- */
 function startseite() {
@@ -21,7 +23,7 @@ function startseite() {
   $('teilen').textContent = `${fehlerbilder.length} Fehlerbild${fehlerbilder.length === 1 ? '' : 'er'} teilen`;
   zeige('start');
 }
-$('startGame').onclick = () => { tonAn(); aufbau(); };
+$('startGame').onclick = () => aufbau();
 $('aZurueck').onclick = () => startseite();
 function aufbau() {
   const wahl = (box, liste, wert, setze) => {
@@ -36,7 +38,7 @@ function aufbau() {
   $('ausgang').hidden = !einst.modus;
   const box = $('spieler'); box.innerHTML = '';
   einst.namen.forEach((n, i) => {
-    const z = document.createElement('div'); z.className = 'sp'; z.innerHTML = `<b>${i + 1}</b>`;
+    const z = document.createElement('div'); z.className = 'sp';
     z.append(namensfeld(i));
     if (einst.namen.length > 1) { const x = document.createElement('button'); x.textContent = '×'; x.setAttribute('aria-label', 'Spieler entfernen'); x.onclick = () => { einst.namen.splice(i, 1); merken(); aufbau(); }; z.append(x); }
     box.append(z);
@@ -58,11 +60,11 @@ async function kameraAn() {
     alert(e.name === 'NotAllowedError' ? 'Die Kamera ist gesperrt. Erlaube sie in den Einstellungen für diese Seite und tippe dann noch einmal.' : 'Die Kamera lässt sich nicht öffnen. Schließe andere Apps, die sie benutzen, und tippe noch einmal.');
     return false;
   }
-  video.srcObject = strom; await video.play().catch(() => {});
+  video.hidden = false; video.srcObject = strom; await video.play().catch(() => {});
   for (let i = 0; i < 60 && !video.videoWidth; i++) await warte(50);
   return !!video.videoWidth;
 }
-function kameraAus() { if (strom) strom.getTracks().forEach(t => t.stop()); strom = null; video.srcObject = null; }
+function kameraAus() { if (strom) strom.getTracks().forEach(t => t.stop()); strom = null; video.srcObject = null; video.hidden = true; }
 async function wachBleiben() { try { wach = await navigator.wakeLock.request('screen'); } catch (e) { /* nicht unterstützt */ } }
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden || !strom) return;
@@ -283,24 +285,34 @@ $('kamera').onclick = () => $('kamera').classList.toggle('gross');
 $('los').onclick = async () => { tonAn(); const w = await einrichten(); if (w) { neuesSpiel(); spielen(w); } else { kameraAus(); aufbau(); } };
 
 /* ---------- Umbenennen ---------- */
-// Normales Textfeld mit der Handy-Tastatur. Nie per Code fokussieren: in der installierten iPhone-App
-// ist das Feld dann markiert, die Tastatur bleibt aber zu, und auch ein Tipp hilft nicht mehr.
+// Normales Textfeld mit der Handy-Tastatur. Das <label> gibt jeden Tipp auf die Zeile ans Feld weiter.
+// Nie außerhalb eines Tipps fokussieren: auf dem iPhone ist das Feld dann markiert, die Tastatur bleibt aber zu.
 function namensfeld(i) {
-  const e = document.createElement('input'); e.type = 'text'; e.value = einst.namen[i]; e.placeholder = 'Player ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.autocapitalize = 'words'; e.spellcheck = false; e.enterKeyHint = 'done'; e.setAttribute('aria-label', 'Name Player ' + (i + 1));
-  e.oninput = () => { einst.namen[i] = e.value; merken(); if (S) S.sp[i].name = e.value.trim() || 'Player ' + (i + 1); };
+  const l = document.createElement('label'), e = document.createElement('input'); l.className = 'feld'; l.innerHTML = `<b>${i + 1}</b>`; l.append(e);
+  e.type = 'text'; e.value = einst.namen[i]; e.placeholder = 'Player ' + (i + 1); e.maxLength = 14; e.autocomplete = 'off'; e.spellcheck = false; e.setAttribute('autocapitalize', 'words'); e.setAttribute('enterkeyhint', 'done'); e.setAttribute('aria-label', 'Name Player ' + (i + 1));
+  e.oninput = () => { einst.namen[i] = e.value; merken(); tast.e++; if (S) S.sp[i].name = e.value.trim() || 'Player ' + (i + 1); };
   e.onkeydown = k => { if (k.key === 'Enter') e.blur(); };
-  // Feld hat schon den Fokus, aber die Tastatur ist zu: beim Tippen einmal neu fokussieren
-  e.ontouchend = () => { const v = window.visualViewport; if (e === document.activeElement && v && v.height > innerHeight * .85) { e.blur(); e.focus(); } };
-  e.onblur = () => setTimeout(() => { if (!document.activeElement || document.activeElement.tagName !== 'INPUT') scrollTo(0, 0); }, 60);
-  return e;
+  e.onfocus = () => tast.f++; e.onblur = () => tast.b++;
+  return l;
 }
+// Zählt mit, was beim Tippen auf ein Feld passiert. Bleibt die Tastatur zu, steht der Grund als Code auf der Seite.
+const tast = { t: 0, c: 0, f: 0, b: 0, e: 0, kick: 0 };
+document.addEventListener('touchend', ev => {
+  const l = ev.target.closest && ev.target.closest('.feld'); if (!l) return;
+  const e = l.querySelector('input'), v = window.visualViewport, zu = () => !v || v.height > innerHeight * .85; tast.t++;
+  // Feld ist schon markiert, aber die Tastatur ist zu: einmal neu fokussieren
+  if (e === document.activeElement && zu() && Date.now() - tast.kick > 1500) { tast.kick = Date.now(); e.blur(); e.focus(); }
+  const n = tast.e;
+  setTimeout(() => { for (const q of document.querySelectorAll('.tastInfo')) { q.hidden = !zu() || tast.e > n; q.textContent = `Tastatur geht nicht auf? Schick mir ein Foto von diesem Code: V6 T${tast.t} C${tast.c} F${tast.f} B${tast.b} A${document.activeElement === e ? 1 : 0} H${Math.round(v ? v.height : 0)}/${innerHeight} ${navigator.standalone ? 'App' : 'Web'} ${(navigator.userAgent.match(/Version\/[\d.]+/) || ['?'])[0]}`; } }, 1500);
+}, true);
+document.addEventListener('click', ev => { if (ev.target.closest && ev.target.closest('.feld')) tast.c++; }, true);
 function umbenennen() {
   const box = $('nListe'); box.innerHTML = '';
-  S.sp.forEach((q, i) => { const z = document.createElement('div'); z.className = 'sp'; z.innerHTML = `<b>${i + 1}</b>`; z.append(namensfeld(i)); box.append(z); });
-  $('namen').hidden = false;
+  S.sp.forEach((q, i) => { const z = document.createElement('div'); z.className = 'sp'; z.append(namensfeld(i)); box.append(z); });
+  $('spiel').hidden = true; $('namen').hidden = false; fest(false);
 }
 $('name').onclick = $('tafel').onclick = umbenennen;
-$('nFertig').onclick = () => { document.activeElement.blur(); $('namen').hidden = true; zeichne(); };
+$('nFertig').onclick = () => { document.activeElement.blur(); $('namen').hidden = true; $('spiel').hidden = false; fest(true); zeichne(); };
 
 /* ---------- Korrektur ---------- */
 let kIdx = 0, kNeu = false, kWeiter = false;   // kWeiter: Darts wurden gezogen, während man noch ausbessert
