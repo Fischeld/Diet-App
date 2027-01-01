@@ -26,7 +26,7 @@
   <button class="haupt" id="los">Kamera an</button>
   <p class="tipp">Handy schräg neben das Board stellen, etwa 1 m weg, Bildschirm zu dir.</p>
   <button class="leise" id="teilen" hidden></button>
-  <label class="schalter"><input type="checkbox" id="stimme"> Punkte laut ansagen</label>
+  <label class="schalter"><input type="checkbox" id="stimme"> Ansager</label>
 </section>
 
 <section id="einrichten" class="seite" hidden>
@@ -41,7 +41,7 @@
 <section id="spiel" class="seite" hidden>
   <div class="links">
     <div class="kopf"><button class="rund" id="sEnde" aria-label="Spiel beenden">‹</button><div id="status" role="status"></div><button class="rund" id="sKamera" aria-label="Kamera neu einrichten">◎</button></div>
-    <div id="name"></div>
+    <button id="name" aria-label="Spieler umbenennen"></button>
     <div id="rest"></div>
     <div id="wuerfe"></div>
     <div id="tafel"></div>
@@ -53,9 +53,18 @@
 </section>
 
 <section id="korrektur" class="seite" hidden>
-  <div class="hinweis" id="kText">Wo steckt der Dart?</div>
+  <div class="kSeite">
+    <div class="hinweis" id="kText"></div>
+    <div id="kWahl"></div>
+  </div>
   <div id="kBrett"></div>
   <div class="zeile"><button class="klein" id="kWeg">Zählt nicht</button><button class="klein" id="kDaneben">Daneben</button><button class="klein stark" id="kZu">Abbrechen</button></div>
+</section>
+
+<section id="namen" class="seite" hidden>
+  <div class="hinweis">Namen</div>
+  <div class="karte" id="nListe"></div>
+  <button class="haupt" id="nFertig">Fertig</button>
 </section>
 
 <section id="sieg" class="seite" hidden>
